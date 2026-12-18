@@ -36,6 +36,7 @@ body{
 button{font:inherit;cursor:pointer}
 .hidden{display:none!important}
 svg{display:block}
+
 .bg-hearts{
   position:fixed;inset:0;pointer-events:none;
   overflow:hidden;z-index:0;
@@ -192,50 +193,129 @@ main{
 .panel{border-radius:26px;padding:clamp(18px,4vw,28px)}
 .center{text-align:center}
 
-/* GALLERY */
-.gallery-wrap{position:relative;padding:16px 8px 25px}
+/* =========================
+   GALLERY - PHOTO BOOK STYLE
+========================= */
+
+.gallery-wrap{
+  position:relative;
+  padding:25px 12px 30px;
+}
+
 .gallery-decoration{
-  position:absolute;color:#d88ba7;opacity:.7;
+  position:absolute;
+  color:#d88ba7;
+  opacity:.7;
   pointer-events:none;
+  z-index:3;
 }
-.gallery-decoration.one{top:0;left:1%;font-size:27px}
-.gallery-decoration.two{right:2%;bottom:0;font-size:30px}
+.gallery-decoration.one{
+  top:0;left:1%;font-size:27px;
+}
+.gallery-decoration.two{
+  right:2%;bottom:0;font-size:30px;
+}
+
+/* LAYOUT 7 FOTO */
 .gallery{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:25px 22px;max-width:850px;margin:auto;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:38px 34px;
+  max-width:900px;
+  margin:auto;
+  padding:12px 5px 22px;
+  position:relative;
 }
+
+/* KERTAS FOTO */
 .photo{
-  position:relative;background:#fff;
-  border:9px solid #fff;border-bottom-width:35px;
-  border-radius:5px;
-  box-shadow:0 12px 30px rgba(120,60,85,.15);
+  position:relative;
+  background:#fffdfd;
+  border:10px solid #fff;
+  border-bottom-width:43px;
+  border-radius:7px;
+  box-shadow:
+    0 15px 32px rgba(120,60,85,.13),
+    0 3px 8px rgba(120,60,85,.06);
   transform:rotate(var(--r));
-  padding:0;overflow:visible;
-  transition:transform .3s,box-shadow .3s;
+  padding:0;
+  overflow:visible;
+  transition:transform .35s ease,box-shadow .35s ease;
   cursor:zoom-in;
 }
-.photo:hover{
-  transform:rotate(0) translateY(-5px) scale(1.015);
-  box-shadow:0 18px 38px rgba(120,60,85,.2);
-  z-index:2;
+
+/* EFEK KERTAS */
+.photo:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  border:1px solid rgba(160,100,125,.08);
 }
+
+/* SELotip PINK */
 .photo:before{
-  content:"";position:absolute;top:-15px;left:50%;
+  content:"";
+  position:absolute;
+  top:-17px;
+  left:50%;
   transform:translateX(-50%) rotate(-4deg);
-  width:75px;height:22px;
-  background:rgba(239,185,204,.65);
-  z-index:2;clip-path:polygon(0 0,100% 0,94% 100%,5% 90%);
+  width:78px;
+  height:25px;
+  background:rgba(239,185,204,.68);
+  z-index:2;
+  clip-path:polygon(0 0,100% 0,94% 100%,5% 90%);
+  box-shadow:0 2px 5px rgba(160,90,120,.05);
 }
+
+/* FOTO */
 .photo img{
-  width:100%;aspect-ratio:4/5;object-fit:cover;
-  display:block;background:linear-gradient(145deg,#f8dbe6,#fff3f7);
+  width:100%;
+  aspect-ratio:4/5;
+  object-fit:cover;
+  display:block;
+  background:linear-gradient(145deg,#f8dbe6,#fff3f7);
   border-radius:2px;
 }
+
+/* CAPTION FOTO */
 .photo figcaption{
-  position:absolute;left:0;right:0;bottom:-29px;
-  text-align:center;font-family:'Playfair Display',serif;
-  font-size:.85rem;color:#a76a83;
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:-36px;
+  text-align:center;
+  font-family:'Playfair Display',serif;
+  font-size:.95rem;
+  color:#a76a83;
+  letter-spacing:.01em;
 }
+
+/* HOVER */
+.photo:hover{
+  transform:rotate(0deg) translateY(-7px) scale(1.025);
+  box-shadow:
+    0 22px 42px rgba(120,60,85,.2),
+    0 5px 12px rgba(120,60,85,.08);
+  z-index:4;
+}
+
+/* FOTO TERAKHIR DI TENGAH */
+.photo:last-child:nth-child(odd){
+  grid-column:1 / -1;
+  width:calc(50% - 17px);
+  justify-self:center;
+}
+
+/* KETERANGAN GALLERY */
+.gallery-caption{
+  margin:18px 0 0;
+  font-size:.9rem;
+  color:var(--muted);
+  text-align:center;
+}
+
+/* BAGIAN LAIN */
 .cards-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .note-card{
   background:rgba(255,255,255,.78);border:1px solid var(--line);
@@ -309,19 +389,68 @@ main{
   object-fit:contain;border-radius:13px;
 }
 .modal-box button{margin-top:12px}
+
+/* RESPONSIVE */
 @media(max-width:650px){
   main{padding:15px 14px 55px}
-  .gallery{gap:20px 13px}
-  .photo{border-width:7px;border-bottom-width:30px}
-  .photo figcaption{bottom:-25px;font-size:.75rem}
+
+  .gallery-wrap{
+    padding:22px 2px 25px;
+  }
+
+  .gallery{
+    gap:32px 19px;
+    padding:12px 2px 18px;
+  }
+
+  .photo{
+    border-width:8px;
+    border-bottom-width:37px;
+  }
+
+  .photo img{
+    aspect-ratio:4/5;
+  }
+
+  .photo figcaption{
+    bottom:-31px;
+    font-size:.8rem;
+  }
+
+  .photo:before{
+    width:65px;
+    height:21px;
+    top:-14px;
+  }
+
+  .photo:last-child:nth-child(odd){
+    width:calc(50% - 10px);
+  }
+
   .cards-list{grid-template-columns:1fr}
   .hero:before,.hero:after{font-size:4rem}
   .topbar{padding-bottom:15px}
 }
+
 @media(max-width:370px){
   .keypad{gap:8px}
   .key{height:50px}
+
+  .gallery{
+    gap:27px 13px;
+  }
+
+  .photo{
+    border-width:6px;
+    border-bottom-width:33px;
+  }
+
+  .photo figcaption{
+    font-size:.72rem;
+    bottom:-28px;
+  }
 }
+
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{
     scroll-behavior:auto!important;
@@ -403,38 +532,61 @@ main{
     <div class="made">made with love ♡</div>
   </header>
 
-  <!-- MENU KOTAK-KOTAK DIHAPUS.
-       Semua bagian langsung ditampilkan berurutan di bawah hero. -->
-
   <section class="section" id="gallery">
     <div class="section-head">
       <h2 class="section-title">A Little Gallery ♡</h2>
       <div class="section-desc">A few little pictures, all equally special.</div>
     </div>
+
     <div class="panel glass">
       <div class="gallery-wrap">
         <span class="gallery-decoration one">✿</span>
         <span class="gallery-decoration two">♡</span>
+
         <div class="gallery">
+
           <figure class="photo" style="--r:-2deg">
             <img src="photo1.jpg" alt="Foto 1">
             <figcaption>little memory ♡</figcaption>
           </figure>
+
           <figure class="photo" style="--r:2deg">
             <img src="photo2.jpg" alt="Foto 2">
             <figcaption>little memory ♡</figcaption>
           </figure>
+
           <figure class="photo" style="--r:-1deg">
             <img src="photo3.jpg" alt="Foto 3">
             <figcaption>little memory ♡</figcaption>
           </figure>
+
           <figure class="photo" style="--r:2deg">
             <img src="photo4.jpg" alt="Foto 4">
             <figcaption>little memory ♡</figcaption>
           </figure>
+
+          <!-- FOTO TAMBAHAN 5 -->
+          <figure class="photo" style="--r:-2deg">
+            <img src="photo5.jpg" alt="Foto 5">
+            <figcaption>little memory ♡</figcaption>
+          </figure>
+
+          <!-- FOTO TAMBAHAN 6 -->
+          <figure class="photo" style="--r:2deg">
+            <img src="photo6.jpg" alt="Foto 6">
+            <figcaption>little memory ♡</figcaption>
+          </figure>
+
+          <!-- FOTO TAMBAHAN 7 -->
+          <figure class="photo" style="--r:-1deg">
+            <img src="photo7.jpg" alt="Foto 7">
+            <figcaption>little memory ♡</figcaption>
+          </figure>
+
         </div>
       </div>
-      <p class="section-desc center">Four little pictures, one lovely collection. ♡</p>
+
+      <p class="gallery-caption">Seven little pictures, one lovely collection. ♡</p>
     </div>
   </section>
 
@@ -570,15 +722,15 @@ someone who thinks you're special ♡</div>
         </div>
       </div>
 
-      <!-- GANTI ID DI BAWAH DENGAN ID TRACK SPOTIFY YANG ASLI -->
       <iframe
-  src="https://open.spotify.com/embed/track/6PqWdGIYq5xdLaa4zCZfRp?utm_source=generator"
-  width="100%"
-  height="152"
-  frameborder="0"
-  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-  loading="lazy">
-</iframe>
+        src="https://open.spotify.com/embed/track/6PqWdGIYq5xdLaa4zCZfRp?utm_source=generator"
+        width="100%"
+        height="152"
+        frameborder="0"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy">
+      </iframe>
+
       <p class="spotify-help">Lagu diputar melalui pemutar Spotify di halaman ini. Untuk mengganti lagu, cukup ganti ID track pada alamat embed di kode. Spotify mungkin meminta akun atau konfirmasi pemutaran.</p>
     </div>
   </section>
