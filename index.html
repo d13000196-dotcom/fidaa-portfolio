@@ -9,453 +9,268 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 
 <style>
 :root{
-  --pink:#f5c6d8;
-  --pink2:#fbe7ef;
-  --rose:#c85f87;
-  --deep:#8d3f61;
-  --cream:#fff9fb;
-  --ink:#63394b;
-  --muted:#9a7181;
-  --glass:rgba(255,255,255,.74);
-  --line:rgba(190,105,140,.18);
-  --shadow:0 18px 55px rgba(153,74,108,.13);
+--pink:#f5c6d8;--pink2:#fbe7ef;--rose:#c85f87;
+--deep:#8d3f61;--cream:#fff9fb;--ink:#63394b;
+--muted:#9a7181;--glass:rgba(255,255,255,.74);
+--line:rgba(190,105,140,.18);
+--shadow:0 18px 55px rgba(153,74,108,.13)
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  margin:0;
-  background:linear-gradient(145deg,#fff8fb,#fbe8f0 48%,#fff7fa);
-  color:var(--ink);
-  font-family:'DM Sans',sans-serif;
-  overflow-x:hidden;
+margin:0;background:linear-gradient(145deg,#fff8fb,#fbe8f0 48%,#fff7fa);
+color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden
 }
 button{font:inherit;cursor:pointer}
 .hidden{display:none!important}
 svg{display:block}
-
-.bg-hearts{
-  position:fixed;inset:0;pointer-events:none;
-  overflow:hidden;z-index:0;
-}
-.float-heart{
-  position:absolute;bottom:-40px;
-  color:rgba(202,94,139,.2);
-  animation:floatUp linear infinite;
-}
-@keyframes floatUp{
-  to{transform:translateY(-115vh) rotate(25deg);opacity:0}
-}
-.sparkle{
-  position:fixed;pointer-events:none;z-index:0;
-  color:#d98aa8;opacity:.35;
-  animation:twinkle 3s ease-in-out infinite alternate;
-}
-@keyframes twinkle{
-  from{opacity:.15;transform:scale(.7)}
-  to{opacity:.65;transform:scale(1.15)}
-}
-.screen{
-  position:relative;z-index:1;min-height:100svh;
-  display:grid;place-items:center;padding:24px;
-}
-.glass{
-  background:var(--glass);
-  border:1px solid rgba(255,255,255,.85);
-  box-shadow:var(--shadow);
-  backdrop-filter:blur(18px);
-  -webkit-backdrop-filter:blur(18px);
-}
-.lock-card,.envelope-card{
-  width:min(100%,390px);padding:30px 25px;
-  border-radius:30px;text-align:center;
-}
+.bg-hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.float-heart{position:absolute;bottom:-40px;color:rgba(202,94,139,.2);animation:floatUp linear infinite}
+@keyframes floatUp{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+.sparkle{position:fixed;pointer-events:none;z-index:0;color:#d98aa8;opacity:.35;animation:twinkle 3s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.15;transform:scale(.7)}to{opacity:.65;transform:scale(1.15)}}
+.screen{position:relative;z-index:1;min-height:100svh;display:grid;place-items:center;padding:24px}
+.glass{background:var(--glass);border:1px solid rgba(255,255,255,.85);box-shadow:var(--shadow);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.lock-card,.envelope-card{width:min(100%,390px);padding:30px 25px;border-radius:30px;text-align:center}
 .envelope-card{width:min(100%,520px);padding:36px 25px}
-.eyebrow{
-  font-size:.72rem;letter-spacing:.2em;
-  text-transform:uppercase;color:var(--rose);font-weight:700;
-}
-h1,h2,.section-title{
-  font-family:'Playfair Display',serif;font-weight:500;
-}
-.lock-card h1,.envelope-card h1{
-  font-size:2rem;margin:10px 0 6px;
-}
+.eyebrow{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--rose);font-weight:700}
+h1,h2,.section-title{font-family:'Playfair Display',serif;font-weight:500}
+.lock-card h1,.envelope-card h1{font-size:2rem;margin:10px 0 6px}
 .sub{color:var(--muted);font-size:.9rem;line-height:1.7}
 .pin-dots{display:flex;justify-content:center;gap:13px;margin:25px 0}
-.pin-dot{
-  width:11px;height:11px;border:1.5px solid #d68eaa;border-radius:50%;
-}
+.pin-dot{width:11px;height:11px;border:1.5px solid #d68eaa;border-radius:50%}
 .pin-dot.filled{background:var(--rose);border-color:var(--rose)}
-.keypad{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:11px;max-width:260px;margin:0 auto;
-}
-.key{
-  height:55px;border:1px solid var(--line);
-  background:rgba(255,255,255,.75);
-  border-radius:17px;color:var(--deep);
-  font-size:1.1rem;transition:.2s;
-}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;max-width:260px;margin:0 auto}
+.key{height:55px;border:1px solid var(--line);background:rgba(255,255,255,.75);border-radius:17px;color:var(--deep);font-size:1.1rem;transition:.2s}
 .key:active{transform:scale(.94);background:var(--pink2)}
 .key.utility{font-size:.8rem;color:var(--muted)}
 .status{min-height:22px;margin-top:13px;color:var(--rose);font-size:.8rem}
-.envelope{
-  width:210px;height:145px;margin:35px auto 22px;
-  position:relative;cursor:pointer;
-  filter:drop-shadow(0 12px 15px rgba(155,75,109,.15));
-  transition:transform .3s;
-}
-.envelope:hover{transform:translateY(-5px)}
-.env-back{position:absolute;inset:0;background:#e9a9c2;border-radius:12px}
-.env-paper{
-  position:absolute;left:18px;right:18px;top:12px;height:105px;
-  background:#fff9fc;border-radius:8px;
-  display:grid;place-items:center;color:var(--rose);
-  font-family:'Playfair Display',serif;font-style:italic;transition:.5s;
-}
-.env-front{
-  position:absolute;inset:0;
-  background:linear-gradient(145deg,#f5bfd2,#dc8eac);
-  clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);
-  border-radius:0 0 12px 12px;
-}
-.env-flap{
-  position:absolute;inset:0;background:#f8d4e1;
-  clip-path:polygon(0 0,100% 0,50% 58%);
-  transform-origin:top;transition:.5s;
-}
-.envelope.open .env-flap{transform:rotateX(180deg)}
-.envelope.open .env-paper{transform:translateY(-65px)}
-.primary{
-  border:0;border-radius:999px;padding:13px 22px;
-  background:linear-gradient(135deg,#d77e9f,#bd587f);
-  color:white;font-weight:700;
-  box-shadow:0 8px 20px rgba(190,85,128,.22);
-  transition:.2s;
-}
+.primary{border:0;border-radius:999px;padding:13px 22px;background:linear-gradient(135deg,#d77e9f,#bd587f);color:white;font-weight:700;box-shadow:0 8px 20px rgba(190,85,128,.22);transition:.2s}
 .primary:hover{transform:translateY(-2px)}
 .loader-box{text-align:center;width:min(100%,380px)}
 .loader-title{font-family:'Playfair Display',serif;font-size:2rem}
-.progress{
-  height:8px;background:#f2dce5;border-radius:99px;
-  overflow:hidden;margin:20px 0;
+.progress{height:8px;background:#f2dce5;border-radius:99px;overflow:hidden;margin:20px 0}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#e6a3bd,#c65d87);border-radius:99px;transition:width .08s}
+
+/* 01 - ROBOT INTRO */
+#introScreen{
+background:radial-gradient(circle at 50% 40%,#fff 0%,#fff1f6 45%,#f8dce8 100%);
+overflow:hidden
 }
-.progress span{
-  display:block;height:100%;width:0;
-  background:linear-gradient(90deg,#e6a3bd,#c65d87);
-  border-radius:99px;transition:width .08s;
+.intro-content{text-align:center;width:min(100%,390px);position:relative}
+.intro-title{font-family:'Playfair Display',serif;font-size:2.5rem;color:var(--deep);margin:12px 0}
+.intro-desc{color:var(--muted);font-size:.9rem;line-height:1.8}
+.robot-stage{height:240px;display:grid;place-items:center;position:relative}
+.robot{
+width:125px;height:145px;position:relative;
+animation:robotFloat 2.5s ease-in-out infinite;
+filter:drop-shadow(0 15px 12px rgba(165,87,120,.16))
 }
-main{
-  position:relative;z-index:1;max-width:1100px;
-  margin:auto;padding:25px 20px 70px;
+@keyframes robotFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-13px) rotate(2deg)}}
+.robot-head{
+position:absolute;top:22px;left:8px;width:109px;height:91px;
+border-radius:35px;background:linear-gradient(145deg,#fff,#f9dce8);
+border:3px solid #e9b5ca;
+box-shadow:inset -5px -6px 12px rgba(202,110,148,.12)
 }
-.topbar{
-  display:flex;justify-content:space-between;
-  align-items:center;padding:12px 2px 22px;
+.robot-head:before,.robot-head:after{
+content:"";position:absolute;top:35px;width:10px;height:15px;
+background:#a95178;border-radius:50%;animation:blink 4s infinite
 }
+.robot-head:before{left:25px}.robot-head:after{right:25px}
+@keyframes blink{0%,43%,47%,100%{transform:scaleY(1)}45%{transform:scaleY(.1)}}
+.robot-mouth{
+position:absolute;width:17px;height:8px;border-bottom:2px solid #c66c91;
+border-radius:50%;bottom:17px;left:43px
+}
+.robot-antenna{
+position:absolute;top:3px;left:60px;width:4px;height:23px;
+background:#d98aa8;border-radius:9px
+}
+.robot-antenna:after{
+content:"";position:absolute;top:-7px;left:-5px;width:13px;height:13px;
+border-radius:50%;background:#f3a9c6;box-shadow:0 0 12px #efabc8
+}
+.robot-ear{position:absolute;top:51px;width:15px;height:28px;background:#e7a6c0;border-radius:8px}
+.robot-ear.left{left:0}.robot-ear.right{right:0}
+.robot-body{
+position:absolute;bottom:0;left:31px;width:63px;height:38px;
+background:linear-gradient(145deg,#fff,#f1c9d9);
+border:2px solid #e6b2c8;border-radius:19px 19px 13px 13px
+}
+.robot-body:after{
+content:"♡";position:absolute;inset:0;display:grid;place-items:center;
+color:#c66c91;font-size:19px
+}
+.robot-arm{
+position:absolute;top:105px;width:18px;height:39px;
+background:#f5d4e1;border:2px solid #e6b2c8;border-radius:15px
+}
+.robot-arm.left{left:13px;transform:rotate(25deg)}
+.robot-arm.right{right:5px;transform-origin:top;animation:wave 1s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:rotate(-20deg)}50%{transform:rotate(-65deg)}}
+.robot-shadow{position:absolute;bottom:22px;width:105px;height:15px;border-radius:50%;background:rgba(173,91,126,.13);filter:blur(7px);animation:shadow 2.5s infinite}
+@keyframes shadow{50%{transform:scale(.75);opacity:.5}}
+.intro-heart{position:absolute;color:#d77e9f;animation:heartPop 3s ease-in-out infinite}
+.intro-heart.h1{top:30px;left:12%;font-size:25px}
+.intro-heart.h2{right:12%;top:70px;font-size:18px;animation-delay:1s}
+.intro-heart.h3{right:20%;bottom:28px;font-size:22px;animation-delay:1.5s}
+@keyframes heartPop{0%,100%{transform:translateY(0) scale(.8);opacity:.5}50%{transform:translateY(-13px) scale(1.2);opacity:1}}
+.intro-button{margin-top:22px;min-width:180px}
+.intro-button span{display:inline-block;margin-left:5px;animation:arrowMove 1s infinite}
+@keyframes arrowMove{50%{transform:translateX(5px)}}
+
+/* 03 - ENVELOPE */
+.envelope{
+width:210px;height:145px;margin:35px auto 22px;
+position:relative;cursor:pointer;
+filter:drop-shadow(0 12px 15px rgba(155,75,109,.15));
+animation:envelopeFloat 2.7s ease-in-out infinite;
+transform-style:preserve-3d;
+-webkit-tap-highlight-color:transparent
+}
+@keyframes envelopeFloat{
+0%,100%{transform:translateY(0) rotate(-2deg)}
+50%{transform:translateY(-12px) rotate(2deg)}
+}
+.envelope:hover{filter:drop-shadow(0 17px 19px rgba(155,75,109,.24))}
+.envelope:after{
+content:"♡";position:absolute;top:-35px;right:8px;
+color:#d77e9f;font-size:25px;animation:heartPop 2s infinite
+}
+.env-back{position:absolute;inset:0;background:#e9a9c2;border-radius:12px}
+.env-paper{
+position:absolute;left:18px;right:18px;top:12px;height:105px;
+background:#fff9fc;border-radius:8px;display:grid;place-items:center;
+color:var(--rose);font-family:'Playfair Display',serif;font-style:italic;
+transition:.7s;z-index:1
+}
+.env-front{
+position:absolute;inset:0;
+background:linear-gradient(145deg,#f5bfd2,#dc8eac);
+clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);
+border-radius:0 0 12px 12px;z-index:2
+}
+.env-flap{
+position:absolute;inset:0;background:#f8d4e1;
+clip-path:polygon(0 0,100% 0,50% 58%);
+transform-origin:top;transition:.65s;z-index:3
+}
+.envelope.open{animation:none}
+.envelope.open .env-flap{transform:rotateX(180deg)}
+.envelope.open .env-paper{transform:translateY(-75px);z-index:4}
+
+/* 04 - LETTER TRANSITION */
+#letterTransition{
+background:radial-gradient(circle at center,#fff,#fff0f6 70%,#f7dce8);
+overflow:hidden
+}
+.letter-scene{text-align:center;width:min(100%,410px)}
+.letter-card{
+background:rgba(255,255,255,.83);border:1px solid white;
+border-radius:25px;padding:30px 24px;
+box-shadow:0 20px 55px rgba(170,85,120,.14);
+animation:letterAppear 1s cubic-bezier(.2,.8,.2,1) both
+}
+@keyframes letterAppear{
+from{opacity:0;transform:translateY(45px) scale(.85) rotate(-4deg)}
+to{opacity:1;transform:translateY(0) scale(1) rotate(0)}
+}
+.letter-icon{font-size:3.5rem;display:block;animation:letterBounce 2s infinite}
+@keyframes letterBounce{50%{transform:translateY(-10px) rotate(5deg)}}
+.letter-card h1{color:var(--deep);font-size:2rem;margin:13px 0}
+.letter-card p{color:var(--muted);line-height:1.9;font-size:.9rem}
+.letter-decoration{position:absolute;color:#d98aa8;pointer-events:none;animation:heartPop 3s infinite}
+.letter-decoration.a{top:20%;left:12%;font-size:27px}
+.letter-decoration.b{bottom:20%;right:12%;font-size:23px}
+
+main{position:relative;z-index:1;max-width:1100px;margin:auto;padding:25px 20px 70px}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 2px 22px}
 .brand{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--deep)}
-.tiny-pill{
-  font-size:.75rem;color:var(--rose);
-  background:#fff8fb;border:1px solid var(--line);
-  padding:8px 12px;border-radius:99px;
-}
-.hero{
-  padding:clamp(28px,6vw,65px) 25px;
-  text-align:center;border-radius:32px;
-  overflow:hidden;position:relative;
-}
-.hero:before,.hero:after{
-  content:'♡';position:absolute;color:rgba(201,95,136,.16);
-  font-size:6rem;
-}
-.hero:before{left:5%;top:8%}
-.hero:after{right:6%;bottom:0}
-.hero h1{
-  font-size:clamp(2.7rem,8vw,5rem);
-  color:var(--deep);margin:12px 0;
-}
+.tiny-pill{font-size:.75rem;color:var(--rose);background:#fff8fb;border:1px solid var(--line);padding:8px 12px;border-radius:99px}
+.hero{padding:clamp(28px,6vw,65px) 25px;text-align:center;border-radius:32px;overflow:hidden;position:relative}
+.hero:before,.hero:after{content:'♡';position:absolute;color:rgba(201,95,136,.16);font-size:6rem}
+.hero:before{left:5%;top:8%}.hero:after{right:6%;bottom:0}
+.hero h1{font-size:clamp(2.7rem,8vw,5rem);color:var(--deep);margin:12px 0}
 .hero p{max-width:560px;margin:0 auto;color:var(--muted);line-height:1.8}
-.hero .made{
-  margin-top:18px;color:var(--rose);
-  font-family:'Playfair Display',serif;font-style:italic;
-}
+.hero .made{margin-top:18px;color:var(--rose);font-family:'Playfair Display',serif;font-style:italic}
 .section{margin-top:52px;scroll-margin-top:20px}
 .section-head{text-align:center;margin-bottom:22px}
-.section-title{
-  font-size:clamp(1.8rem,5vw,2.5rem);
-  color:var(--deep);margin:0 0 7px;
-}
+.section-title{font-size:clamp(1.8rem,5vw,2.5rem);color:var(--deep);margin:0 0 7px}
 .section-desc{font-size:.88rem;color:var(--muted);line-height:1.7}
 .panel{border-radius:26px;padding:clamp(18px,4vw,28px)}
 .center{text-align:center}
 
-/* =========================
-   GALLERY - PHOTO BOOK STYLE
-========================= */
+/* GALLERY */
+.gallery-wrap{position:relative;padding:25px 12px 30px}
+.gallery-decoration{position:absolute;color:#d88ba7;opacity:.7;pointer-events:none;z-index:3}
+.gallery-decoration.one{top:0;left:1%;font-size:27px}
+.gallery-decoration.two{right:2%;bottom:0;font-size:30px}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 34px;max-width:900px;margin:auto;padding:12px 5px 22px;position:relative}
+.photo{position:relative;background:#fffdfd;border:10px solid #fff;border-bottom-width:43px;border-radius:7px;box-shadow:0 15px 32px rgba(120,60,85,.13),0 3px 8px rgba(120,60,85,.06);transform:rotate(var(--r));padding:0;overflow:visible;transition:transform .35s ease,box-shadow .35s ease;cursor:zoom-in}
+.photo:after{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid rgba(160,100,125,.08)}
+.photo:before{content:"";position:absolute;top:-17px;left:50%;transform:translateX(-50%) rotate(-4deg);width:78px;height:25px;background:rgba(239,185,204,.68);z-index:2;clip-path:polygon(0 0,100% 0,94% 100%,5% 90%)}
+.photo img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:linear-gradient(145deg,#f8dbe6,#fff3f7);border-radius:2px}
+.photo figcaption{position:absolute;left:0;right:0;bottom:-36px;text-align:center;font-family:'Playfair Display',serif;font-size:.95rem;color:#a76a83}
+.photo:hover{transform:rotate(0deg) translateY(-7px) scale(1.025);box-shadow:0 22px 42px rgba(120,60,85,.2);z-index:4}
+.photo:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 17px);justify-self:center}
+.gallery-caption{margin:18px 0 0;font-size:.9rem;color:var(--muted);text-align:center}
 
-.gallery-wrap{
-  position:relative;
-  padding:25px 12px 30px;
-}
-
-.gallery-decoration{
-  position:absolute;
-  color:#d88ba7;
-  opacity:.7;
-  pointer-events:none;
-  z-index:3;
-}
-.gallery-decoration.one{
-  top:0;left:1%;font-size:27px;
-}
-.gallery-decoration.two{
-  right:2%;bottom:0;font-size:30px;
-}
-
-/* LAYOUT 7 FOTO */
-.gallery{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:38px 34px;
-  max-width:900px;
-  margin:auto;
-  padding:12px 5px 22px;
-  position:relative;
-}
-
-/* KERTAS FOTO */
-.photo{
-  position:relative;
-  background:#fffdfd;
-  border:10px solid #fff;
-  border-bottom-width:43px;
-  border-radius:7px;
-  box-shadow:
-    0 15px 32px rgba(120,60,85,.13),
-    0 3px 8px rgba(120,60,85,.06);
-  transform:rotate(var(--r));
-  padding:0;
-  overflow:visible;
-  transition:transform .35s ease,box-shadow .35s ease;
-  cursor:zoom-in;
-}
-
-/* EFEK KERTAS */
-.photo:after{
-  content:"";
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-  border:1px solid rgba(160,100,125,.08);
-}
-
-/* SELotip PINK */
-.photo:before{
-  content:"";
-  position:absolute;
-  top:-17px;
-  left:50%;
-  transform:translateX(-50%) rotate(-4deg);
-  width:78px;
-  height:25px;
-  background:rgba(239,185,204,.68);
-  z-index:2;
-  clip-path:polygon(0 0,100% 0,94% 100%,5% 90%);
-  box-shadow:0 2px 5px rgba(160,90,120,.05);
-}
-
-/* FOTO */
-.photo img{
-  width:100%;
-  aspect-ratio:4/5;
-  object-fit:cover;
-  display:block;
-  background:linear-gradient(145deg,#f8dbe6,#fff3f7);
-  border-radius:2px;
-}
-
-/* CAPTION FOTO */
-.photo figcaption{
-  position:absolute;
-  left:0;
-  right:0;
-  bottom:-36px;
-  text-align:center;
-  font-family:'Playfair Display',serif;
-  font-size:.95rem;
-  color:#a76a83;
-  letter-spacing:.01em;
-}
-
-/* HOVER */
-.photo:hover{
-  transform:rotate(0deg) translateY(-7px) scale(1.025);
-  box-shadow:
-    0 22px 42px rgba(120,60,85,.2),
-    0 5px 12px rgba(120,60,85,.08);
-  z-index:4;
-}
-
-/* FOTO TERAKHIR DI TENGAH */
-.photo:last-child:nth-child(odd){
-  grid-column:1 / -1;
-  width:calc(50% - 17px);
-  justify-self:center;
-}
-
-/* KETERANGAN GALLERY */
-.gallery-caption{
-  margin:18px 0 0;
-  font-size:.9rem;
-  color:var(--muted);
-  text-align:center;
-}
-
-/* BAGIAN LAIN */
+/* OTHER DASHBOARD FEATURES */
 .cards-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.note-card{
-  background:rgba(255,255,255,.78);border:1px solid var(--line);
-  border-radius:18px;padding:17px;line-height:1.65;font-size:.9rem;
-}
+.note-card{background:rgba(255,255,255,.78);border:1px solid var(--line);border-radius:18px;padding:17px;line-height:1.65;font-size:.9rem}
 .diary-list{display:grid;gap:12px}
 .diary-entry{border-left:3px solid #e6a1bb;padding:5px 0 5px 16px}
-.diary-entry h4{
-  font-family:'Playfair Display',serif;margin:0 0 5px;color:var(--deep);
-}
+.diary-entry h4{font-family:'Playfair Display',serif;margin:0 0 5px;color:var(--deep)}
 .diary-entry p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.7}
 .action-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.soft-btn{
-  border:1px solid var(--line);background:#fff9fc;
-  color:var(--deep);padding:10px 15px;border-radius:99px;
-}
-.result{
-  margin-top:15px;padding:16px;border-radius:18px;
-  background:#fff8fb;color:var(--deep);
-  line-height:1.7;min-height:55px;
-}
+.soft-btn{border:1px solid var(--line);background:#fff9fc;color:var(--deep);padding:10px 15px;border-radius:99px}
+.result{margin-top:15px;padding:16px;border-radius:18px;background:#fff8fb;color:var(--deep);line-height:1.7;min-height:55px}
 .mood-options{display:flex;gap:9px;flex-wrap:wrap}
-.mood{
-  border:1px solid var(--line);background:white;
-  border-radius:99px;padding:10px 13px;color:var(--deep);
-}
+.mood{border:1px solid var(--line);background:white;border-radius:99px;padding:10px 13px;color:var(--deep)}
 .mood.active{background:#f6d5e2;border-color:#d98aa8}
 .player{display:flex;gap:17px;align-items:center;flex-wrap:wrap}
-.album{
-  width:105px;height:105px;border-radius:20px;
-  background:linear-gradient(145deg,#f6cbdc,#fff4f8);
-  display:grid;place-items:center;
-  box-shadow:inset 0 0 0 1px #fff;
-}
+.album{width:105px;height:105px;border-radius:20px;background:linear-gradient(145deg,#f6cbdc,#fff4f8);display:grid;place-items:center;box-shadow:inset 0 0 0 1px #fff}
 .album svg{width:52px;height:52px;color:#bd6688}
 .track{flex:1;min-width:150px}
-.track h3{
-  font-family:'Playfair Display',serif;
-  font-size:1.4rem;margin:0 0 5px;color:var(--deep);
-}
+.track h3{font-family:'Playfair Display',serif;font-size:1.4rem;margin:0 0 5px;color:var(--deep)}
 .track p{margin:0 0 12px;color:var(--muted);font-size:.85rem}
-.spotify-frame{
-  display:block;width:100%;height:152px;
-  border:0;border-radius:16px;margin-top:18px;background:#fff;
-}
 .spotify-help{font-size:.8rem;color:var(--muted);line-height:1.6;margin:12px 2px 0}
-.letter{
-  background:linear-gradient(145deg,#fffdfd,#fff0f5);
-  border:1px dashed #e3a1ba;border-radius:20px;padding:22px;
-  font-family:'Playfair Display',serif;font-size:1.08rem;
-  line-height:1.9;color:#81506a;white-space:pre-line;
-}
+.letter{background:linear-gradient(145deg,#fffdfd,#fff0f5);border:1px dashed #e3a1ba;border-radius:20px;padding:22px;font-family:'Playfair Display',serif;font-size:1.08rem;line-height:1.9;color:#81506a;white-space:pre-line}
 .rating-stars{display:flex;justify-content:center;gap:8px;margin:15px 0}
 .star{font-size:2rem;border:0;background:none;color:#d9bdc9;padding:3px}
 .star.selected{color:#e5aa38}
-.footer{
-  text-align:center;padding:45px 10px 10px;
-  color:#b18498;font-family:'Playfair Display',serif;font-style:italic;
-}
-.modal{
-  position:fixed;inset:0;z-index:10;
-  background:rgba(55,25,40,.78);
-  display:grid;place-items:center;padding:18px;
-}
-.modal-box{
-  max-width:850px;width:100%;padding:14px;
-  border-radius:22px;text-align:center;
-}
-.modal-box img{
-  display:block;width:100%;max-height:75vh;
-  object-fit:contain;border-radius:13px;
-}
+.footer{text-align:center;padding:45px 10px 10px;color:#b18498;font-family:'Playfair Display',serif;font-style:italic}
+.modal{position:fixed;inset:0;z-index:10;background:rgba(55,25,40,.78);display:grid;place-items:center;padding:18px}
+.modal-box{max-width:850px;width:100%;padding:14px;border-radius:22px;text-align:center}
+.modal-box img{display:block;width:100%;max-height:75vh;object-fit:contain;border-radius:13px}
 .modal-box button{margin-top:12px}
 
-/* RESPONSIVE */
 @media(max-width:650px){
-  main{padding:15px 14px 55px}
-
-  .gallery-wrap{
-    padding:22px 2px 25px;
-  }
-
-  .gallery{
-    gap:32px 19px;
-    padding:12px 2px 18px;
-  }
-
-  .photo{
-    border-width:8px;
-    border-bottom-width:37px;
-  }
-
-  .photo img{
-    aspect-ratio:4/5;
-  }
-
-  .photo figcaption{
-    bottom:-31px;
-    font-size:.8rem;
-  }
-
-  .photo:before{
-    width:65px;
-    height:21px;
-    top:-14px;
-  }
-
-  .photo:last-child:nth-child(odd){
-    width:calc(50% - 10px);
-  }
-
-  .cards-list{grid-template-columns:1fr}
-  .hero:before,.hero:after{font-size:4rem}
-  .topbar{padding-bottom:15px}
+main{padding:15px 14px 55px}
+.gallery-wrap{padding:22px 2px 25px}
+.gallery{gap:32px 19px;padding:12px 2px 18px}
+.photo{border-width:8px;border-bottom-width:37px}
+.photo img{aspect-ratio:4/5}
+.photo figcaption{bottom:-31px;font-size:.8rem}
+.photo:before{width:65px;height:21px;top:-14px}
+.photo:last-child:nth-child(odd){width:calc(50% - 10px)}
+.cards-list{grid-template-columns:1fr}
+.hero:before,.hero:after{font-size:4rem}
+.topbar{padding-bottom:15px}
 }
-
 @media(max-width:370px){
-  .keypad{gap:8px}
-  .key{height:50px}
-
-  .gallery{
-    gap:27px 13px;
-  }
-
-  .photo{
-    border-width:6px;
-    border-bottom-width:33px;
-  }
-
-  .photo figcaption{
-    font-size:.72rem;
-    bottom:-28px;
-  }
+.keypad{gap:8px}.key{height:50px}
+.gallery{gap:27px 13px}
+.photo{border-width:6px;border-bottom-width:33px}
+.photo figcaption{font-size:.72rem;bottom:-28px}
 }
-
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{
-    scroll-behavior:auto!important;
-    animation:none!important;transition:none!important;
-  }
+*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
 </style>
 </head>
@@ -463,179 +278,165 @@ main{
 <body>
 <div class="bg-hearts" id="hearts"></div>
 
-<!-- OPENING 1: PIN -->
-<section class="screen" id="pinScreen">
-  <div class="lock-card glass">
-    <div class="eyebrow">a little secret place ♡</div>
-    <h1>Just for you</h1>
-    <p class="sub">STOPP SAYANGGG, masukinnn pin duluuu untukk membukaa sesuatuu yanggg kecill tapii spesialll</p>
-    <div class="pin-dots" id="pinDots">
-      <i class="pin-dot"></i><i class="pin-dot"></i><i class="pin-dot"></i>
-      <i class="pin-dot"></i><i class="pin-dot"></i><i class="pin-dot"></i>
-    </div>
-    <div class="keypad">
-      <button class="key" data-key="1">1</button>
-      <button class="key" data-key="2">2</button>
-      <button class="key" data-key="3">3</button>
-      <button class="key" data-key="4">4</button>
-      <button class="key" data-key="5">5</button>
-      <button class="key" data-key="6">6</button>
-      <button class="key" data-key="7">7</button>
-      <button class="key" data-key="8">8</button>
-      <button class="key" data-key="9">9</button>
-      <button class="key utility" data-key="clear">HAPUS</button>
-      <button class="key" data-key="0">0</button>
-      <button class="key utility" data-key="enter">BUKA ♡</button>
-    </div>
-    <div class="status" id="pinStatus"></div>
+<!-- 01 ROBOT INTRO -->
+<section class="screen" id="introScreen">
+ <div class="intro-content">
+  <span class="intro-heart h1">♡</span>
+  <span class="intro-heart h2">✧</span>
+  <span class="intro-heart h3">♥</span>
+
+  <div class="eyebrow">a tiny surprise for you</div>
+  <div class="robot-stage">
+   <div class="robot-shadow"></div>
+   <div class="robot">
+    <div class="robot-antenna"></div>
+    <div class="robot-ear left"></div>
+    <div class="robot-ear right"></div>
+    <div class="robot-head"><div class="robot-mouth"></div></div>
+    <div class="robot-body"></div>
+    <div class="robot-arm left"></div>
+    <div class="robot-arm right"></div>
+   </div>
   </div>
+  <h1 class="intro-title">Hiii, Pretty! ♡</h1>
+  <p class="intro-desc">Hellooo! Ada sesuatu yang kecil dan manis buat kamu. Tapi sebelum itu, ikuti aku dulu, yaa!</p>
+  <button class="primary intro-button" id="startIntro">Let's gooo <span>♡</span></button>
+ </div>
 </section>
 
-<!-- OPENING 2: ENVELOPE -->
+<!-- 02 PIN -->
+<section class="screen hidden" id="pinScreen">
+ <div class="lock-card glass">
+  <div class="eyebrow">a little secret place ♡</div>
+  <h1>Just for you</h1>
+  <p class="sub">STOPP SAYANGGG, masukinnn pin duluuu untukk membukaa sesuatuu yanggg kecill tapii spesialll</p>
+  <div class="pin-dots" id="pinDots">
+   <i class="pin-dot"></i><i class="pin-dot"></i><i class="pin-dot"></i>
+   <i class="pin-dot"></i><i class="pin-dot"></i><i class="pin-dot"></i>
+  </div>
+  <div class="keypad">
+   <button class="key" data-key="1">1</button><button class="key" data-key="2">2</button><button class="key" data-key="3">3</button>
+   <button class="key" data-key="4">4</button><button class="key" data-key="5">5</button><button class="key" data-key="6">6</button>
+   <button class="key" data-key="7">7</button><button class="key" data-key="8">8</button><button class="key" data-key="9">9</button>
+   <button class="key utility" data-key="clear">HAPUS</button><button class="key" data-key="0">0</button><button class="key utility" data-key="enter">BUKA ♡</button>
+  </div>
+  <div class="status" id="pinStatus"></div>
+ </div>
+</section>
+
+<!-- 03 ENVELOPE -->
 <section class="screen hidden" id="envelopeScreen">
-  <div class="envelope-card glass">
-    <div class="eyebrow">you have a little letter</div>
-    <h1>Something for you ♡</h1>
-    <p class="sub">adaa surattt kecill nihh yangg menungguu untukkk dibukaaa</p>
-    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Buka amplop">
-      <div class="env-back"></div>
-      <div class="env-paper">For you, pretty ♡</div>
-      <div class="env-front"></div>
-      <div class="env-flap"></div>
-    </div>
-    <button class="primary" id="openEnvelope">Open my letter</button>
+ <div class="envelope-card glass">
+  <div class="eyebrow">you have a little letter</div>
+  <h1>Something for you ♡</h1>
+  <p class="sub">adaa surattt kecill nihh yangg menungguu untukkk dibukaaa</p>
+  <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Buka amplop">
+   <div class="env-back"></div>
+   <div class="env-paper">For you, pretty ♡</div>
+   <div class="env-front"></div>
+   <div class="env-flap"></div>
   </div>
+  <p class="sub">sentuh amplopnya untuk membuka surat ♡</p>
+ </div>
 </section>
 
-<!-- OPENING 3: LOADING -->
-<section class="screen hidden" id="loadingScreen">
-  <div class="loader-box">
-    <div class="eyebrow">preparing little happiness</div>
-    <div class="loader-title">A little moment for you ♡</div>
-    <p class="sub" id="loadingCopy">Mengumpulkan hal-hal manis...</p>
-    <div class="progress"><span id="progressBar"></span></div>
-    <strong id="progressNumber" style="color:var(--rose)">0%</strong>
+<!-- 04 LETTER TRANSITION -->
+<section class="screen hidden" id="letterTransition">
+ <span class="letter-decoration a">♡</span>
+ <span class="letter-decoration b">✧</span>
+ <div class="letter-scene">
+  <div class="letter-card">
+   <span class="letter-icon">💌</span>
+   <div class="eyebrow">a little message for you</div>
+   <h1>Dear, Pretty ♡</h1>
+   <p>Haiii kamuuu! Akhirnyaa surat kecil ini berhasil dibuka. Ada banyak hal manis yang sudah disiapkan khusus buat kamu.</p>
+   <p>Siap-siap yaaa, karena sekarang kamu akan masuk ke little world yang penuh kenangan dan kejutan kecil. ♡</p>
+   <div class="eyebrow">with lots of love ✿</div>
   </div>
+ </div>
+</section>
+
+<!-- 05 LOADING -->
+<section class="screen hidden" id="loadingScreen">
+ <div class="loader-box">
+  <div class="eyebrow">preparing little happiness</div>
+  <div class="loader-title">A little moment for you ♡</div>
+  <p class="sub" id="loadingCopy">Mengumpulkan hal-hal manis...</p>
+  <div class="progress"><span id="progressBar"></span></div>
+  <strong id="progressNumber" style="color:var(--rose)">0%</strong>
+ </div>
 </section>
 
 <!-- MAIN DASHBOARD -->
 <main id="dashboard" class="hidden">
-  <div class="topbar">
-    <div class="brand">a little world ♡</div>
-    <div class="tiny-pill">made with love</div>
+ <div class="topbar">
+  <div class="brand">a little world ♡</div>
+  <div class="tiny-pill">made with love</div>
+ </div>
+
+ <header class="hero glass">
+  <div class="eyebrow">a little place made for you ♡</div>
+  <h1>Hi, Pretty! ♡</h1>
+  <p>Welcome to Your Little World. A tiny collection of memories, smiles, and little things I want you to see.</p>
+  <div class="made">made with love ♡</div>
+ </header>
+
+ <section class="section" id="gallery">
+  <div class="section-head">
+   <h2 class="section-title">A Little Gallery ♡</h2>
+   <div class="section-desc">A few little pictures, all equally special.</div>
   </div>
-
-  <header class="hero glass">
-    <div class="eyebrow">a little place made for you ♡</div>
-    <h1>Hi, Pretty! ♡</h1>
-    <p>Welcome to Your Little World. A tiny collection of memories, smiles, and little things I want you to see.</p>
-    <div class="made">made with love ♡</div>
-  </header>
-
-  <section class="section" id="gallery">
-    <div class="section-head">
-      <h2 class="section-title">A Little Gallery ♡</h2>
-      <div class="section-desc">A few little pictures, all equally special.</div>
+  <div class="panel glass">
+   <div class="gallery-wrap">
+    <span class="gallery-decoration one">✿</span><span class="gallery-decoration two">♡</span>
+    <div class="gallery">
+     <figure class="photo" style="--r:-2deg"><img src="photo1.jpg" alt="Foto 1"><figcaption>little memory ♡</figcaption></figure>
+     <figure class="photo" style="--r:2deg"><img src="photo2.jpg" alt="Foto 2"><figcaption>little memory ♡</figcaption></figure>
+     <figure class="photo" style="--r:-1deg"><img src="photo3.jpg" alt="Foto 3"><figcaption>little memory ♡</figcaption></figure>
+     <figure class="photo" style="--r:2deg"><img src="photo4.jpg" alt="Foto 4"><figcaption>little memory ♡</figcaption></figure>
+     <figure class="photo" style="--r:-2deg"><img src="photo5.jpg" alt="Foto 5"><figcaption>little memory ♡</figcaption></figure>
+     <figure class="photo" style="--r:2deg"><img src="photo6.jpg" alt="Foto 6"><figcaption>little memory ♡</figcaption></figure>
+     <figure class="photo" style="--r:-1deg"><img src="photo7.jpg" alt="Foto 7"><figcaption>little memory ♡</figcaption></figure>
     </div>
+   </div>
+   <p class="gallery-caption">Seven little pictures, one lovely collection. ♡</p>
+  </div>
+ </section>
 
-    <div class="panel glass">
-      <div class="gallery-wrap">
-        <span class="gallery-decoration one">✿</span>
-        <span class="gallery-decoration two">♡</span>
+ <section class="section" id="things">
+  <div class="section-head"><h2 class="section-title">Things I Like About You</h2><div class="section-desc">Hal-hal kecil yang mungkin tidak kamu sadari.</div></div>
+  <div class="cards-list">
+   <div class="note-card">kamuu tuuu lucuuu tapii ga lucuu kaloo bikinn kesell</div>
+   <div class="note-card">caraaa kamuu bt tuu bikinn akuu seringg bingung loo</div>
+   <div class="note-card">akuu tuuuu tungguinn kamuu ngechatt looo</div>
+   <div class="note-card">caraa kamuu manggill akuuu</div>
+  </div>
+ </section>
 
-        <div class="gallery">
+ <section class="section" id="moments">
+  <div class="section-head"><h2 class="section-title">Our Little Moments</h2><div class="section-desc">Cerita kecil yang punya tempat sendiri.</div></div>
+  <div class="panel glass diary-list">
+   <div class="diary-entry"><h4>That one little conversation</h4><p>[Tulis obrolan atau momen lucu kalian di sini.]</p></div>
+   <div class="diary-entry"><h4>A random happy moment</h4><p>[Ceritakan momen sederhana yang masih kamu ingat.]</p></div>
+   <div class="diary-entry"><h4>Something I still remember</h4><p>[Tambahkan kenangan lain di sini.]</p></div>
+  </div>
+ </section>
 
-          <figure class="photo" style="--r:-2deg">
-            <img src="photo1.jpg" alt="Foto 1">
-            <figcaption>little memory ♡</figcaption>
-          </figure>
+ <section class="section" id="openwhen">
+  <div class="section-head"><h2 class="section-title">Open When You Need It</h2><div class="section-desc">Pilih surat kecil sesuai suasana hatimu.</div></div>
+  <div class="panel glass">
+   <div class="action-row">
+    <button class="soft-btn" onclick="showWhen('sad')">saat sedih ♡</button>
+    <button class="soft-btn" onclick="showWhen('tired')">saat capek ☁</button>
+    <button class="soft-btn" onclick="showWhen('doubt')">saat senang ✿</button>
+   </div>
+   <div class="result" id="whenResult">pilihhh satuu pesann dii atass yaa, adaa kataa-kataa kecill untukkk muu loo sayangg</div>
+  </div>
+ </section>
 
-          <figure class="photo" style="--r:2deg">
-            <img src="photo2.jpg" alt="Foto 2">
-            <figcaption>little memory ♡</figcaption>
-          </figure>
-
-          <figure class="photo" style="--r:-1deg">
-            <img src="photo3.jpg" alt="Foto 3">
-            <figcaption>little memory ♡</figcaption>
-          </figure>
-
-          <figure class="photo" style="--r:2deg">
-            <img src="photo4.jpg" alt="Foto 4">
-            <figcaption>little memory ♡</figcaption>
-          </figure>
-
-          <!-- FOTO TAMBAHAN 5 -->
-          <figure class="photo" style="--r:-2deg">
-            <img src="photo5.jpg" alt="Foto 5">
-            <figcaption>little memory ♡</figcaption>
-          </figure>
-
-          <!-- FOTO TAMBAHAN 6 -->
-          <figure class="photo" style="--r:2deg">
-            <img src="photo6.jpg" alt="Foto 6">
-            <figcaption>little memory ♡</figcaption>
-          </figure>
-
-          <!-- FOTO TAMBAHAN 7 -->
-          <figure class="photo" style="--r:-1deg">
-            <img src="photo7.jpg" alt="Foto 7">
-            <figcaption>little memory ♡</figcaption>
-          </figure>
-
-        </div>
-      </div>
-
-      <p class="gallery-caption">Seven little pictures, one lovely collection. ♡</p>
-    </div>
-  </section>
-
-  <section class="section" id="things">
-    <div class="section-head">
-      <h2 class="section-title">Things I Like About You</h2>
-      <div class="section-desc">Hal-hal kecil yang mungkin tidak kamu sadari.</div>
-    </div>
-    <div class="cards-list">
-      <div class="note-card">kamuu tuuu lucuuu tapii ga lucuu kaloo bikinn kesell</div>
-      <div class="note-card">caraaa kamuu bt tuu bikinn akuu seringg bingung loo</div>
-      <div class="note-card">akuu tuuuu tungguinn kamuu ngechatt looo</div>
-      <div class="note-card">caraa kamuu manggill akuuu</div>
-    </div>
-  </section>
-
-  <section class="section" id="moments">
-    <div class="section-head">
-      <h2 class="section-title">Our Little Moments</h2>
-      <div class="section-desc">Cerita kecil yang punya tempat sendiri.</div>
-    </div>
-    <div class="panel glass diary-list">
-      <div class="diary-entry"><h4>That one little conversation</h4><p>[Tulis obrolan atau momen lucu kalian di sini.]</p></div>
-      <div class="diary-entry"><h4>A random happy moment</h4><p>[Ceritakan momen sederhana yang masih kamu ingat.]</p></div>
-      <div class="diary-entry"><h4>Something I still remember</h4><p>[Tambahkan kenangan lain di sini.]</p></div>
-    </div>
-  </section>
-
-  <section class="section" id="openwhen">
-    <div class="section-head">
-      <h2 class="section-title">Open When You Need It</h2>
-      <div class="section-desc">Pilih surat kecil sesuai suasana hatimu.</div>
-    </div>
-    <div class="panel glass">
-      <div class="action-row">
-        <button class="soft-btn" onclick="showWhen('sad')">saat sedih ♡</button>
-        <button class="soft-btn" onclick="showWhen('tired')">saat capek ☁</button>
-        <button class="soft-btn" onclick="showWhen('doubt')">saat senang ✿</button>
-      </div>
-      <div class="result" id="whenResult">pilihhh satuu pesann dii atass yaa, adaa kataa-kataa kecill untukkk muu loo sayangg</div>
-    </div>
-  </section>
-
-  <section class="section" id="secret">
-    <div class="section-head">
-      <h2 class="section-title">A Secret Letter</h2>
-      <div class="section-desc">A little letter, written just for you.</div>
-    </div>
-    <div class="letter" id="secretLetter">Hai, cayanggg ♡
+ <section class="section" id="secret">
+  <div class="section-head"><h2 class="section-title">A Secret Letter</h2><div class="section-desc">A little letter, written just for you.</div></div>
+  <div class="letter" id="secretLetter">Hai, cayanggg ♡
 
 akuuu cumaa mauu bilangg makasiii yaa sudaa nunggu akuu responn kamuu.
 
@@ -643,381 +444,358 @@ maaappp yaa kaloo udaa nungguu lamaa, maapp jugaa kaloo akuu seringg baddmodd it
 
 With a little kindness,
 someone who thinks you're special ♡</div>
-  </section>
+ </section>
 
-  <section class="section" id="surprise">
-    <div class="section-head">
-      <h2 class="section-title">Random Surprise</h2>
-      <div class="section-desc">Coba tekan tombolnya, siapa tahu kamu dapat pesan baru.</div>
-    </div>
-    <div class="panel glass center">
-      <button class="primary" onclick="randomSurprise()">Open a little surprise ♡</button>
-      <div class="result" id="surpriseResult">Your little surprise is waiting...</div>
-    </div>
-  </section>
+ <section class="section" id="surprise">
+  <div class="section-head"><h2 class="section-title">Random Surprise</h2><div class="section-desc">Coba tekan tombolnya, siapa tahu kamu dapat pesan baru.</div></div>
+  <div class="panel glass center">
+   <button class="primary" onclick="randomSurprise()">Open a little surprise ♡</button>
+   <div class="result" id="surpriseResult">Your little surprise is waiting...</div>
+  </div>
+ </section>
 
-  <section class="section" id="diary">
-    <div class="section-head">
-      <h2 class="section-title">Little Diary</h2>
-      <div class="section-desc">A few notes from my little corner.</div>
-    </div>
-    <div class="panel glass diary-list">
-      <div class="diary-entry"><h4>Dear diary,</h4><p>adaloo seseoranggg yangg kehadirannyaa bisaa membuattt hariii - harii kuu bisa menyenangkan. dann kamuuu ituu loo orang nyaaaa ♡</p></div>
-      <div class="diary-entry"><h4>Little thought</h4><p>semogaa kamuu selaluu menemukannn hal-hal kecill yangg bisaa bikinnn kamuu senanggg</p></div>
-      <div class="diary-entry"><h4>One more thing</h4><p>jangan terlalu keras sama diri sendiri, yaaa. kamu sudah melakukan yang terbaik koo.</p></div>
-    </div>
-  </section>
+ <section class="section" id="diary">
+  <div class="section-head"><h2 class="section-title">Little Diary</h2><div class="section-desc">A few notes from my little corner.</div></div>
+  <div class="panel glass diary-list">
+   <div class="diary-entry"><h4>Dear diary,</h4><p>adaloo seseoranggg yangg kehadirannyaa bisaa membuattt hariii - harii kuu bisa menyenangkan. dann kamuuu ituu loo orang nyaaaa ♡</p></div>
+   <div class="diary-entry"><h4>Little thought</h4><p>semogaa kamuu selaluu menemukannn hal-hal kecill yangg bisaa bikinnn kamuu senanggg</p></div>
+   <div class="diary-entry"><h4>One more thing</h4><p>jangan terlalu keras sama diri sendiri, yaaa. kamu sudah melakukan yang terbaik koo.</p></div>
+  </div>
+ </section>
 
-  <section class="section" id="daily">
-    <div class="section-head">
-      <h2 class="section-title">Daily Sweet Note</h2>
-      <div class="section-desc">Satu pesan kecil, kapan pun kamu mau.</div>
-    </div>
-    <div class="panel glass center">
-      <div style="font-size:2rem;color:#ce7e9e">♡</div>
-      <div class="result" id="dailyNote">Tekan tombol di bawah untuk membuka pesan manis.</div>
-      <button class="soft-btn" onclick="newDailyNote()">Another sweet note</button>
-    </div>
-  </section>
+ <section class="section" id="daily">
+  <div class="section-head"><h2 class="section-title">Daily Sweet Note</h2><div class="section-desc">Satu pesan kecil, kapan pun kamu mau.</div></div>
+  <div class="panel glass center">
+   <div style="font-size:2rem;color:#ce7e9e">♡</div>
+   <div class="result" id="dailyNote">Tekan tombol di bawah untuk membuka pesan manis.</div>
+   <button class="soft-btn" onclick="newDailyNote()">Another sweet note</button>
+  </div>
+ </section>
 
-  <section class="section" id="gift">
-    <div class="section-head">
-      <h2 class="section-title">Virtual Gift Box</h2>
-      <div class="section-desc">Ada hadiah kecil yang menunggu dibuka.</div>
-    </div>
-    <div class="panel glass center">
-      <button id="giftButton" onclick="openGift()" style="border:0;background:none;padding:10px" aria-label="Buka hadiah">
-        <svg width="100" height="100" viewBox="0 0 100 100" fill="none" aria-hidden="true">
-          <path d="M15 42h70v47H15z" fill="#EBAFC5"/>
-          <path d="M10 34h80v16H10z" fill="#D77E9F"/>
-          <path d="M44 34h12v55H44z" fill="#FFF4F8"/>
-          <path d="M50 34C24 34 22 8 39 11c10 2 11 17 11 23Z" fill="#F4C6D8" stroke="#BD6688" stroke-width="2"/>
-          <path d="M50 34c26 0 28-26 11-23-10 2-11 17-11 23Z" fill="#F4C6D8" stroke="#BD6688" stroke-width="2"/>
-          <path d="M15 50h70v7H15z" fill="#C85F87"/>
-        </svg>
-      </button>
-      <p class="section-desc">Ketuk kotaknya ♡</p>
-      <div class="result" id="giftResult">A little gift is waiting for you...</div>
-    </div>
-  </section>
+ <section class="section" id="gift">
+  <div class="section-head"><h2 class="section-title">Virtual Gift Box</h2><div class="section-desc">Ada hadiah kecil yang menunggu dibuka.</div></div>
+  <div class="panel glass center">
+   <button id="giftButton" onclick="openGift()" style="border:0;background:none;padding:10px" aria-label="Buka hadiah">
+    <svg width="100" height="100" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+     <path d="M15 42h70v47H15z" fill="#EBAFC5"/><path d="M10 34h80v16H10z" fill="#D77E9F"/>
+     <path d="M44 34h12v55H44z" fill="#FFF4F8"/>
+     <path d="M50 34C24 34 22 8 39 11c10 2 11 17 11 23Z" fill="#F4C6D8" stroke="#BD6688" stroke-width="2"/>
+     <path d="M50 34c26 0 28-26 11-23-10 2-11 17-11 23Z" fill="#F4C6D8" stroke="#BD6688" stroke-width="2"/>
+     <path d="M15 50h70v7H15z" fill="#C85F87"/>
+    </svg>
+   </button>
+   <p class="section-desc">Ketuk kotaknya ♡</p>
+   <div class="result" id="giftResult">A little gift is waiting for you...</div>
+  </div>
+ </section>
 
-  <section class="section" id="music">
-    <div class="section-head">
-      <h2 class="section-title">Our Little Song</h2>
-      <div class="section-desc">A song to keep this little moment.</div>
+ <section class="section" id="music">
+  <div class="section-head"><h2 class="section-title">Our Little Song</h2><div class="section-desc">A song to keep this little moment.</div></div>
+  <div class="panel glass">
+   <div class="player">
+    <div class="album">
+     <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M19 35V10l21-4v25" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="13" cy="36" rx="7" ry="5" fill="currentColor"/><ellipse cx="34" cy="31" rx="7" ry="5" fill="currentColor"/>
+     </svg>
     </div>
-    <div class="panel glass">
-      <div class="player">
-        <div class="album">
-          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-            <path d="M19 35V10l21-4v25" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-            <ellipse cx="13" cy="36" rx="7" ry="5" fill="currentColor"/>
-            <ellipse cx="34" cy="31" rx="7" ry="5" fill="currentColor"/>
-          </svg>
-        </div>
-        <div class="track">
-          <h3>Jatuh Suka</h3>
-          <p>One little song for you ♡</p>
-          <span class="tiny-pill">Spotify Player</span>
-        </div>
-      </div>
+    <div class="track"><h3>Jatuh Suka</h3><p>One little song for you ♡</p><span class="tiny-pill">Spotify Player</span></div>
+   </div>
+   <iframe src="https://open.spotify.com/embed/track/6PqWdGIYq5xdLaa4zCZfRp?utm_source=generator" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+   <p class="spotify-help">Lagu diputar melalui pemutar Spotify di halaman ini. Untuk mengganti lagu, cukup ganti ID track pada alamat embed di kode. Spotify mungkin meminta akun atau konfirmasi pemutaran.</p>
+  </div>
+ </section>
 
-      <iframe
-        src="https://open.spotify.com/embed/track/6PqWdGIYq5xdLaa4zCZfRp?utm_source=generator"
-        width="100%"
-        height="152"
-        frameborder="0"
-        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-        loading="lazy">
-      </iframe>
+ <section class="section" id="mood">
+  <div class="section-head"><h2 class="section-title">How's Your Day?</h2><div class="section-desc">Hari ini kamu lagi merasa bagaimana?</div></div>
+  <div class="panel glass">
+   <div class="mood-options">
+    <button class="mood" onclick="chooseMood(this,'happy')">Happy</button>
+    <button class="mood" onclick="chooseMood(this,'tired')">Tired</button>
+    <button class="mood" onclick="chooseMood(this,'sad')">Sad</button>
+    <button class="mood" onclick="chooseMood(this,'excited')">Excited</button>
+    <button class="mood" onclick="chooseMood(this,'confused')">Confused</button>
+   </div>
+   <div class="result" id="moodResult">Pilih satu yang paling menggambarkan harimu ♡</div>
+  </div>
+ </section>
 
-      <p class="spotify-help">Lagu diputar melalui pemutar Spotify di halaman ini. Untuk mengganti lagu, cukup ganti ID track pada alamat embed di kode. Spotify mungkin meminta akun atau konfirmasi pemutaran.</p>
-    </div>
-  </section>
-
-  <section class="section" id="mood">
-    <div class="section-head">
-      <h2 class="section-title">How's Your Day?</h2>
-      <div class="section-desc">Hari ini kamu lagi merasa bagaimana?</div>
-    </div>
-    <div class="panel glass">
-      <div class="mood-options">
-        <button class="mood" onclick="chooseMood(this,'happy')">Happy</button>
-        <button class="mood" onclick="chooseMood(this,'tired')">Tired</button>
-        <button class="mood" onclick="chooseMood(this,'sad')">Sad</button>
-        <button class="mood" onclick="chooseMood(this,'excited')">Excited</button>
-        <button class="mood" onclick="chooseMood(this,'confused')">Confused</button>
-      </div>
-      <div class="result" id="moodResult">Pilih satu yang paling menggambarkan harimu ♡</div>
-    </div>
-  </section>
-
-  <section class="section" id="last">
-    <div class="panel glass center" style="padding:clamp(25px,6vw,48px)">
-      <div class="eyebrow">one last thing... ♡</div>
-      <h2 class="section-title" style="margin-top:12px">baguss ndakkkk buatann kuuu manuall codingg iniii loooo masaa gakk di approveee siii sayanggg 😭💗</h2>
-      <p class="section-desc">Kasih rating bintang 1–5 buat website ini donggg!</p>
-      <div class="rating-stars" id="ratingStars">
-        <button class="star" data-rate="1" aria-label="1 bintang">★</button>
-        <button class="star" data-rate="2" aria-label="2 bintang">★</button>
-        <button class="star" data-rate="3" aria-label="3 bintang">★</button>
-        <button class="star" data-rate="4" aria-label="4 bintang">★</button>
-        <button class="star" data-rate="5" aria-label="5 bintang">★</button>
-      </div>
-      <div id="ratingText" class="section-desc">Belum ada rating ♡</div>
-      <div class="section-desc" style="margin-top:12px">Thank you for visiting my little world ♡</div>
-    </div>
-  </section>
-
-  <footer class="footer">made with a little bit of love ♡</footer>
+ <section class="section" id="last">
+  <div class="panel glass center" style="padding:clamp(25px,6vw,48px)">
+   <div class="eyebrow">one last thing... ♡</div>
+   <h2 class="section-title" style="margin-top:12px">baguss ndakkkk buatann kuuu manuall codingg iniii loooo masaa gakk di approveee siii sayanggg 😭💗</h2>
+   <p class="section-desc">Kasih rating bintang 1–5 buat website ini donggg!</p>
+   <div class="rating-stars" id="ratingStars">
+    <button class="star" data-rate="1" aria-label="1 bintang">★</button>
+    <button class="star" data-rate="2" aria-label="2 bintang">★</button>
+    <button class="star" data-rate="3" aria-label="3 bintang">★</button>
+    <button class="star" data-rate="4" aria-label="4 bintang">★</button>
+    <button class="star" data-rate="5" aria-label="5 bintang">★</button>
+   </div>
+   <div id="ratingText" class="section-desc">Belum ada rating ♡</div>
+   <div class="section-desc" style="margin-top:12px">Thank you for visiting my little world ♡</div>
+  </div>
+ </section>
+ <footer class="footer">made with a little bit of love ♡</footer>
 </main>
 
 <!-- PHOTO LIGHTBOX -->
 <div class="modal hidden" id="photoModal">
-  <div class="modal-box glass">
-    <img id="modalPhoto" src="" alt="Little memory">
-    <button class="primary" id="closePhoto">Close ♡</button>
-  </div>
+ <div class="modal-box glass">
+  <img id="modalPhoto" src="" alt="Little memory">
+  <button class="primary" id="closePhoto">Close ♡</button>
+ </div>
 </div>
 
 <script>
-/* =========================
-   EDIT AREA — PERSONAL CONTENT
-========================= */
+/* EDIT AREA */
 const CORRECT_PIN = "170816";
 
 const DAILY_NOTES = [
-  "Jangan lupa senyum hari ini. Semoga ada hal baik yang datang menghampirimu. ♡",
-  "Kamu sudah berusaha sejauh ini. Proud of you, always.",
-  "Kalau hari ini terasa berat, istirahat sebentar juga nggak apa-apa.",
-  "Semoga hal-hal kecil hari ini bisa bikin kamu bahagia.",
-  "Reminder kecil: kamu itu berharga, jangan lupa ya. 🌷",
-  "Take your time. Nggak semua hal harus selesai hari ini."
+"Jangan lupa senyum hari ini. Semoga ada hal baik yang datang menghampirimu. ♡",
+"Kamu sudah berusaha sejauh ini. Proud of you, always.",
+"Kalau hari ini terasa berat, istirahat sebentar juga nggak apa-apa.",
+"Semoga hal-hal kecil hari ini bisa bikin kamu bahagia.",
+"Reminder kecil: kamu itu berharga, jangan lupa ya. 🌷",
+"Take your time. Nggak semua hal harus selesai hari ini."
 ];
 
 const SURPRISES = [
-  "Plot twist: kamu baru saja dapat satu virtual hug. ♡",
-  "Reminder: jangan lupa minum air dan istirahat ya!",
-  "Senyum dulu dong, semoga harimu menyenangkan. 🌷",
-  "Achievement unlocked: berhasil membuka kejutan kecil!",
-  "Kalau kamu baca ini, berarti kamu ketemu pesan rahasia. Hehe."
+"Plot twist: kamu baru saja dapat satu virtual hug. ♡",
+"Reminder: jangan lupa minum air dan istirahat ya!",
+"Senyum dulu dong, semoga harimu menyenangkan. 🌷",
+"Achievement unlocked: berhasil membuka kejutan kecil!",
+"Kalau kamu baca ini, berarti kamu ketemu pesan rahasia. Hehe."
 ];
 
 const WHEN_MESSAGES = {
-  sad:"Kalau hari ini kamu sedih, nggak apa-apa. Kamu nggak harus selalu terlihat baik-baik saja. Semoga besok terasa lebih ringan. ♡",
-  tired:"Istirahat dulu, ya. Kamu nggak harus terus-terusan kuat. Take your time, kamu pantas punya waktu untuk diri sendiri. ☁",
-  doubt:"Jangan meragukan dirimu terlalu jauh. Kamu punya caramu sendiri untuk bertumbuh, dan itu sudah berarti. 🌷"
+sad:"Kalau hari ini kamu sedih, nggak apa-apa. Kamu nggak harus selalu terlihat baik-baik saja. Semoga besok terasa lebih ringan. ♡",
+tired:"Istirahat dulu, ya. Kamu nggak harus terus-terusan kuat. Take your time, kamu pantas punya waktu untuk diri sendiri. ☁",
+doubt:"Jangan meragukan dirimu terlalu jauh. Kamu punya caramu sendiri untuk bertumbuh, dan itu sudah berarti. 🌷"
 };
 
 const MOOD_MESSAGES = {
-  happy:"YAY! Semoga bahagianya bertahan lama. Jangan lupa simpan sedikit kenangan manis dari hari ini! ♡",
-  tired:"Hari ini boleh pelan-pelan. Istirahat juga bagian dari perjalanan. Jangan lupa jaga diri, ya.",
-  sad:"Sending you a little kindness. Semoga ada hal sederhana yang bisa membuat hatimu lebih tenang.",
-  excited:"Wahh, semoga semua hal seru yang kamu tunggu berjalan menyenangkan! ✨",
-  confused:"Nggak harus punya semua jawaban sekarang. Pelan-pelan saja, satu langkah dulu. ♡"
+happy:"YAY! Semoga bahagianya bertahan lama. Jangan lupa simpan sedikit kenangan manis dari hari ini! ♡",
+tired:"Hari ini boleh pelan-pelan. Istirahat juga bagian dari perjalanan. Jangan lupa jaga diri, ya.",
+sad:"Sending you a little kindness. Semoga ada hal sederhana yang bisa membuat hatimu lebih tenang.",
+excited:"Wahh, semoga semua hal seru yang kamu tunggu berjalan menyenangkan! ✨",
+confused:"Nggak harus punya semua jawaban sekarang. Pelan-pelan saja, satu langkah dulu. ♡"
 };
-/* ========================= END EDIT AREA ========================= */
+/* END EDIT AREA */
 
+/* INTRO -> PIN */
+document.getElementById('startIntro').addEventListener('click',()=>{
+ document.getElementById('introScreen').classList.add('hidden');
+ document.getElementById('pinScreen').classList.remove('hidden');
+});
+
+/* PIN */
 let pinInput = "";
 const dots = [...document.querySelectorAll('.pin-dot')];
 const pinStatus = document.getElementById('pinStatus');
 const envelope = document.getElementById('envelope');
 
 function updateDots(){
-  dots.forEach((dot,index)=>{
-    dot.classList.toggle('filled',index<pinInput.length);
-  });
+ dots.forEach((dot,index)=>dot.classList.toggle('filled',index<pinInput.length));
 }
 
-/* PIN HANYA MEMBUKA HALAMAN AMPLOP */
 function enterPin(){
-  if(pinInput === CORRECT_PIN){
-    document.getElementById('pinScreen').classList.add('hidden');
-    document.getElementById('envelopeScreen').classList.remove('hidden');
-    pinStatus.textContent = "";
-  }else{
-    pinStatus.textContent = "PIN-nya belum tepat, coba lagi ya ♡";
-    pinInput = "";
-    updateDots();
-  }
+ if(pinInput === CORRECT_PIN){
+  document.getElementById('pinScreen').classList.add('hidden');
+  document.getElementById('envelopeScreen').classList.remove('hidden');
+  pinStatus.textContent = "";
+ }else{
+  pinStatus.textContent = "PIN-nya belum tepat, coba lagi ya ♡";
+  pinInput = "";
+  updateDots();
+ }
 }
 
 document.querySelectorAll('[data-key]').forEach(button=>{
-  button.addEventListener('click',()=>{
-    const key = button.dataset.key;
-
-    if(key === 'clear'){
-      pinInput = "";
-    }else if(key === 'enter'){
-      enterPin();
-      return;
-    }else if(pinInput.length < 6){
-      pinInput += key;
-      if(pinInput.length === 6) enterPin();
-    }
-    updateDots();
-  });
+ button.addEventListener('click',()=>{
+  const key = button.dataset.key;
+  if(key === 'clear') pinInput = "";
+  else if(key === 'enter'){enterPin();return;}
+  else if(pinInput.length < 6){
+   pinInput += key;
+   if(pinInput.length === 6) enterPin();
+  }
+  updateDots();
+ });
 });
 
 document.addEventListener('keydown',event=>{
-  if(document.getElementById('pinScreen').classList.contains('hidden')) return;
-
-  if(/^\d$/.test(event.key) && pinInput.length < 6){
-    pinInput += event.key;
-    if(pinInput.length === 6) enterPin();
-    updateDots();
-  }
-  if(event.key === 'Backspace'){
-    pinInput = pinInput.slice(0,-1);
-    updateDots();
-  }
+ if(document.getElementById('pinScreen').classList.contains('hidden')) return;
+ if(/^\d$/.test(event.key) && pinInput.length < 6){
+  pinInput += event.key;
+  if(pinInput.length === 6) enterPin();
+  updateDots();
+ }
+ if(event.key === 'Backspace'){
+  pinInput = pinInput.slice(0,-1);
+  updateDots();
+ }
 });
 
-/* AMPLOP HARUS DIKLIK MANUAL */
+/* AMPLOP: LANGSUNG KLIK GAMBAR, TANPA TOMBOL */
+let envelopeOpened = false;
+
 function openEnvelope(){
-  if(envelope.classList.contains('open')) return;
+ if(envelopeOpened) return;
+ envelopeOpened = true;
+ envelope.classList.add('open');
 
-  envelope.classList.add('open');
-
-  setTimeout(()=>{
-    document.getElementById('envelopeScreen').classList.add('hidden');
-    startLoading();
-  },650);
+ setTimeout(()=>{
+  document.getElementById('envelopeScreen').classList.add('hidden');
+  showLetterTransition();
+ },950);
 }
 
-document.getElementById('openEnvelope').addEventListener('click',openEnvelope);
 envelope.addEventListener('click',openEnvelope);
 envelope.addEventListener('keydown',event=>{
-  if(event.key === 'Enter' || event.key === ' '){
-    event.preventDefault();
-    openEnvelope();
-  }
+ if(event.key === 'Enter' || event.key === ' '){
+  event.preventDefault();
+  openEnvelope();
+ }
 });
 
-/* LOADING MENUJU DASHBOARD */
+/* SURAT TRANSISI -> LOADING */
+function showLetterTransition(){
+ const transition = document.getElementById('letterTransition');
+ transition.classList.remove('hidden');
+
+ setTimeout(()=>{
+  transition.classList.add('hidden');
+  startLoading();
+ },4200);
+}
+
+/* LOADING -> DASHBOARD */
 function startLoading(){
-  const screen = document.getElementById('loadingScreen');
-  screen.classList.remove('hidden');
+ const screen = document.getElementById('loadingScreen');
+ screen.classList.remove('hidden');
 
-  let number = 0;
-  const bar = document.getElementById('progressBar');
-  const percent = document.getElementById('progressNumber');
-  const copy = document.getElementById('loadingCopy');
+ let number = 0;
+ const bar = document.getElementById('progressBar');
+ const percent = document.getElementById('progressNumber');
+ const copy = document.getElementById('loadingCopy');
 
-  const words = [
-    "Mengumpulkan hal-hal manis...",
-    "Menyiapkan sedikit kebahagiaan...",
-    "Hampir sampai...",
-    "Welcome to your little world ♡"
-  ];
+ const words = [
+  "Mengumpulkan hal-hal manis...",
+  "Menyiapkan sedikit kebahagiaan...",
+  "Hampir sampai...",
+  "Welcome to your little world ♡"
+ ];
 
-  const timer = setInterval(()=>{
-    number += 2;
-    bar.style.width = number + '%';
-    percent.textContent = number + '%';
+ const timer = setInterval(()=>{
+  number += 2;
+  bar.style.width = number + '%';
+  percent.textContent = number + '%';
 
-    if(number === 30) copy.textContent = words[1];
-    if(number === 65) copy.textContent = words[2];
+  if(number === 30) copy.textContent = words[1];
+  if(number === 65) copy.textContent = words[2];
 
-    if(number >= 100){
-      clearInterval(timer);
-      copy.textContent = words[3];
+  if(number >= 100){
+   clearInterval(timer);
+   copy.textContent = words[3];
 
-      setTimeout(()=>{
-        screen.classList.add('hidden');
-        document.getElementById('dashboard').classList.remove('hidden');
-        window.scrollTo(0,0);
-      },500);
-    }
-  },35);
+   setTimeout(()=>{
+    screen.classList.add('hidden');
+    document.getElementById('dashboard').classList.remove('hidden');
+    window.scrollTo(0,0);
+   },500);
+  }
+ },35);
 }
 
+/* DASHBOARD FUNCTIONS */
 function showWhen(type){
-  document.getElementById('whenResult').textContent = WHEN_MESSAGES[type];
+ document.getElementById('whenResult').textContent = WHEN_MESSAGES[type];
 }
+
 function randomSurprise(){
-  document.getElementById('surpriseResult').textContent =
-    SURPRISES[Math.floor(Math.random()*SURPRISES.length)];
+ document.getElementById('surpriseResult').textContent =
+ SURPRISES[Math.floor(Math.random()*SURPRISES.length)];
 }
+
 function newDailyNote(){
-  document.getElementById('dailyNote').textContent =
-    DAILY_NOTES[Math.floor(Math.random()*DAILY_NOTES.length)];
+ document.getElementById('dailyNote').textContent =
+ DAILY_NOTES[Math.floor(Math.random()*DAILY_NOTES.length)];
 }
+
 function openGift(){
-  document.getElementById('giftResult').textContent =
-    'Your gift: semoga kamu selalu dikelilingi hal-hal baik, orang-orang tulus, dan alasan untuk tersenyum. ♡';
-  document.getElementById('giftButton').style.transform = 'scale(1.12) rotate(-8deg)';
+ document.getElementById('giftResult').textContent =
+ 'Your gift: semoga kamu selalu dikelilingi hal-hal baik, orang-orang tulus, dan alasan untuk tersenyum. ♡';
+ document.getElementById('giftButton').style.transform = 'scale(1.12) rotate(-8deg)';
 }
+
 function chooseMood(button,mood){
-  document.querySelectorAll('.mood').forEach(item=>item.classList.remove('active'));
-  button.classList.add('active');
-  document.getElementById('moodResult').textContent = MOOD_MESSAGES[mood];
+ document.querySelectorAll('.mood').forEach(item=>item.classList.remove('active'));
+ button.classList.add('active');
+ document.getElementById('moodResult').textContent = MOOD_MESSAGES[mood];
 }
 
 /* RATING */
 document.querySelectorAll('.star').forEach(star=>{
-  star.addEventListener('click',()=>{
-    const value = Number(star.dataset.rate);
-
-    document.querySelectorAll('.star').forEach(item=>{
-      item.classList.toggle('selected',Number(item.dataset.rate) <= value);
-    });
-
-    const labels = {
-      1:"jahattt benerrr loo!",
-      2:"pokonyaaa masiii jahattttt!",
-      3:"kuranggg inii masii jahatttt",
-      4:"pokokknaaa massii jahattt sii",
-      5:"awww ini baruu sayangg ratingg yang benaa💗"
-    };
-    document.getElementById('ratingText').textContent =
-      value + '/5 — ' + labels[value];
+ star.addEventListener('click',()=>{
+  const value = Number(star.dataset.rate);
+  document.querySelectorAll('.star').forEach(item=>{
+   item.classList.toggle('selected',Number(item.dataset.rate) <= value);
   });
+
+  const labels = {
+   1:"jahattt benerrr loo!",
+   2:"pokonyaaa masiii jahattttt!",
+   3:"kuranggg inii masii jahatttt",
+   4:"pokokknaaa massii jahattt sii",
+   5:"awww ini baruu sayangg ratingg yang benaa💗"
+  };
+  document.getElementById('ratingText').textContent = value + '/5 — ' + labels[value];
+ });
 });
 
-/* FOTO BISA DIKLIK UNTUK DIPERBESAR */
+/* PHOTO LIGHTBOX */
 document.querySelectorAll('.photo img').forEach(img=>{
-  img.addEventListener('click',()=>{
-    document.getElementById('modalPhoto').src = img.src;
-    document.getElementById('photoModal').classList.remove('hidden');
-  });
+ img.addEventListener('click',()=>{
+  document.getElementById('modalPhoto').src = img.src;
+  document.getElementById('photoModal').classList.remove('hidden');
+ });
 });
+
 document.getElementById('closePhoto').addEventListener('click',()=>{
-  document.getElementById('photoModal').classList.add('hidden');
+ document.getElementById('photoModal').classList.add('hidden');
 });
+
 document.getElementById('photoModal').addEventListener('click',event=>{
-  if(event.target.id === 'photoModal'){
-    event.currentTarget.classList.add('hidden');
-  }
+ if(event.target.id === 'photoModal') event.currentTarget.classList.add('hidden');
 });
 
 /* FLOATING HEARTS */
 (function makeHearts(){
-  const root = document.getElementById('hearts');
-
-  for(let i=0;i<17;i++){
-    const heart = document.createElement('span');
-    heart.className = 'float-heart';
-    heart.textContent = ['♡','♥','✧'][i%3];
-    heart.style.left = Math.random()*100 + '%';
-    heart.style.animationDuration = (12+Math.random()*15) + 's';
-    heart.style.animationDelay = (-Math.random()*20) + 's';
-    heart.style.fontSize = (12+Math.random()*18) + 'px';
-    root.appendChild(heart);
-  }
+ const root = document.getElementById('hearts');
+ for(let i=0;i<17;i++){
+  const heart = document.createElement('span');
+  heart.className = 'float-heart';
+  heart.textContent = ['♡','♥','✧'][i%3];
+  heart.style.left = Math.random()*100 + '%';
+  heart.style.animationDuration = (12+Math.random()*15) + 's';
+  heart.style.animationDelay = (-Math.random()*20) + 's';
+  heart.style.fontSize = (12+Math.random()*18) + 'px';
+  root.appendChild(heart);
+ }
 })();
 
-/* SPARKLE DECORATION */
+/* SPARKLES */
 (function makeSparkles(){
-  for(let i=0;i<12;i++){
-    const star = document.createElement('span');
-    star.className = 'sparkle';
-    star.textContent = '✧';
-    star.style.left = Math.random()*95 + '%';
-    star.style.top = Math.random()*95 + '%';
-    star.style.animationDelay = Math.random()*3 + 's';
-    document.body.appendChild(star);
-  }
+ for(let i=0;i<12;i++){
+  const star = document.createElement('span');
+  star.className = 'sparkle';
+  star.textContent = '✧';
+  star.style.left = Math.random()*95 + '%';
+  star.style.top = Math.random()*95 + '%';
+  star.style.animationDelay = Math.random()*3 + 's';
+  document.body.appendChild(star);
+ }
 })();
 </script>
 </body>
