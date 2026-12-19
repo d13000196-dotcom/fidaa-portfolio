@@ -231,7 +231,6 @@ border-radius:99px;
 transition:width .08s
 }
 
-/* POLKADOT DECORATIONS */
 .dot-decoration{
 position:absolute;
 width:90px;
@@ -243,10 +242,9 @@ opacity:.35;
 pointer-events:none
 }
 
-/* 01 - ROBOT INTRO */
+/* ROBOT INTRO */
 #introScreen{
-background:
-radial-gradient(circle at 50% 40%,#fff 0%,#edf7ff 48%,#d8ecff 100%);
+background:radial-gradient(circle at 50% 40%,#fff 0%,#edf7ff 48%,#d8ecff 100%);
 overflow:hidden
 }
 
@@ -405,11 +403,7 @@ border:2px solid #a9d1f1;
 border-radius:15px
 }
 
-.robot-arm.left{
-left:13px;
-transform:rotate(25deg)
-}
-
+.robot-arm.left{left:13px;transform:rotate(25deg)}
 .robot-arm.right{
 right:5px;
 transform-origin:top;
@@ -451,22 +445,12 @@ animation:heartPop 3s ease-in-out infinite
 50%{transform:translateY(-13px) scale(1.2);opacity:1}
 }
 
-.intro-button{
-margin-top:22px;
-min-width:180px
-}
+.intro-button{margin-top:22px;min-width:180px}
+.intro-button span{display:inline-block;margin-left:5px;animation:arrowMove 1s infinite}
 
-.intro-button span{
-display:inline-block;
-margin-left:5px;
-animation:arrowMove 1s infinite
-}
+@keyframes arrowMove{50%{transform:translateX(5px)}}
 
-@keyframes arrowMove{
-50%{transform:translateX(5px)}
-}
-
-/* 03 - ENVELOPE */
+/* ENVELOPE */
 .envelope{
 width:210px;
 height:145px;
@@ -484,9 +468,7 @@ transform-style:preserve-3d;
 50%{transform:translateY(-12px) rotate(2deg)}
 }
 
-.envelope:hover{
-filter:drop-shadow(0 17px 19px rgba(91,153,201,.25))
-}
+.envelope:hover{filter:drop-shadow(0 17px 19px rgba(91,153,201,.25))}
 
 .envelope:after{
 content:"♡";
@@ -498,12 +480,7 @@ font-size:25px;
 animation:heartPop 2s infinite
 }
 
-.env-back{
-position:absolute;
-inset:0;
-background:#91c8f0;
-border-radius:12px
-}
+.env-back{position:absolute;inset:0;background:#91c8f0;border-radius:12px}
 
 .env-paper{
 position:absolute;
@@ -545,16 +522,13 @@ z-index:3
 .envelope.open .env-flap{transform:rotateX(180deg)}
 .envelope.open .env-paper{transform:translateY(-75px);z-index:4}
 
-/* 04 - LETTER TRANSITION */
+/* LETTER TRANSITION */
 #letterTransition{
 background:radial-gradient(circle at center,#fff,#edf7ff 70%,#dceeff);
 overflow:hidden
 }
 
-.letter-scene{
-text-align:center;
-width:min(100%,410px)
-}
+.letter-scene{text-align:center;width:min(100%,410px)}
 
 .letter-card{
 background:rgba(255,255,255,.9);
@@ -570,27 +544,11 @@ from{opacity:0;transform:translateY(45px) scale(.85) rotate(-4deg)}
 to{opacity:1;transform:translateY(0) scale(1) rotate(0)}
 }
 
-.letter-icon{
-font-size:3.5rem;
-display:block;
-animation:letterBounce 2s infinite
-}
+.letter-icon{font-size:3.5rem;display:block;animation:letterBounce 2s infinite}
+@keyframes letterBounce{50%{transform:translateY(-10px) rotate(5deg)}}
 
-@keyframes letterBounce{
-50%{transform:translateY(-10px) rotate(5deg)}
-}
-
-.letter-card h1{
-color:var(--deep);
-font-size:2rem;
-margin:13px 0
-}
-
-.letter-card p{
-color:var(--muted);
-line-height:1.9;
-font-size:.9rem
-}
+.letter-card h1{color:var(--deep);font-size:2rem;margin:13px 0}
+.letter-card p{color:var(--muted);line-height:1.9;font-size:.9rem}
 
 .letter-decoration{
 position:absolute;
@@ -602,7 +560,7 @@ animation:heartPop 3s infinite
 .letter-decoration.a{top:20%;left:12%;font-size:27px}
 .letter-decoration.b{bottom:20%;right:12%;font-size:23px}
 
-/* MAIN DASHBOARD */
+/* DASHBOARD */
 main{
 position:relative;
 z-index:1;
@@ -671,15 +629,8 @@ font-family:'Playfair Display',serif;
 font-style:italic
 }
 
-.section{
-margin-top:52px;
-scroll-margin-top:20px
-}
-
-.section-head{
-text-align:center;
-margin-bottom:22px
-}
+.section{margin-top:52px;scroll-margin-top:20px}
+.section-head{text-align:center;margin-bottom:22px}
 
 .section-title{
 font-size:clamp(1.8rem,5vw,2.5rem);
@@ -687,24 +638,12 @@ color:var(--deep);
 margin:0 0 7px
 }
 
-.section-desc{
-font-size:.88rem;
-color:var(--muted);
-line-height:1.7
-}
-
-.panel{
-border-radius:26px;
-padding:clamp(18px,4vw,28px)
-}
-
+.section-desc{font-size:.88rem;color:var(--muted);line-height:1.7}
+.panel{border-radius:26px;padding:clamp(18px,4vw,28px)}
 .center{text-align:center}
 
 /* GALLERY */
-.gallery-wrap{
-position:relative;
-padding:25px 12px 30px
-}
+.gallery-wrap{position:relative;padding:25px 12px 30px}
 
 .gallery-decoration{
 position:absolute;
@@ -794,19 +733,279 @@ width:calc(50% - 17px);
 justify-self:center
 }
 
-.gallery-caption{
-margin:18px 0 0;
-font-size:.9rem;
+.gallery-caption{margin:18px 0 0;font-size:.9rem;color:var(--muted);text-align:center}
+
+/* LITTLE ARCADE */
+.arcade-intro{
+text-align:center;
+max-width:570px;
+margin:0 auto 22px;
 color:var(--muted);
+font-size:.9rem;
+line-height:1.8
+}
+
+.arcade-grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:16px
+}
+
+.arcade-card{
+background:rgba(255,255,255,.88);
+border:1px solid var(--line);
+border-radius:22px;
+padding:20px 14px;
+text-align:center;
+box-shadow:0 8px 22px rgba(91,153,201,.07);
+transition:.25s
+}
+
+.arcade-card:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(91,153,201,.13)}
+
+.arcade-emoji{font-size:2.8rem;display:block;margin-bottom:8px}
+.arcade-card h3{font-family:'Playfair Display',serif;color:var(--deep);margin:5px 0}
+.arcade-card p{font-size:.78rem;color:var(--muted);line-height:1.6;min-height:38px}
+
+.arcade-open{
+border:0;
+border-radius:99px;
+padding:10px 17px;
+background:linear-gradient(135deg,#a8d6f8,#72b4e8);
+color:white;
+font-weight:700;
+box-shadow:0 6px 15px rgba(91,157,210,.18)
+}
+
+.game-panel{
+margin-top:18px;
+padding:clamp(15px,3vw,24px);
+border:1px solid var(--line);
+border-radius:23px;
+background:rgba(255,255,255,.9)
+}
+
+.game-heading{text-align:center;margin-bottom:18px}
+.game-heading h3{font-family:'Playfair Display',serif;color:var(--deep);font-size:1.6rem;margin:0 0 6px}
+.game-heading p{color:var(--muted);font-size:.84rem;line-height:1.6;margin:0}
+
+.game-toolbar{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:8px;
+flex-wrap:wrap;
+margin:12px 0 16px
+}
+
+.game-small-btn{
+border:1px solid var(--line);
+background:#f3f9ff;
+color:var(--deep);
+padding:9px 13px;
+border-radius:99px;
+font-size:.8rem
+}
+
+.game-small-btn.active{background:#cfe8fc;border-color:#83b9e4}
+
+.photo-choices{
+display:flex;
+gap:9px;
+justify-content:center;
+flex-wrap:wrap;
+margin:12px 0 18px
+}
+
+.photo-choice{
+width:55px;
+height:65px;
+border:3px solid white;
+border-radius:10px;
+overflow:hidden;
+padding:0;
+background:#e4f2ff;
+box-shadow:0 3px 10px rgba(65,125,170,.12)
+}
+
+.photo-choice img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-choice.active{border-color:#68aee3;transform:translateY(-3px)}
+
+.puzzle-status{
+text-align:center;
+font-size:.83rem;
+color:var(--deep);
+margin:12px 0;
+min-height:22px
+}
+
+.puzzle-board{
+width:min(100%,390px);
+aspect-ratio:1;
+margin:0 auto;
+display:grid;
+gap:3px;
+padding:5px;
+border-radius:15px;
+background:#b8dcf8;
+box-shadow:0 8px 22px rgba(71,133,180,.13);
+touch-action:manipulation
+}
+
+.puzzle-tile{
+border:2px solid rgba(255,255,255,.9);
+border-radius:5px;
+padding:0;
+min-width:0;
+min-height:0;
+background-repeat:no-repeat;
+background-color:#eaf5ff;
+position:relative;
+overflow:hidden;
+transition:transform .16s,box-shadow .16s;
+}
+
+.puzzle-tile.selected{
+outline:4px solid #398bc8;
+outline-offset:-4px;
+transform:scale(.94);
+z-index:2;
+box-shadow:0 0 0 3px rgba(255,255,255,.9)
+}
+
+.puzzle-tile:focus-visible{outline:4px solid #3976a7}
+
+.puzzle-tile .tile-number{
+position:absolute;
+left:4px;
+top:4px;
+font-size:.58rem;
+background:rgba(255,255,255,.8);
+color:#3976a7;
+border-radius:5px;
+padding:2px 4px;
+opacity:0;
+pointer-events:none
+}
+
+.puzzle-board.show-numbers .tile-number{opacity:1}
+
+.puzzle-win{
+text-align:center;
+padding:15px;
+margin-top:14px;
+border-radius:15px;
+background:#edf7ff;
+color:var(--deep);
+font-size:.9rem;
+line-height:1.7
+}
+
+.puzzle-win strong{font-family:'Playfair Display',serif;font-size:1.2rem}
+
+.arcade-back{display:block;margin:16px auto 0}
+
+/* RUNAWAY BUNNY */
+.runner-wrap{
+position:relative;
+width:100%;
+max-width:760px;
+margin:auto;
+overflow:hidden;
+border:4px solid #fff;
+border-radius:20px;
+background:#c9eaff;
+box-shadow:0 8px 24px rgba(71,133,180,.12)
+}
+
+#runnerCanvas{
+display:block;
+width:100%;
+height:auto;
+aspect-ratio:3/2;
+touch-action:none
+}
+
+.runner-hud{
+position:absolute;
+top:10px;
+left:10px;
+right:10px;
+display:flex;
+justify-content:space-between;
+gap:8px;
+pointer-events:none
+}
+
+.hud-pill{
+padding:7px 12px;
+border-radius:99px;
+background:rgba(255,255,255,.88);
+color:#3976a7;
+font-size:.78rem;
+font-weight:700;
+box-shadow:0 3px 10px rgba(60,110,150,.1)
+}
+
+.runner-overlay{
+position:absolute;
+inset:0;
+display:grid;
+place-items:center;
+padding:18px;
+background:rgba(227,244,255,.68);
 text-align:center
 }
 
-/* OTHER DASHBOARD FEATURES */
-.cards-list{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:12px
+.runner-overlay-box{
+width:min(100%,330px);
+padding:22px 18px;
+background:rgba(255,255,255,.93);
+border:1px solid white;
+border-radius:22px;
+box-shadow:0 12px 35px rgba(65,125,170,.15)
 }
+
+.runner-overlay-box .big-bunny{font-size:3.4rem;display:block}
+.runner-overlay-box h3{font-family:'Playfair Display',serif;color:var(--deep);font-size:1.55rem;margin:8px 0}
+.runner-overlay-box p{color:var(--muted);font-size:.82rem;line-height:1.65}
+
+.runner-controls{
+display:flex;
+justify-content:center;
+gap:12px;
+align-items:center;
+margin-top:14px;
+flex-wrap:wrap
+}
+
+.runner-control{
+width:58px;
+height:52px;
+border:1px solid #c7e3f8;
+border-radius:16px;
+background:linear-gradient(145deg,#fff,#e8f5ff);
+color:#3976a7;
+font-size:1.25rem;
+font-weight:700;
+box-shadow:0 5px 12px rgba(70,130,180,.1);
+user-select:none;
+-webkit-user-select:none;
+touch-action:manipulation
+}
+
+.runner-control.jump{
+width:100px;
+background:linear-gradient(135deg,#9ed1f7,#6eafe5);
+color:white;
+border:0;
+font-size:.9rem
+}
+
+.runner-help{text-align:center;color:var(--muted);font-size:.77rem;line-height:1.6;margin:12px 0 0}
+
+/* OTHER DASHBOARD FEATURES */
+.cards-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 
 .note-card{
 background:rgba(255,255,255,.86);
@@ -818,35 +1017,13 @@ font-size:.9rem;
 box-shadow:0 5px 15px rgba(91,153,201,.05)
 }
 
-.diary-list{
-display:grid;
-gap:12px
-}
+.diary-list{display:grid;gap:12px}
 
-.diary-entry{
-border-left:3px solid #91c8f0;
-padding:5px 0 5px 16px
-}
+.diary-entry{border-left:3px solid #91c8f0;padding:5px 0 5px 16px}
+.diary-entry h4{font-family:'Playfair Display',serif;margin:0 0 5px;color:var(--deep)}
+.diary-entry p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.7}
 
-.diary-entry h4{
-font-family:'Playfair Display',serif;
-margin:0 0 5px;
-color:var(--deep)
-}
-
-.diary-entry p{
-margin:0;
-color:var(--muted);
-font-size:.9rem;
-line-height:1.7
-}
-
-.action-row{
-display:flex;
-gap:10px;
-flex-wrap:wrap;
-align-items:center
-}
+.action-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 
 .soft-btn{
 border:1px solid var(--line);
@@ -857,10 +1034,7 @@ border-radius:99px;
 transition:.2s
 }
 
-.soft-btn:hover{
-background:#dcefff;
-transform:translateY(-2px)
-}
+.soft-btn:hover{background:#dcefff;transform:translateY(-2px)}
 
 .result{
 margin-top:15px;
@@ -873,11 +1047,7 @@ line-height:1.7;
 min-height:55px
 }
 
-.mood-options{
-display:flex;
-gap:9px;
-flex-wrap:wrap
-}
+.mood-options{display:flex;gap:9px;flex-wrap:wrap}
 
 .mood{
 border:1px solid var(--line);
@@ -888,17 +1058,9 @@ color:var(--deep);
 transition:.2s
 }
 
-.mood.active{
-background:#dcefff;
-border-color:#83b9e4
-}
+.mood.active{background:#dcefff;border-color:#83b9e4}
 
-.player{
-display:flex;
-gap:17px;
-align-items:center;
-flex-wrap:wrap
-}
+.player{display:flex;gap:17px;align-items:center;flex-wrap:wrap}
 
 .album{
 width:105px;
@@ -910,36 +1072,11 @@ place-items:center;
 box-shadow:inset 0 0 0 1px #fff
 }
 
-.album svg{
-width:52px;
-height:52px;
-color:#619bc8
-}
-
-.track{
-flex:1;
-min-width:150px
-}
-
-.track h3{
-font-family:'Playfair Display',serif;
-font-size:1.4rem;
-margin:0 0 5px;
-color:var(--deep)
-}
-
-.track p{
-margin:0 0 12px;
-color:var(--muted);
-font-size:.85rem
-}
-
-.spotify-help{
-font-size:.8rem;
-color:var(--muted);
-line-height:1.6;
-margin:12px 2px 0
-}
+.album svg{width:52px;height:52px;color:#619bc8}
+.track{flex:1;min-width:150px}
+.track h3{font-family:'Playfair Display',serif;font-size:1.4rem;margin:0 0 5px;color:var(--deep)}
+.track p{margin:0 0 12px;color:var(--muted);font-size:.85rem}
+.spotify-help{font-size:.8rem;color:var(--muted);line-height:1.6;margin:12px 2px 0}
 
 .letter{
 background:linear-gradient(145deg,#fff,#eff7ff);
@@ -953,21 +1090,8 @@ color:#527b9d;
 white-space:pre-line
 }
 
-.rating-stars{
-display:flex;
-justify-content:center;
-gap:8px;
-margin:15px 0
-}
-
-.star{
-font-size:2rem;
-border:0;
-background:none;
-color:#c5d6e5;
-padding:3px
-}
-
+.rating-stars{display:flex;justify-content:center;gap:8px;margin:15px 0}
+.star{font-size:2rem;border:0;background:none;color:#c5d6e5;padding:3px}
 .star.selected{color:#e6bd60}
 
 .footer{
@@ -988,22 +1112,8 @@ place-items:center;
 padding:18px
 }
 
-.modal-box{
-max-width:850px;
-width:100%;
-padding:14px;
-border-radius:22px;
-text-align:center
-}
-
-.modal-box img{
-display:block;
-width:100%;
-max-height:75vh;
-object-fit:contain;
-border-radius:13px
-}
-
+.modal-box{max-width:850px;width:100%;padding:14px;border-radius:22px;text-align:center}
+.modal-box img{display:block;width:100%;max-height:75vh;object-fit:contain;border-radius:13px}
 .modal-box button{margin-top:12px}
 
 @media(max-width:650px){
@@ -1018,6 +1128,12 @@ main{padding:15px 14px 55px}
 .cards-list{grid-template-columns:1fr}
 .hero:before,.hero:after{font-size:4rem}
 .topbar{padding-bottom:15px}
+.arcade-grid{gap:10px}
+.arcade-card{padding:16px 10px}
+.arcade-emoji{font-size:2.4rem}
+.photo-choice{width:46px;height:56px}
+.runner-hud{top:7px;left:7px;right:7px}
+.hud-pill{font-size:.7rem;padding:6px 9px}
 }
 
 @media(max-width:370px){
@@ -1029,11 +1145,7 @@ main{padding:15px 14px 55px}
 }
 
 @media(prefers-reduced-motion:reduce){
-*,*::before,*::after{
-scroll-behavior:auto!important;
-animation:none!important;
-transition:none!important
-}
+*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
 </style>
 </head>
@@ -1047,7 +1159,6 @@ transition:none!important
   <span class="intro-heart h1">♡</span>
   <span class="intro-heart h2">✧</span>
   <span class="intro-heart h3">♥</span>
-
   <div class="eyebrow">a tiny surprise for you</div>
   <div class="robot-stage">
    <div class="robot-shadow"></div>
@@ -1163,6 +1274,100 @@ transition:none!important
     </div>
    </div>
    <p class="gallery-caption">Seven little pictures, one lovely collection. ♡</p>
+  </div>
+ </section>
+
+ <!-- LITTLE ARCADE: tepat di bawah photo book -->
+ <section class="section" id="arcade">
+  <div class="section-head">
+   <h2 class="section-title">Little Arcade 🎮</h2>
+   <div class="section-desc">A tiny place for a little fun!</div>
+  </div>
+  <p class="arcade-intro">kalau sudah selesai lihat foto-fotonya, yuk main sebentar! ada dua permainan kecil yang sudah disiapkan khusus buat kamu ♡</p>
+
+  <div class="panel glass">
+   <div class="arcade-grid">
+    <div class="arcade-card">
+     <span class="arcade-emoji">🧩</span>
+     <h3>Puzzle of Us</h3>
+     <p>Susun kembali potongan foto sampai menjadi gambar yang utuh.</p>
+     <button class="arcade-open" onclick="openArcadeGame('puzzle')">Play Puzzle ♡</button>
+    </div>
+    <div class="arcade-card">
+     <span class="arcade-emoji">🐰</span>
+     <h3>Runaway Bunny</h3>
+     <p>Bantu kelinci menghindari rintangan dan mengumpulkan wortel!</p>
+     <button class="arcade-open" onclick="openArcadeGame('runner')">Play Bunny ♡</button>
+    </div>
+   </div>
+
+   <!-- PUZZLE GAME -->
+   <div class="game-panel hidden" id="puzzleGame">
+    <div class="game-heading">
+     <h3>Puzzle of Us 🧩</h3>
+     <p>Pilih foto, lalu ketuk dua potongan untuk menukar tempatnya.</p>
+    </div>
+
+    <div class="photo-choices" id="photoChoices">
+     <button class="photo-choice active" data-photo="1" aria-label="Pilih foto 1"><img src="photo1.jpg" alt="Foto 1"></button>
+     <button class="photo-choice" data-photo="2" aria-label="Pilih foto 2"><img src="photo2.jpg" alt="Foto 2"></button>
+     <button class="photo-choice" data-photo="3" aria-label="Pilih foto 3"><img src="photo3.jpg" alt="Foto 3"></button>
+     <button class="photo-choice" data-photo="4" aria-label="Pilih foto 4"><img src="photo4.jpg" alt="Foto 4"></button>
+     <button class="photo-choice" data-photo="5" aria-label="Pilih foto 5"><img src="photo5.jpg" alt="Foto 5"></button>
+     <button class="photo-choice" data-photo="6" aria-label="Pilih foto 6"><img src="photo6.jpg" alt="Foto 6"></button>
+     <button class="photo-choice" data-photo="7" aria-label="Pilih foto 7"><img src="photo7.jpg" alt="Foto 7"></button>
+    </div>
+
+    <div class="game-toolbar">
+     <button class="game-small-btn active" data-size="3">Easy 3×3</button>
+     <button class="game-small-btn" data-size="4">Hard 4×4</button>
+     <button class="game-small-btn" id="puzzleShuffle">Shuffle ↻</button>
+     <button class="game-small-btn" id="puzzleHint">Hint ♡</button>
+    </div>
+
+    <div class="puzzle-status" id="puzzleStatus">Pilih foto dan mulai susun puzzle-nya!</div>
+    <div class="puzzle-board" id="puzzleBoard" aria-label="Papan puzzle"></div>
+    <div class="puzzle-win hidden" id="puzzleWin">
+     <strong>YAYYY! YOU DID IT! ♡</strong><br>
+     Puzzle berhasil disusun! Cantik banget hasilnya 🩵
+    </div>
+    <div class="center" style="margin-top:15px">
+     <button class="primary" id="puzzleStart">Start Puzzle ♡</button>
+    </div>
+    <button class="game-small-btn arcade-back" onclick="closeArcadeGame()">← Back to Little Arcade</button>
+   </div>
+
+   <!-- RUNAWAY BUNNY GAME -->
+   <div class="game-panel hidden" id="runnerGame">
+    <div class="game-heading">
+     <h3>Runaway Bunny 🐰</h3>
+     <p>Run, bunny, run! Hindari rintangan dan kumpulkan wortel sebanyak mungkin.</p>
+    </div>
+
+    <div class="runner-wrap">
+     <canvas id="runnerCanvas" width="900" height="600" aria-label="Permainan Runaway Bunny"></canvas>
+     <div class="runner-hud">
+      <div class="hud-pill">🥕 <span id="runnerScore">0</span></div>
+      <div class="hud-pill">🏆 BEST: <span id="runnerBest">0</span></div>
+     </div>
+     <div class="runner-overlay" id="runnerOverlay">
+      <div class="runner-overlay-box">
+       <span class="big-bunny" id="runnerOverlayIcon">🐰</span>
+       <h3 id="runnerOverlayTitle">Ready, Bunny?</h3>
+       <p id="runnerOverlayText">Bantu kelinci berlari, menghindari rintangan, dan mengumpulkan wortel!</p>
+       <button class="primary" id="runnerStart">Start Running ♡</button>
+      </div>
+     </div>
+    </div>
+
+    <div class="runner-controls">
+     <button class="runner-control" id="runnerLeft" aria-label="Ke kiri">◀</button>
+     <button class="runner-control jump" id="runnerJump">JUMP 🐰</button>
+     <button class="runner-control" id="runnerRight" aria-label="Ke kanan">▶</button>
+    </div>
+    <p class="runner-help">Geser layar ke kiri/kanan untuk pindah jalur. Geser ke atas untuk melompat. Atau gunakan tombol di bawah. Hindari batu dan semak, kumpulkan wortel! 🥕</p>
+    <button class="game-small-btn arcade-back" onclick="closeArcadeGame()">← Back to Little Arcade</button>
+   </div>
   </div>
  </section>
 
@@ -1401,7 +1606,7 @@ document.addEventListener('keydown',event=>{
  }
 });
 
-/* AMPLOP: LANGSUNG KLIK GAMBAR, TANPA TOMBOL */
+/* AMPLOP */
 let envelopeOpened = false;
 
 function openEnvelope(){
@@ -1561,6 +1766,504 @@ document.getElementById('photoModal').addEventListener('click',event=>{
   document.body.appendChild(star);
  }
 })();
+
+/* =====================================
+   LITTLE ARCADE - GAME NAVIGATION
+===================================== */
+function openArcadeGame(game){
+ document.getElementById('puzzleGame').classList.toggle('hidden',game!=='puzzle');
+ document.getElementById('runnerGame').classList.toggle('hidden',game!=='runner');
+
+ if(game==='puzzle'){
+  if(!puzzleReady) startPuzzle();
+  document.getElementById('puzzleGame').scrollIntoView({behavior:'smooth',block:'center'});
+ }
+ if(game==='runner'){
+  drawRunnerScene();
+  document.getElementById('runnerGame').scrollIntoView({behavior:'smooth',block:'center'});
+ }
+}
+
+function closeArcadeGame(){
+ document.getElementById('puzzleGame').classList.add('hidden');
+ document.getElementById('runnerGame').classList.add('hidden');
+ stopRunner();
+ document.getElementById('arcade').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* =====================================
+   PUZZLE OF US
+===================================== */
+const puzzleBoard = document.getElementById('puzzleBoard');
+const puzzleStatus = document.getElementById('puzzleStatus');
+const puzzleWin = document.getElementById('puzzleWin');
+let puzzlePhoto = 1;
+let puzzleSize = 3;
+let puzzleOrder = [];
+let puzzleSelected = null;
+let puzzleReady = false;
+let puzzleMoves = 0;
+let puzzleStarted = false;
+let puzzleHintTimer = null;
+
+function createSolvedOrder(){
+ return Array.from({length:puzzleSize*puzzleSize},(_,i)=>i);
+}
+
+function shufflePuzzleOrder(){
+ const total = puzzleSize*puzzleSize;
+ let arr = createSolvedOrder();
+
+ // Fisher-Yates shuffle
+ for(let i=arr.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [arr[i],arr[j]]=[arr[j],arr[i]];
+ }
+
+ // Avoid accidentally starting already solved
+ if(arr.every((v,i)=>v===i)){
+  [arr[0],arr[1]]=[arr[1],arr[0]];
+ }
+ return arr;
+}
+
+function drawPuzzle(){
+ puzzleBoard.innerHTML='';
+ puzzleBoard.style.gridTemplateColumns=`repeat(${puzzleSize},1fr)`;
+ puzzleBoard.style.gridTemplateRows=`repeat(${puzzleSize},1fr)`;
+ puzzleBoard.classList.remove('show-numbers');
+
+ puzzleOrder.forEach((piece,slot)=>{
+  const tile=document.createElement('button');
+  tile.type='button';
+  tile.className='puzzle-tile';
+  tile.dataset.slot=slot;
+  tile.dataset.piece=piece;
+  tile.setAttribute('aria-label',`Kepingan ${piece+1}`);
+
+  const row=Math.floor(piece/puzzleSize);
+  const col=piece%puzzleSize;
+  const percentX=puzzleSize===1?0:(col/(puzzleSize-1))*100;
+  const percentY=puzzleSize===1?0:(row/(puzzleSize-1))*100;
+
+  tile.style.backgroundImage=`url("photo${puzzlePhoto}.jpg")`;
+  tile.style.backgroundSize=`${puzzleSize*100}% ${puzzleSize*100}%`;
+  tile.style.backgroundPosition=`${percentX}% ${percentY}%`;
+
+  const number=document.createElement('span');
+  number.className='tile-number';
+  number.textContent=piece+1;
+  tile.appendChild(number);
+
+  tile.addEventListener('click',()=>selectPuzzleTile(slot));
+  puzzleBoard.appendChild(tile);
+ });
+}
+
+function selectPuzzleTile(slot){
+ if(!puzzleStarted)return;
+
+ const tiles=[...puzzleBoard.children];
+
+ if(puzzleSelected===null){
+  puzzleSelected=slot;
+  tiles[slot].classList.add('selected');
+  return;
+ }
+
+ if(puzzleSelected===slot){
+  tiles[slot].classList.remove('selected');
+  puzzleSelected=null;
+  return;
+ }
+
+ const first=puzzleSelected;
+ [puzzleOrder[first],puzzleOrder[slot]]=[puzzleOrder[slot],puzzleOrder[first]];
+ puzzleSelected=null;
+ puzzleMoves++;
+ drawPuzzle();
+ checkPuzzleWin();
+}
+
+function startPuzzle(){
+ puzzleOrder=shufflePuzzleOrder();
+ puzzleSelected=null;
+ puzzleMoves=0;
+ puzzleStarted=true;
+ puzzleReady=true;
+ puzzleWin.classList.add('hidden');
+ drawPuzzle();
+ puzzleStatus.textContent=`Foto ${puzzlePhoto} dipilih · 0 langkah · Susun sampai selesai!`;
+ document.getElementById('puzzleStart').textContent='Restart Puzzle ↻';
+}
+
+function checkPuzzleWin(){
+ const won=puzzleOrder.every((piece,index)=>piece===index);
+ puzzleStatus.textContent=`Langkah: ${puzzleMoves}`;
+
+ if(won){
+  puzzleStarted=false;
+  puzzleWin.classList.remove('hidden');
+  puzzleStatus.textContent=`Selesai dalam ${puzzleMoves} langkah!`;
+ }
+}
+
+document.querySelectorAll('.photo-choice').forEach(button=>{
+ button.addEventListener('click',()=>{
+  puzzlePhoto=Number(button.dataset.photo);
+  document.querySelectorAll('.photo-choice').forEach(b=>b.classList.toggle('active',b===button));
+  startPuzzle();
+ });
+});
+
+document.querySelectorAll('[data-size]').forEach(button=>{
+ button.addEventListener('click',()=>{
+  puzzleSize=Number(button.dataset.size);
+  document.querySelectorAll('[data-size]').forEach(b=>b.classList.toggle('active',b===button));
+  startPuzzle();
+ });
+});
+
+document.getElementById('puzzleStart').addEventListener('click',startPuzzle);
+document.getElementById('puzzleShuffle').addEventListener('click',startPuzzle);
+
+document.getElementById('puzzleHint').addEventListener('click',()=>{
+ if(!puzzleReady)return;
+ puzzleBoard.classList.add('show-numbers');
+ clearTimeout(puzzleHintTimer);
+ puzzleHintTimer=setTimeout(()=>puzzleBoard.classList.remove('show-numbers'),1800);
+});
+
+document.querySelectorAll('.photo-choice img').forEach(img=>{
+ img.addEventListener('error',()=>{img.style.opacity='.25'});
+});
+
+/* =====================================
+   RUNAWAY BUNNY - 3 LANE RUNNER
+===================================== */
+const runnerCanvas=document.getElementById('runnerCanvas');
+const ctx=runnerCanvas.getContext('2d');
+const runnerOverlay=document.getElementById('runnerOverlay');
+
+const RW=900;
+const RH=600;
+
+let runnerActive=false;
+let runnerFrame=0;
+let runnerLastTime=0;
+let runnerScore=0;
+let runnerBest=0;
+let runnerSpeed=330;
+let runnerLane=1;
+let runnerJump=0;
+let runnerJumpVelocity=0;
+let runnerObjects=[];
+let runnerSpawn=0;
+let runnerRoadOffset=0;
+let runnerHitFlash=0;
+let runnerPointerStart=null;
+
+try{
+ runnerBest=Number(localStorage.getItem('littleDiaryBunnyBest')||0);
+}catch(e){runnerBest=0}
+
+document.getElementById('runnerBest').textContent=runnerBest;
+
+function laneX(lane){
+ return [RW*.34,RW*.5,RW*.66][lane];
+}
+
+function drawRunnerScene(){
+ ctx.clearRect(0,0,RW,RH);
+
+ // sky
+ const sky=ctx.createLinearGradient(0,0,0,RH);
+ sky.addColorStop(0,'#a9dcff');
+ sky.addColorStop(1,'#e9f7ff');
+ ctx.fillStyle=sky;
+ ctx.fillRect(0,0,RW,RH);
+
+ // clouds
+ ctx.fillStyle='rgba(255,255,255,.8)';
+ for(let i=0;i<5;i++){
+  const x=((i*210+80)%RW);
+  const y=75+(i%2)*55;
+  ctx.beginPath();
+  ctx.arc(x,y,27,0,Math.PI*2);
+  ctx.arc(x+27,y-10,35,0,Math.PI*2);
+  ctx.arc(x+60,y,25,0,Math.PI*2);
+  ctx.fill();
+ }
+
+ // distant hills
+ ctx.fillStyle='#b8e3cf';
+ ctx.beginPath();
+ ctx.moveTo(0,390);
+ ctx.quadraticCurveTo(180,270,350,390);
+ ctx.quadraticCurveTo(560,270,740,390);
+ ctx.quadraticCurveTo(820,320,900,380);
+ ctx.lineTo(900,600);
+ ctx.lineTo(0,600);
+ ctx.fill();
+
+ // road
+ ctx.fillStyle='#b7d8ec';
+ ctx.beginPath();
+ ctx.moveTo(310,250);
+ ctx.lineTo(590,250);
+ ctx.lineTo(850,600);
+ ctx.lineTo(50,600);
+ ctx.closePath();
+ ctx.fill();
+
+ // road edges
+ ctx.strokeStyle='#fff';
+ ctx.lineWidth=8;
+ ctx.beginPath();
+ ctx.moveTo(310,250);
+ ctx.lineTo(50,600);
+ ctx.moveTo(590,250);
+ ctx.lineTo(850,600);
+ ctx.stroke();
+
+ // lane separators
+ ctx.strokeStyle='rgba(255,255,255,.8)';
+ ctx.lineWidth=5;
+ ctx.setLineDash([28,24]);
+ ctx.beginPath();
+ ctx.moveTo(403,250);
+ ctx.lineTo(330,600);
+ ctx.moveTo(497,250);
+ ctx.lineTo(570,600);
+ ctx.stroke();
+ ctx.setLineDash([]);
+
+ // grass and flowers
+ for(let i=0;i<18;i++){
+  const x=(i*57)%RW;
+  const y=405+(i%3)*55;
+  ctx.fillStyle=i%2?'#79c99c':'#8bd2a8';
+  ctx.beginPath();
+  ctx.arc(x,y,5,0,Math.PI*2);
+  ctx.fill();
+ }
+
+ // road motion stripes
+ ctx.fillStyle='rgba(255,255,255,.45)';
+ for(let i=0;i<7;i++){
+  const y=270+((i*90+runnerRoadOffset)%390);
+  const scale=(y-250)/350;
+  const w=5+scale*5;
+  ctx.fillRect(447-w/2,y,w,18+scale*15);
+ }
+
+ // scenery trees
+ for(let i=0;i<6;i++){
+  const y=280+((i*115+runnerRoadOffset*.6)%360);
+  const scale=(y-250)/350;
+  const side=i%2===0?1:-1;
+  const x=side===1?600+scale*190:300-scale*190;
+  ctx.font=`${25+scale*35}px serif`;
+  ctx.textAlign='center';
+  ctx.fillText('🌳',x,y);
+ }
+
+ // objects
+ runnerObjects.forEach(obj=>{
+  const depth=Math.max(.2,Math.min(1.2,(obj.y-250)/350));
+  const x=laneX(obj.lane);
+  ctx.textAlign='center';
+  ctx.textBaseline='middle';
+  ctx.font=`${30+depth*28}px serif`;
+  ctx.fillText(obj.type==='carrot'?'🥕':obj.type==='rock'?'🪨':'🌿',x,obj.y);
+ });
+
+ // bunny
+ const bx=laneX(runnerLane);
+ const groundY=500-runnerJump;
+ const bunnySize=runnerJump>0?70:80;
+
+ ctx.save();
+ ctx.translate(bx,groundY);
+ ctx.textAlign='center';
+ ctx.textBaseline='middle';
+ ctx.font=`${bunnySize}px serif`;
+ ctx.fillText('🐰',0,0);
+ ctx.restore();
+
+ // bunny shadow
+ ctx.fillStyle='rgba(60,110,140,.18)';
+ ctx.beginPath();
+ ctx.ellipse(bx,520,runnerJump>0?25:37,8,0,0,Math.PI*2);
+ ctx.fill();
+
+ // hit flash
+ if(runnerHitFlash>0){
+  ctx.fillStyle=`rgba(255,255,255,${runnerHitFlash*.35})`;
+  ctx.fillRect(0,0,RW,RH);
+ }
+
+ ctx.textBaseline='alphabetic';
+}
+
+function spawnRunnerObject(){
+ const lane=Math.floor(Math.random()*3);
+ const isCarrot=Math.random()<.58;
+ runnerObjects.push({
+  lane,
+  y:260,
+  type:isCarrot?'carrot':Math.random()<.5?'rock':'bush',
+  passed:false
+ });
+}
+
+function startRunner(){
+ if(runnerActive)return;
+
+ runnerActive=true;
+ runnerScore=0;
+ runnerSpeed=330;
+ runnerLane=1;
+ runnerJump=0;
+ runnerJumpVelocity=0;
+ runnerObjects=[];
+ runnerSpawn=0;
+ runnerRoadOffset=0;
+ runnerHitFlash=0;
+ runnerLastTime=0;
+
+ document.getElementById('runnerScore').textContent='0';
+ runnerOverlay.classList.add('hidden');
+
+ cancelAnimationFrame(runnerFrame);
+ runnerFrame=requestAnimationFrame(updateRunner);
+}
+
+function stopRunner(){
+ runnerActive=false;
+ cancelAnimationFrame(runnerFrame);
+}
+
+function runnerGameOver(){
+ if(!runnerActive)return;
+ runnerActive=false;
+ cancelAnimationFrame(runnerFrame);
+
+ if(runnerScore>runnerBest){
+  runnerBest=runnerScore;
+  try{localStorage.setItem('littleDiaryBunnyBest',runnerBest)}catch(e){}
+ }
+ document.getElementById('runnerBest').textContent=runnerBest;
+
+ document.getElementById('runnerOverlayIcon').textContent='🐰💦';
+ document.getElementById('runnerOverlayTitle').textContent='Oh no, Bunny!';
+ document.getElementById('runnerOverlayText').textContent=`Kamu mengumpulkan ${runnerScore} wortel! Rekor terbaik: ${runnerBest}. Coba lagi yuk!`;
+ document.getElementById('runnerStart').textContent='Play Again ♡';
+ runnerOverlay.classList.remove('hidden');
+ drawRunnerScene();
+}
+
+function moveRunner(direction){
+ if(!runnerActive)return;
+ runnerLane=Math.max(0,Math.min(2,runnerLane+direction));
+}
+
+function jumpRunner(){
+ if(!runnerActive)return;
+ if(runnerJump<=0){
+  runnerJumpVelocity=590;
+ }
+}
+
+function updateRunner(timestamp){
+ if(!runnerActive)return;
+
+ if(!runnerLastTime)runnerLastTime=timestamp;
+ const dt=Math.min((timestamp-runnerLastTime)/1000,.035);
+ runnerLastTime=timestamp;
+
+ runnerSpeed+=dt*5;
+ runnerRoadOffset=(runnerRoadOffset+runnerSpeed*dt)%90;
+ runnerSpawn-=dt;
+
+ if(runnerSpawn<=0){
+  spawnRunnerObject();
+  runnerSpawn=Math.max(.52,1.12-(runnerSpeed-330)/800)+Math.random()*.25;
+ }
+
+ // jump physics
+ if(runnerJump>0||runnerJumpVelocity>0){
+  runnerJump+=runnerJumpVelocity*dt;
+  runnerJumpVelocity-=1450*dt;
+  if(runnerJump<=0){
+   runnerJump=0;
+   runnerJumpVelocity=0;
+  }
+ }
+
+ // move objects
+ for(let i=runnerObjects.length-1;i>=0;i--){
+  const obj=runnerObjects[i];
+  obj.y+=runnerSpeed*dt;
+
+  if(obj.y>480&&!obj.passed){
+   obj.passed=true;
+
+   if(obj.lane===runnerLane){
+    if(obj.type==='carrot'){
+     runnerScore+=10;
+     document.getElementById('runnerScore').textContent=runnerScore;
+     runnerHitFlash=.18;
+    }else if(runnerJump<42){
+     runnerGameOver();
+     return;
+    }
+   }
+  }
+
+  if(obj.y>640)runnerObjects.splice(i,1);
+ }
+
+ if(runnerHitFlash>0)runnerHitFlash=Math.max(0,runnerHitFlash-dt);
+ drawRunnerScene();
+ runnerFrame=requestAnimationFrame(updateRunner);
+}
+
+document.getElementById('runnerStart').addEventListener('click',startRunner);
+document.getElementById('runnerLeft').addEventListener('click',()=>moveRunner(-1));
+document.getElementById('runnerRight').addEventListener('click',()=>moveRunner(1));
+document.getElementById('runnerJump').addEventListener('click',jumpRunner);
+
+document.addEventListener('keydown',event=>{
+ if(!document.getElementById('runnerGame').classList.contains('hidden')){
+  if(['ArrowLeft','a','A'].includes(event.key)){event.preventDefault();moveRunner(-1)}
+  if(['ArrowRight','d','D'].includes(event.key)){event.preventDefault();moveRunner(1)}
+  if(['ArrowUp',' ','w','W'].includes(event.key)){event.preventDefault();jumpRunner()}
+ }
+});
+
+runnerCanvas.addEventListener('pointerdown',event=>{
+ runnerPointerStart={x:event.clientX,y:event.clientY};
+});
+
+runnerCanvas.addEventListener('pointerup',event=>{
+ if(!runnerPointerStart||!runnerActive)return;
+ const dx=event.clientX-runnerPointerStart.x;
+ const dy=event.clientY-runnerPointerStart.y;
+
+ if(Math.abs(dx)>25||Math.abs(dy)>25){
+  if(Math.abs(dx)>Math.abs(dy)){
+   moveRunner(dx>0?1:-1);
+  }else if(dy<0){
+   jumpRunner();
+  }
+ }
+ runnerPointerStart=null;
+});
+
+runnerCanvas.addEventListener('pointercancel',()=>runnerPointerStart=null);
+
+drawRunnerScene();
 </script>
 </body>
 </html>
