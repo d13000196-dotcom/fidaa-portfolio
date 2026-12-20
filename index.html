@@ -5,1463 +5,300 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#d9edff">
 <title>Hi, Pretty! ♡</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
-
 <style>
-:root{
---blue:#91c8f5;
---blue2:#dcefff;
---blue3:#b9ddfa;
---deep:#3976a7;
---ink:#35536d;
---muted:#7895ad;
---white:#ffffff;
---glass:rgba(255,255,255,.84);
---line:rgba(105,169,218,.25);
---shadow:0 18px 55px rgba(83,145,193,.14)
-}
-
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-margin:0;
-background-color:#f5faff;
-background-image:
-radial-gradient(circle,#b9ddfa 2px,transparent 2.5px),
-radial-gradient(circle,#d5eaff 1.5px,transparent 2px),
-linear-gradient(145deg,#f9fcff,#eaf5ff 50%,#f8fbff);
-background-size:34px 34px,52px 52px,100% 100%;
-background-position:0 0,17px 17px,0 0;
-color:var(--ink);
-font-family:'DM Sans',sans-serif;
-overflow-x:hidden
-}
-button{font:inherit;cursor:pointer}
-.hidden{display:none!important}
-svg{display:block}
-
-.bg-hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
-.float-heart{position:absolute;bottom:-40px;color:rgba(91,163,218,.28);animation:floatUp linear infinite}
-@keyframes floatUp{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
-.sparkle{position:fixed;pointer-events:none;z-index:0;color:#78b8ed;opacity:.4;animation:twinkle 3s ease-in-out infinite alternate}
-@keyframes twinkle{from{opacity:.15;transform:scale(.7)}to{opacity:.75;transform:scale(1.15)}}
-
-.screen{position:relative;z-index:1;min-height:100svh;display:grid;place-items:center;padding:24px}
-.glass{background:var(--glass);border:1px solid rgba(255,255,255,.95);box-shadow:var(--shadow);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-.lock-card,.envelope-card{width:min(100%,390px);padding:30px 25px;border-radius:30px;text-align:center}
-.envelope-card{width:min(100%,520px);padding:36px 25px}
-.eyebrow{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#619bc8;font-weight:700}
-h1,h2,.section-title{font-family:'Playfair Display',serif;font-weight:500}
-.lock-card h1,.envelope-card h1{font-size:2rem;margin:10px 0 6px;color:var(--deep)}
-.sub{color:var(--muted);font-size:.9rem;line-height:1.7}
-.pin-dots{display:flex;justify-content:center;gap:13px;margin:25px 0}
-.pin-dot{width:12px;height:12px;border:1.5px solid #82b9e5;border-radius:50%;background:white}
-.pin-dot.filled{background:#76b5e9;border-color:#76b5e9;box-shadow:0 0 10px rgba(118,181,233,.3)}
-.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;max-width:260px;margin:0 auto}
-.key{height:55px;border:1px solid var(--line);background:rgba(255,255,255,.88);border-radius:17px;color:var(--deep);font-size:1.1rem;transition:.2s;box-shadow:0 4px 12px rgba(94,155,202,.06)}
-.key:active{transform:scale(.94);background:var(--blue2)}
-.key.utility{font-size:.8rem;color:var(--muted)}
-.status{min-height:22px;margin-top:13px;color:#5798ca;font-size:.8rem}
-.primary{border:1px solid rgba(255,255,255,.8);border-radius:999px;padding:13px 22px;background:linear-gradient(135deg,#9ed1f7,#6eafe5);color:white;font-weight:700;box-shadow:0 8px 20px rgba(91,157,210,.25);transition:.2s}
-.primary:hover{transform:translateY(-2px)}
-.loader-box{text-align:center;width:min(100%,380px)}
-.loader-title{font-family:'Playfair Display',serif;font-size:2rem;color:var(--deep)}
-.progress{height:9px;background:#dceeff;border-radius:99px;overflow:hidden;margin:20px 0}
-.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#b6dcfa,#68abe3);border-radius:99px;transition:width .08s}
-.dot-decoration{position:absolute;width:90px;height:90px;border-radius:50%;background-image:radial-gradient(#8fc5ee 2px,transparent 2.5px);background-size:13px 13px;opacity:.35;pointer-events:none}
-
-/* ROBOT INTRO */
-#introScreen{background:radial-gradient(circle at 50% 40%,#fff 0%,#edf7ff 48%,#d8ecff 100%);overflow:hidden}
-#introScreen:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(112,179,228,.35) 2px,transparent 2.5px);background-size:27px 27px;opacity:.38;pointer-events:none}
-.intro-content{text-align:center;width:min(100%,390px);position:relative}
-.intro-title{font-family:'Playfair Display',serif;font-size:2.5rem;color:var(--deep);margin:12px 0}
-.intro-desc{color:var(--muted);font-size:.9rem;line-height:1.8}
-.robot-stage{height:240px;display:grid;place-items:center;position:relative}
-.robot{width:125px;height:145px;position:relative;animation:robotFloat 2.5s ease-in-out infinite;filter:drop-shadow(0 15px 12px rgba(91,153,201,.16))}
-@keyframes robotFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-13px) rotate(2deg)}}
-.robot-head{position:absolute;top:22px;left:8px;width:109px;height:91px;border-radius:35px;background:linear-gradient(145deg,#fff,#d9edff);border:3px solid #a9d1f1;box-shadow:inset -5px -6px 12px rgba(112,174,220,.12)}
-.robot-head:before,.robot-head:after{content:"";position:absolute;top:35px;width:10px;height:15px;background:#548cb9;border-radius:50%;animation:blink 4s infinite}
-.robot-head:before{left:25px}.robot-head:after{right:25px}
-@keyframes blink{0%,43%,47%,100%{transform:scaleY(1)}45%{transform:scaleY(.1)}}
-.robot-mouth{position:absolute;width:17px;height:8px;border-bottom:2px solid #6c9fc6;border-radius:50%;bottom:17px;left:43px}
-.robot-antenna{position:absolute;top:3px;left:60px;width:4px;height:23px;background:#8bbfe8;border-radius:9px}
-.robot-antenna:after{content:"";position:absolute;top:-7px;left:-5px;width:13px;height:13px;border-radius:50%;background:#9ed1f7;box-shadow:0 0 12px #a9d8fa}
-.robot-ear{position:absolute;top:51px;width:15px;height:28px;background:#a9d3f2;border-radius:8px}
-.robot-ear.left{left:0}.robot-ear.right{right:0}
-.robot-body{position:absolute;bottom:0;left:31px;width:63px;height:38px;background:linear-gradient(145deg,#fff,#cce6fb);border:2px solid #a9d1f1;border-radius:19px 19px 13px 13px}
-.robot-body:after{content:"♡";position:absolute;inset:0;display:grid;place-items:center;color:#619bc8;font-size:19px}
-.robot-arm{position:absolute;top:105px;width:18px;height:39px;background:#d8edff;border:2px solid #a9d1f1;border-radius:15px}
-.robot-arm.left{left:13px;transform:rotate(25deg)}
-.robot-arm.right{right:5px;transform-origin:top;animation:wave 1s ease-in-out infinite}
-@keyframes wave{0%,100%{transform:rotate(-20deg)}50%{transform:rotate(-65deg)}}
-.robot-shadow{position:absolute;bottom:22px;width:105px;height:15px;border-radius:50%;background:rgba(91,153,201,.13);filter:blur(7px);animation:shadow 2.5s infinite}
-@keyframes shadow{50%{transform:scale(.75);opacity:.5}}
-.intro-heart{position:absolute;color:#6faee0;animation:heartPop 3s ease-in-out infinite}
-.intro-heart.h1{top:30px;left:12%;font-size:25px}
-.intro-heart.h2{right:12%;top:70px;font-size:18px;animation-delay:1s}
-.intro-heart.h3{right:20%;bottom:28px;font-size:22px;animation-delay:1.5s}
-@keyframes heartPop{0%,100%{transform:translateY(0) scale(.8);opacity:.5}50%{transform:translateY(-13px) scale(1.2);opacity:1}}
-.intro-button{margin-top:22px;min-width:180px}
-.intro-button span{display:inline-block;margin-left:5px;animation:arrowMove 1s infinite}
-@keyframes arrowMove{50%{transform:translateX(5px)}}
-
-/* ENVELOPE */
-.envelope{width:210px;height:145px;margin:35px auto 22px;position:relative;cursor:pointer;filter:drop-shadow(0 12px 15px rgba(91,153,201,.18));animation:envelopeFloat 2.7s ease-in-out infinite;transform-style:preserve-3d;-webkit-tap-highlight-color:transparent}
-@keyframes envelopeFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
-.envelope:hover{filter:drop-shadow(0 17px 19px rgba(91,153,201,.25))}
-.envelope:after{content:"♡";position:absolute;top:-35px;right:8px;color:#72afe0;font-size:25px;animation:heartPop 2s infinite}
-.env-back{position:absolute;inset:0;background:#91c8f0;border-radius:12px}
-.env-paper{position:absolute;left:18px;right:18px;top:12px;height:105px;background:#fff;border-radius:8px;display:grid;place-items:center;color:#5796c5;font-family:'Playfair Display',serif;font-style:italic;transition:.7s;z-index:1}
-.env-front{position:absolute;inset:0;background:linear-gradient(145deg,#b9ddfa,#7eb9e8);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);border-radius:0 0 12px 12px;z-index:2}
-.env-flap{position:absolute;inset:0;background:#d3eaff;clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;transition:.65s;z-index:3}
-.envelope.open{animation:none}
-.envelope.open .env-flap{transform:rotateX(180deg)}
-.envelope.open .env-paper{transform:translateY(-75px);z-index:4}
-
-/* LETTER TRANSITION */
-#letterTransition{background:radial-gradient(circle at center,#fff,#edf7ff 70%,#dceeff);overflow:hidden}
-.letter-scene{text-align:center;width:min(100%,410px)}
-.letter-card{background:rgba(255,255,255,.9);border:1px solid white;border-radius:25px;padding:30px 24px;box-shadow:0 20px 55px rgba(91,153,201,.16);animation:letterAppear 1s cubic-bezier(.2,.8,.2,1) both}
-@keyframes letterAppear{from{opacity:0;transform:translateY(45px) scale(.85) rotate(-4deg)}to{opacity:1;transform:translateY(0) scale(1) rotate(0)}}
-.letter-icon{font-size:3.5rem;display:block;animation:letterBounce 2s infinite}
-@keyframes letterBounce{50%{transform:translateY(-10px) rotate(5deg)}}
-.letter-card h1{color:var(--deep);font-size:2rem;margin:13px 0}
-.letter-card p{color:var(--muted);line-height:1.9;font-size:.9rem}
-.letter-decoration{position:absolute;color:#7eb8e5;pointer-events:none;animation:heartPop 3s infinite}
-.letter-decoration.a{top:20%;left:12%;font-size:27px}
-.letter-decoration.b{bottom:20%;right:12%;font-size:23px}
-
-/* DASHBOARD */
-main{position:relative;z-index:1;max-width:1100px;margin:auto;padding:25px 20px 70px}
-.topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 2px 22px}
-.brand{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--deep)}
-.tiny-pill{font-size:.75rem;color:#548fbe;background:#f2f8ff;border:1px solid var(--line);padding:8px 12px;border-radius:99px}
-.hero{padding:clamp(28px,6vw,65px) 25px;text-align:center;border-radius:32px;overflow:hidden;position:relative}
-.hero:before,.hero:after{content:'♡';position:absolute;color:rgba(91,157,210,.16);font-size:6rem}
-.hero:before{left:5%;top:8%}.hero:after{right:6%;bottom:0}
-.hero h1{font-size:clamp(2.7rem,8vw,5rem);color:var(--deep);margin:12px 0}
-.hero p{max-width:560px;margin:0 auto;color:var(--muted);line-height:1.8}
-.hero .made{margin-top:18px;color:#639fc9;font-family:'Playfair Display',serif;font-style:italic}
-.section{margin-top:52px;scroll-margin-top:20px}
-.section-head{text-align:center;margin-bottom:22px}
-.section-title{font-size:clamp(1.8rem,5vw,2.5rem);color:var(--deep);margin:0 0 7px}
-.section-desc{font-size:.88rem;color:var(--muted);line-height:1.7}
-.panel{border-radius:26px;padding:clamp(18px,4vw,28px)}
-.center{text-align:center}
-
-/* GALLERY */
-.gallery-wrap{position:relative;padding:25px 12px 30px}
-.gallery-decoration{position:absolute;color:#75afe0;opacity:.7;pointer-events:none;z-index:3}
-.gallery-decoration.one{top:0;left:1%;font-size:27px}
-.gallery-decoration.two{right:2%;bottom:0;font-size:30px}
-.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 34px;max-width:900px;margin:auto;padding:12px 5px 22px;position:relative}
-.photo{position:relative;background:#fff;border:10px solid #fff;border-bottom-width:43px;border-radius:7px;box-shadow:0 15px 32px rgba(70,120,160,.13),0 3px 8px rgba(70,120,160,.06);transform:rotate(var(--r));padding:0;overflow:visible;transition:transform .35s ease,box-shadow .35s ease;cursor:zoom-in}
-.photo:after{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid rgba(100,150,190,.08)}
-.photo:before{content:"";position:absolute;top:-17px;left:50%;transform:translateX(-50%) rotate(-4deg);width:78px;height:25px;background:rgba(158,207,244,.75);z-index:2;clip-path:polygon(0 0,100% 0,94% 100%,5% 90%)}
-.photo img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:linear-gradient(145deg,#dcefff,#f4faff);border-radius:2px}
-.photo figcaption{position:absolute;left:0;right:0;bottom:-36px;text-align:center;font-family:'Playfair Display',serif;font-size:.95rem;color:#6496bc}
-.photo:hover{transform:rotate(0deg) translateY(-7px) scale(1.025);box-shadow:0 22px 42px rgba(70,120,160,.2);z-index:4}
-.photo:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 17px);justify-self:center}
-.gallery-caption{margin:18px 0 0;font-size:.9rem;color:var(--muted);text-align:center}
-
-/* LITTLE ARCADE */
-.arcade-intro{text-align:center;max-width:570px;margin:0 auto 22px;color:var(--muted);font-size:.9rem;line-height:1.8}
-.arcade-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.arcade-card{background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:22px;padding:20px 14px;text-align:center;box-shadow:0 8px 22px rgba(91,153,201,.07);transition:.25s}
-.arcade-card:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(91,153,201,.13)}
-.arcade-logo{width:75px;height:75px;margin:0 auto 10px;color:#5598ca}
-.arcade-card h3{font-family:'Playfair Display',serif;color:var(--deep);margin:5px 0}
-.arcade-card p{font-size:.78rem;color:var(--muted);line-height:1.6;min-height:38px}
-.arcade-open{border:0;border-radius:99px;padding:10px 17px;background:linear-gradient(135deg,#a8d6f8,#72b4e8);color:white;font-weight:700;box-shadow:0 6px 15px rgba(91,157,210,.18)}
-.game-panel{margin-top:18px;padding:clamp(15px,3vw,24px);border:1px solid var(--line);border-radius:23px;background:rgba(255,255,255,.9)}
-.game-heading{text-align:center;margin-bottom:18px}
-.game-heading h3{font-family:'Playfair Display',serif;color:var(--deep);font-size:1.6rem;margin:0 0 6px}
-.game-heading p{color:var(--muted);font-size:.84rem;line-height:1.6;margin:0}
-.game-toolbar{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 16px}
-.game-small-btn{border:1px solid var(--line);background:#f3f9ff;color:var(--deep);padding:9px 13px;border-radius:99px;font-size:.8rem}
-.game-small-btn.active{background:#cfe8fc;border-color:#83b9e4}
-.photo-choices{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:12px 0 18px}
-.photo-choice{width:55px;height:65px;border:3px solid white;border-radius:10px;overflow:hidden;padding:0;background:#e4f2ff;box-shadow:0 3px 10px rgba(65,125,170,.12)}
-.photo-choice img{width:100%;height:100%;object-fit:cover;display:block}
-.photo-choice.active{border-color:#68aee3;transform:translateY(-3px)}
-.puzzle-status{text-align:center;font-size:.83rem;color:var(--deep);margin:12px 0;min-height:22px}
-.puzzle-board{width:min(100%,390px);aspect-ratio:1;margin:0 auto;display:grid;gap:3px;padding:5px;border-radius:15px;background:#b8dcf8;box-shadow:0 8px 22px rgba(71,133,180,.13);touch-action:manipulation}
-.puzzle-tile{border:2px solid rgba(255,255,255,.9);border-radius:5px;padding:0;min-width:0;min-height:0;background-repeat:no-repeat;background-color:#eaf5ff;position:relative;overflow:hidden;transition:transform .16s,box-shadow .16s}
-.puzzle-tile.selected{outline:4px solid #398bc8;outline-offset:-4px;transform:scale(.94);z-index:2;box-shadow:0 0 0 3px rgba(255,255,255,.9)}
-.puzzle-tile:focus-visible{outline:4px solid #3976a7}
-.puzzle-tile .tile-number{position:absolute;left:4px;top:4px;font-size:.58rem;background:rgba(255,255,255,.8);color:#3976a7;border-radius:5px;padding:2px 4px;opacity:0;pointer-events:none}
-.puzzle-board.show-numbers .tile-number{opacity:1}
-.puzzle-win{text-align:center;padding:15px;margin-top:14px;border-radius:15px;background:#edf7ff;color:var(--deep);font-size:.9rem;line-height:1.7}
-.puzzle-win strong{font-family:'Playfair Display',serif;font-size:1.2rem}
-.arcade-back{display:block;margin:16px auto 0}
-/* NEW GAMES - BUBBLE & TEMPLE - TEMA POLKADOT PUTIH BIRU */
-.bubble-wrap,.temple-wrap{max-width:420px;margin:0 auto;text-align:center}
-.bubble-canvas,.temple-canvas{width:100%;max-width:380px;border-radius:18px;border:3px solid #fff;box-shadow:0 10px 28px rgba(71,133,180,.16);background:#dff0ff;display:block;margin:10px auto;touch-action:none}
-.game-score{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px 0}
-.temple-btns{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:10px}
-.temple-btn{width:56px;height:56px;border-radius:50%;border:2px solid #fff;background:linear-gradient(135deg,#a8d6f8,#72b4e8);color:#fff;font-size:20px;box-shadow:0 5px 12px rgba(91,157,210,.25)}
-.badge-new{background:#ff9ec6;color:#fff;font-size:.65rem;padding:3px 8px;border-radius:99px;font-weight:700;margin-left:4px;vertical-align:middle}
-
-/* SNAKES & LADDERS */
-.snake-game-info{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:14px 0}
-.snake-info-pill{padding:8px 13px;border-radius:99px;background:#eff8ff;border:1px solid var(--line);color:var(--deep);font-size:.8rem;font-weight:700}
-.snake-board-wrap{width:min(100%,560px);margin:18px auto;position:relative;padding:8px;border-radius:18px;background:linear-gradient(145deg,#b9ddfa,#e9f6ff);box-shadow:0 10px 28px rgba(71,133,180,.14)}
-.snake-board{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));aspect-ratio:1;border:3px solid white;border-radius:10px;overflow:hidden;position:relative}
-.snake-cell{position:relative;min-width:0;min-height:0;display:flex;align-items:flex-start;justify-content:flex-start;padding:3px;background:#f8fcff;border:1px solid rgba(113,169,211,.22)}
-.snake-cell:nth-child(4n+1),.snake-cell:nth-child(4n+4){background:#e7f4ff}
-.snake-cell-number{font-size:clamp(.45rem,1.4vw,.72rem);font-weight:700;color:#7199b8;line-height:1}
-.snake-cell.special{background:#d6edff}
-.snake-cell.finish{background:#c5e6ff}
-.snake-cell-mark{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
-.snake-cell-mark svg{width:75%;height:75%;max-width:34px;max-height:34px;opacity:.9}
-.snake-tokens{position:absolute;right:1px;bottom:1px;display:flex;gap:1px;align-items:flex-end}
-.snake-token{width:clamp(10px,2.5vw,19px);height:clamp(10px,2.5vw,19px);filter:drop-shadow(0 1px 2px rgba(40,90,130,.25));transition:transform .15s}
-.snake-token svg{width:100%;height:100%}
-.snake-token.p1{color:#398bc8}
-.snake-token.p2{color:#e69aaf}
-.snake-controls{display:flex;flex-direction:column;align-items:center;gap:13px;margin:18px auto 5px}
-.dice-button{width:82px;height:82px;padding:0;border:0;background:transparent;filter:drop-shadow(0 6px 10px rgba(67,126,170,.2));transition:transform .2s}
-.dice-button:hover{transform:translateY(-3px) rotate(4deg)}
-.dice-button:disabled{opacity:.55;cursor:wait;transform:none}
-.dice-button svg{width:100%;height:100%}
-.snake-turn{font-family:'Playfair Display',serif;color:var(--deep);font-size:1.15rem;text-align:center}
-.snake-message{min-height:45px;text-align:center;color:var(--muted);font-size:.83rem;line-height:1.6;max-width:450px}
-.snake-player-list{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-.snake-player{padding:9px 14px;border:1px solid var(--line);border-radius:13px;background:#f8fcff;color:var(--muted);font-size:.8rem;display:flex;align-items:center;gap:7px}
-.snake-player.active{background:#e4f3ff;border-color:#7db9e5;color:var(--deep);box-shadow:0 4px 12px rgba(91,153,201,.1)}
-.player-dot{width:12px;height:12px;border-radius:50%;background:#398bc8}
-.player-dot.pink{background:#e69aaf}
-.snake-legend{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;margin:12px 0;color:var(--muted);font-size:.75rem}
-.legend-item{display:flex;align-items:center;gap:5px}
-.legend-item svg{width:23px;height:23px}
-.snake-win{padding:17px;border-radius:17px;background:#edf7ff;text-align:center;color:var(--deep);line-height:1.7;margin-top:12px}
-.snake-win strong{font-family:'Playfair Display',serif;font-size:1.25rem}
-.snake-restart{margin-top:5px}
-
-/* OTHER DASHBOARD FEATURES */
-.cards-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.note-card{background:rgba(255,255,255,.86);border:1px solid var(--line);border-radius:18px;padding:17px;line-height:1.65;font-size:.9rem;box-shadow:0 5px 15px rgba(91,153,201,.05)}
-.diary-list{display:grid;gap:12px}
-.diary-entry{border-left:3px solid #91c8f0;padding:5px 0 5px 16px}
-.diary-entry h4{font-family:'Playfair Display',serif;margin:0 0 5px;color:var(--deep)}
-.diary-entry p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.7}
-.action-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.soft-btn{border:1px solid var(--line);background:#f5faff;color:var(--deep);padding:10px 15px;border-radius:99px;transition:.2s}
-.soft-btn:hover{background:#dcefff;transform:translateY(-2px)}
-.result{margin-top:15px;padding:16px;border-radius:18px;background:#f1f8ff;border:1px solid rgba(125,184,226,.15);color:var(--deep);line-height:1.7;min-height:55px}
-.mood-options{display:flex;gap:9px;flex-wrap:wrap}
-.mood{border:1px solid var(--line);background:white;border-radius:99px;padding:10px 13px;color:var(--deep);transition:.2s}
-.mood.active{background:#dcefff;border-color:#83b9e4}
-.player{display:flex;gap:17px;align-items:center;flex-wrap:wrap}
-.album{width:105px;height:105px;border-radius:20px;background:linear-gradient(145deg,#d7ebfc,#f5faff);display:grid;place-items:center;box-shadow:inset 0 0 0 1px #fff}
-.album svg{width:52px;height:52px;color:#619bc8}
-.track{flex:1;min-width:150px}
-.track h3{font-family:'Playfair Display',serif;font-size:1.4rem;margin:0 0 5px;color:var(--deep)}
-.track p{margin:0 0 12px;color:var(--muted);font-size:.85rem}
-.spotify-help{font-size:.8rem;color:var(--muted);line-height:1.6;margin:12px 2px 0}
-.letter{background:linear-gradient(145deg,#fff,#eff7ff);border:1px dashed #8ebfe5;border-radius:20px;padding:22px;font-family:'Playfair Display',serif;font-size:1.08rem;line-height:1.9;color:#527b9d;white-space:pre-line}
-.rating-stars{display:flex;justify-content:center;gap:8px;margin:15px 0}
-.star{font-size:2rem;border:0;background:none;color:#c5d6e5;padding:3px}
-.star.selected{color:#e6bd60}
-.footer{text-align:center;padding:45px 10px 10px;color:#83a6c2;font-family:'Playfair Display',serif;font-style:italic}
-.modal{position:fixed;inset:0;z-index:10;background:rgba(35,67,91,.78);display:grid;place-items:center;padding:18px}
-.modal-box{max-width:850px;width:100%;padding:14px;border-radius:22px;text-align:center}
-.modal-box img{display:block;width:100%;max-height:75vh;object-fit:contain;border-radius:13px}
-.modal-box button{margin-top:12px}
-
-@media(max-width:650px){
-main{padding:15px 14px 55px}
-.gallery-wrap{padding:22px 2px 25px}
-.gallery{gap:32px 19px;padding:12px 2px 18px}
-.photo{border-width:8px;border-bottom-width:37px}
-.photo img{aspect-ratio:4/5}
-.photo figcaption{bottom:-31px;font-size:.8rem}
-.photo:before{width:65px;height:21px;top:-14px}
-.photo:last-child:nth-child(odd){width:calc(50% - 10px)}
-.cards-list{grid-template-columns:1fr}
-.hero:before,.hero:after{font-size:4rem}
-.topbar{padding-bottom:15px}
-.arcade-grid{gap:10px}
-.arcade-card{padding:16px 10px}
-.arcade-logo{width:65px;height:65px}
-.photo-choice{width:46px;height:56px}
-.snake-board-wrap{padding:5px}
-.snake-cell{padding:2px}
-.snake-board{border-width:2px}
-.snake-cell-mark svg{width:85%;height:85%}
-}
-@media(max-width:370px){
-.keypad{gap:8px}
-.key{height:50px}
-.gallery{gap:27px 13px}
-.photo{border-width:6px;border-bottom-width:33px}
-.photo figcaption{font-size:.72rem;bottom:-28px}
-}
-@media(prefers-reduced-motion:reduce){
-*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
-}
+:root{--blue:#91c8f5;--blue2:#dcefff;--blue3:#b9ddfa;--deep:#3976a7;--ink:#35536d;--muted:#7895ad;--white:#ffffff;--glass:rgba(255,255,255,.84);--line:rgba(105,169,218,.25);--shadow:0 18px 55px rgba(83,145,193,.14)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background-color:#f5faff;background-image:radial-gradient(circle,#b9ddfa 2px,transparent 2.5px),radial-gradient(circle,#d5eaff 1.5px,transparent 2px),linear-gradient(145deg,#f9fcff,#eaf5ff 50%,#f8fbff);background-size:34px 34px,52px 52px,100% 100%;background-position:0 0,17px 17px,0 0;color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+button{font:inherit;cursor:pointer}.hidden{display:none!important}svg{display:block}
+.bg-hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}.float-heart{position:absolute;bottom:-40px;color:rgba(91,163,218,.28);animation:floatUp linear infinite}@keyframes floatUp{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+.sparkle{position:fixed;pointer-events:none;z-index:0;color:#78b8ed;opacity:.4;animation:twinkle 3s ease-in-out infinite alternate}@keyframes twinkle{from{opacity:.15;transform:scale(.7)}to{opacity:.75;transform:scale(1.15)}}
+.screen{position:relative;z-index:1;min-height:100svh;display:grid;place-items:center;padding:24px}.glass{background:var(--glass);border:1px solid rgba(255,255,255,.95);box-shadow:var(--shadow);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.lock-card,.envelope-card{width:min(100%,390px);padding:30px 25px;border-radius:30px;text-align:center}.envelope-card{width:min(100%,520px);padding:36px 25px}
+.eyebrow{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#619bc8;font-weight:700}h1,h2,.section-title{font-family:'Playfair Display',serif;font-weight:500}
+.lock-card h1,.envelope-card h1{font-size:2rem;margin:10px 0 6px;color:var(--deep)}.sub{color:var(--muted);font-size:.9rem;line-height:1.7}
+.pin-dots{display:flex;justify-content:center;gap:13px;margin:25px 0}.pin-dot{width:12px;height:12px;border:1.5px solid #82b9e5;border-radius:50%;background:white}.pin-dot.filled{background:#76b5e9;border-color:#76b5e9;box-shadow:0 0 10px rgba(118,181,233,.3)}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;max-width:260px;margin:0 auto}.key{height:55px;border:1px solid var(--line);background:rgba(255,255,255,.88);border-radius:17px;color:var(--deep);font-size:1.1rem;transition:.2s;box-shadow:0 4px 12px rgba(94,155,202,.06)}.key:active{transform:scale(.94);background:var(--blue2)}.key.utility{font-size:.8rem;color:var(--muted)}
+.status{min-height:22px;margin-top:13px;color:#5798ca;font-size:.8rem}.primary{border:1px solid rgba(255,255,255,.8);border-radius:999px;padding:13px 22px;background:linear-gradient(135deg,#9ed1f7,#6eafe5);color:white;font-weight:700;box-shadow:0 8px 20px rgba(91,157,210,.25);transition:.2s}.primary:hover{transform:translateY(-2px)}
+.loader-box{text-align:center;width:min(100%,380px)}.loader-title{font-family:'Playfair Display',serif;font-size:2rem;color:var(--deep)}.progress{height:9px;background:#dceeff;border-radius:99px;overflow:hidden;margin:20px 0}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#b6dcfa,#68abe3);border-radius:99px;transition:width .08s}
+#introScreen{background:radial-gradient(circle at 50% 40%,#fff 0%,#edf7ff 48%,#d8ecff 100%);overflow:hidden}#introScreen:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(112,179,228,.35) 2px,transparent 2.5px);background-size:27px 27px;opacity:.38;pointer-events:none}
+.intro-content{text-align:center;width:min(100%,390px);position:relative}.intro-title{font-family:'Playfair Display',serif;font-size:2.5rem;color:var(--deep);margin:12px 0}.intro-desc{color:var(--muted);font-size:.9rem;line-height:1.8}
+.robot-stage{height:240px;display:grid;place-items:center;position:relative}.robot{width:125px;height:145px;position:relative;animation:robotFloat 2.5s ease-in-out infinite;filter:drop-shadow(0 15px 12px rgba(91,153,201,.16))}@keyframes robotFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-13px) rotate(2deg)}}
+.robot-head{position:absolute;top:22px;left:8px;width:109px;height:91px;border-radius:35px;background:linear-gradient(145deg,#fff,#d9edff);border:3px solid #a9d1f1}.robot-head:before,.robot-head:after{content:"";position:absolute;top:35px;width:10px;height:15px;background:#548cb9;border-radius:50%;animation:blink 4s infinite}.robot-head:before{left:25px}.robot-head:after{right:25px}@keyframes blink{0%,43%,47%,100%{transform:scaleY(1)}45%{transform:scaleY(.1)}}
+.robot-mouth{position:absolute;width:17px;height:8px;border-bottom:2px solid #6c9fc6;border-radius:50%;bottom:17px;left:43px}.robot-antenna{position:absolute;top:3px;left:60px;width:4px;height:23px;background:#8bbfe8;border-radius:9px}.robot-antenna:after{content:"";position:absolute;top:-7px;left:-5px;width:13px;height:13px;border-radius:50%;background:#9ed1f7;box-shadow:0 0 12px #a9d8fa}
+.robot-ear{position:absolute;top:51px;width:15px;height:28px;background:#a9d3f2;border-radius:8px}.robot-ear.left{left:0}.robot-ear.right{right:0}.robot-body{position:absolute;bottom:0;left:31px;width:63px;height:38px;background:linear-gradient(145deg,#fff,#cce6fb);border:2px solid #a9d1f1;border-radius:19px 19px 13px 13px}.robot-body:after{content:"♡";position:absolute;inset:0;display:grid;place-items:center;color:#619bc8;font-size:19px}
+.robot-arm{position:absolute;top:105px;width:18px;height:39px;background:#d8edff;border:2px solid #a9d1f1;border-radius:15px}.robot-arm.left{left:13px;transform:rotate(25deg)}.robot-arm.right{right:5px;transform-origin:top;animation:wave 1s ease-in-out infinite}@keyframes wave{0%,100%{transform:rotate(-20deg)}50%{transform:rotate(-65deg)}}
+.robot-shadow{position:absolute;bottom:22px;width:105px;height:15px;border-radius:50%;background:rgba(91,153,201,.13);filter:blur(7px);animation:shadow 2.5s infinite}@keyframes shadow{50%{transform:scale(.75);opacity:.5}}
+.intro-heart{position:absolute;color:#6faee0;animation:heartPop 3s ease-in-out infinite}.intro-heart.h1{top:30px;left:12%;font-size:25px}.intro-heart.h2{right:12%;top:70px;font-size:18px;animation-delay:1s}.intro-heart.h3{right:20%;bottom:28px;font-size:22px;animation-delay:1.5s}@keyframes heartPop{0%,100%{transform:translateY(0) scale(.8);opacity:.5}50%{transform:translateY(-13px) scale(1.2);opacity:1}}
+.intro-button{margin-top:22px;min-width:180px}.intro-button span{display:inline-block;margin-left:5px;animation:arrowMove 1s infinite}@keyframes arrowMove{50%{transform:translateX(5px)}}
+.envelope{width:210px;height:145px;margin:35px auto 22px;position:relative;cursor:pointer;filter:drop-shadow(0 12px 15px rgba(91,153,201,.18));animation:envelopeFloat 2.7s ease-in-out infinite}.envelope:after{content:"♡";position:absolute;top:-35px;right:8px;color:#72afe0;font-size:25px;animation:heartPop 2s infinite}@keyframes envelopeFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+.env-back{position:absolute;inset:0;background:#91c8f0;border-radius:12px}.env-paper{position:absolute;left:18px;right:18px;top:12px;height:105px;background:#fff;border-radius:8px;display:grid;place-items:center;color:#5796c5;font-family:'Playfair Display',serif;font-style:italic;transition:.7s;z-index:1}.env-front{position:absolute;inset:0;background:linear-gradient(145deg,#b9ddfa,#7eb9e8);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);border-radius:0 0 12px 12px;z-index:2}.env-flap{position:absolute;inset:0;background:#d3eaff;clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;transition:.65s;z-index:3}.envelope.open .env-flap{transform:rotateX(180deg)}.envelope.open .env-paper{transform:translateY(-75px);z-index:4}
+#letterTransition{background:radial-gradient(circle at center,#fff,#edf7ff 70%,#dceeff);overflow:hidden}.letter-scene{text-align:center;width:min(100%,410px)}.letter-card{background:rgba(255,255,255,.9);border:1px solid white;border-radius:25px;padding:30px 24px;box-shadow:0 20px 55px rgba(91,153,201,.16);animation:letterAppear 1s both}@keyframes letterAppear{from{opacity:0;transform:translateY(45px) scale(.85) rotate(-4deg)}to{opacity:1;transform:translateY(0) scale(1)}}
+.letter-icon{font-size:3.5rem;display:block;animation:letterBounce 2s infinite}@keyframes letterBounce{50%{transform:translateY(-10px) rotate(5deg)}}.letter-card h1{color:var(--deep);font-size:2rem;margin:13px 0}.letter-card p{color:var(--muted);line-height:1.9;font-size:.9rem}.letter-decoration{position:absolute;color:#7eb8e5;animation:heartPop 3s infinite}.letter-decoration.a{top:20%;left:12%;font-size:27px}.letter-decoration.b{bottom:20%;right:12%;font-size:23px}
+main{position:relative;z-index:1;max-width:1100px;margin:auto;padding:25px 20px 70px}.topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 2px 22px}.brand{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--deep)}.tiny-pill{font-size:.75rem;color:#548fbe;background:#f2f8ff;border:1px solid var(--line);padding:8px 12px;border-radius:99px}
+.hero{padding:clamp(28px,6vw,65px) 25px;text-align:center;border-radius:32px;overflow:hidden;position:relative}.hero:before,.hero:after{content:'♡';position:absolute;color:rgba(91,157,210,.16);font-size:6rem}.hero:before{left:5%;top:8%}.hero:after{right:6%;bottom:0}.hero h1{font-size:clamp(2.7rem,8vw,5rem);color:var(--deep);margin:12px 0}.hero p{max-width:560px;margin:0 auto;color:var(--muted);line-height:1.8}.hero .made{margin-top:18px;color:#639fc9;font-family:'Playfair Display',serif;font-style:italic}
+.section{margin-top:52px;scroll-margin-top:20px}.section-head{text-align:center;margin-bottom:22px}.section-title{font-size:clamp(1.8rem,5vw,2.5rem);color:var(--deep);margin:0 0 7px}.section-desc{font-size:.88rem;color:var(--muted);line-height:1.7}.panel{border-radius:26px;padding:clamp(18px,4vw,28px)}.center{text-align:center}
+.gallery-wrap{position:relative;padding:25px 12px 30px}.gallery-decoration{position:absolute;color:#75afe0;opacity:.7;z-index:3}.gallery-decoration.one{top:0;left:1%;font-size:27px}.gallery-decoration.two{right:2%;bottom:0;font-size:30px}.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 34px;max-width:900px;margin:auto;padding:12px 5px 22px;position:relative}.photo{position:relative;background:#fff;border:10px solid #fff;border-bottom-width:43px;border-radius:7px;box-shadow:0 15px 32px rgba(70,120,160,.13);transform:rotate(var(--r));overflow:visible;transition:.35s;cursor:zoom-in}.photo:before{content:"";position:absolute;top:-17px;left:50%;transform:translateX(-50%) rotate(-4deg);width:78px;height:25px;background:rgba(158,207,244,.75);z-index:2;clip-path:polygon(0 0,100% 0,94% 100%,5% 90%)}.photo img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:linear-gradient(145deg,#dcefff,#f4faff)}.photo figcaption{position:absolute;left:0;right:0;bottom:-36px;text-align:center;font-family:'Playfair Display',serif;font-size:.95rem;color:#6496bc}.photo:hover{transform:rotate(0) translateY(-7px) scale(1.025);z-index:4}.photo:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 17px);justify-self:center}.gallery-caption{margin:18px 0 0;font-size:.9rem;color:var(--muted);text-align:center}
+/* === GAMES - CARD DI DASHBOARD KAYAK FOTO 6 === */
+.games-card{background:linear-gradient(180deg,#eaf5ff,#dcefff);border:1px solid rgba(255,255,255,.9);border-radius:22px;padding:22px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.games-card-top{display:flex;justify-content:space-between;align-items:center}.games-pill{background:#d9edff;color:#3976a7;font-size:.7rem;font-weight:800;letter-spacing:.12em;padding:7px 12px;border-radius:99px}.games-title{font-family:'Playfair Display',serif;font-size:2.4rem;color:#3976a7;margin:10px 0 6px}.games-desc{color:#5a7d9a;line-height:1.7;font-size:.95rem}.games-btn{margin-top:16px;width:100%;background:#fff;border:0;border-radius:14px;padding:15px;font-size:1.05rem;font-weight:800;color:#111;display:flex;justify-content:center;gap:10px;align-items:center;box-shadow:0 5px 15px rgba(0,0,0,.06)}.games-btn span{color:#3976a7}
+/* === HALAMAN GAMES FULL === */
+#gamesHub{position:fixed;inset:0;z-index:50;background:#f5faff;background-image:radial-gradient(circle,#b9ddfa 2px,transparent 2.5px),radial-gradient(circle,#d5eaff 1.5px,transparent 2px);background-size:34px 34px,52px 52px;overflow-y:auto;padding:18px 14px 30px;display:none}
+#gamesHub.open{display:block}.hub-top{display:flex;align-items:center;gap:10px;max-width:520px;margin:0 auto 14px}.hub-back{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px}.hub-head{max-width:520px;margin:0 auto 16px;text-align:center}.hub-head h2{font-family:'Playfair Display',serif;font-size:2rem;color:var(--deep);margin:6px 0}.hub-list{max-width:520px;margin:0 auto;display:grid;gap:14px}
+.hub-card{background:#fff;border-radius:22px;padding:16px;display:flex;gap:14px;align-items:center;border:1px solid var(--line);box-shadow:0 8px 22px rgba(91,153,201,.08);cursor:pointer;text-align:left}.hub-card:active{transform:scale(.98)}.hub-icon{width:68px;height:68px;flex-shrink:0;border-radius:18px;display:grid;place-items:center;background:#eaf5ff;border:1px solid var(--line);overflow:hidden}.hub-icon svg{width:60px;height:60px}.hub-info{flex:1}.hub-info h3{font-family:'Playfair Display',serif;color:var(--deep);margin:0 0 4px;font-size:1.15rem;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.hub-info p{margin:0;color:var(--muted);font-size:.82rem;line-height:1.5}.hub-arrow{font-size:22px;color:#9ed1f7}.badge-new{background:#ff9ec6;color:#fff;font-size:.6rem;padding:4px 8px;border-radius:99px;font-weight:800;letter-spacing:.05em}
+/* GAME PANEL DI DALAM HUB */
+.game-screen{max-width:520px;margin:0 auto;display:none}.game-screen.open{display:block}.game-panel{margin-top:12px;padding:16px;border:1px solid var(--line);border-radius:23px;background:rgba(255,255,255,.95);box-shadow:var(--shadow)}
+.game-heading{text-align:center}.game-heading h3{font-family:'Playfair Display',serif;color:var(--deep);font-size:1.6rem;margin:0 0 6px}.game-heading p{color:var(--muted);font-size:.84rem;line-height:1.6;margin:0}
+.game-toolbar{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0}.game-small-btn{border:1px solid var(--line);background:#f3f9ff;color:var(--deep);padding:9px 13px;border-radius:99px;font-size:.8rem}.game-small-btn.active{background:#cfe8fc}
+.photo-choices{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:12px 0 18px}.photo-choice{width:55px;height:65px;border:3px solid white;border-radius:10px;overflow:hidden;padding:0;background:#e4f2ff}.photo-choice img{width:100%;height:100%;object-fit:cover}.photo-choice.active{border-color:#68aee3}
+.puzzle-status{text-align:center;font-size:.83rem;color:var(--deep);margin:12px 0;min-height:22px}.puzzle-board{width:min(100%,390px);aspect-ratio:1;margin:0 auto;display:grid;gap:3px;padding:5px;border-radius:15px;background:#b8dcf8;touch-action:manipulation}.puzzle-tile{border:2px solid rgba(255,255,255,.9);border-radius:5px;padding:0;background-repeat:no-repeat;background-color:#eaf5ff;position:relative;overflow:hidden}.puzzle-tile.selected{outline:4px solid #398bc8;outline-offset:-4px;transform:scale(.94)}.puzzle-tile .tile-number{position:absolute;left:4px;top:4px;font-size:.58rem;background:rgba(255,255,255,.8);color:#3976a7;border-radius:5px;padding:2px 4px;opacity:0}.puzzle-board.show-numbers .tile-number{opacity:1}.puzzle-win{text-align:center;padding:15px;margin-top:14px;border-radius:15px;background:#edf7ff;color:var(--deep)}
+.snake-game-info{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:14px 0}.snake-info-pill{padding:8px 13px;border-radius:99px;background:#eff8ff;border:1px solid var(--line);color:var(--deep);font-size:.8rem;font-weight:700}.snake-board-wrap{width:min(100%,560px);margin:18px auto;padding:8px;border-radius:18px;background:linear-gradient(145deg,#b9ddfa,#e9f6ff)}.snake-board{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));aspect-ratio:1;border:3px solid white;border-radius:10px;overflow:hidden;position:relative}.snake-cell{position:relative;display:flex;align-items:flex-start;padding:3px;background:#f8fcff;border:1px solid rgba(113,169,211,.22)}.snake-cell:nth-child(4n+1),.snake-cell:nth-child(4n+4){background:#e7f4ff}.snake-cell-number{font-size:clamp(.45rem,1.4vw,.72rem);font-weight:700;color:#7199b8}.snake-cell.special{background:#d6edff}.snake-cell.finish{background:#c5e6ff}.snake-cell-mark{position:absolute;inset:0;display:grid;place-items:center}.snake-cell-mark svg{width:75%;height:75%;max-width:34px}.snake-tokens{position:absolute;right:1px;bottom:1px;display:flex}.snake-token{width:clamp(10px,2.5vw,19px);height:clamp(10px,2.5vw,19px)}.snake-token svg{width:100%;height:100%}.snake-controls{display:flex;flex-direction:column;align-items:center;gap:13px;margin:18px auto 5px}.dice-button{width:82px;height:82px;border:0;background:transparent}.dice-button svg{width:100%;height:100%}.dice-button:disabled{opacity:.55}.snake-turn{font-family:'Playfair Display',serif;color:var(--deep);font-size:1.15rem}.snake-message{min-height:45px;text-align:center;color:var(--muted);font-size:.83rem;line-height:1.6;max-width:450px}.snake-player-list{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.snake-player{padding:9px 14px;border:1px solid var(--line);border-radius:13px;background:#f8fcff;color:var(--muted);font-size:.8rem;display:flex;gap:7px;align-items:center}.snake-player.active{background:#e4f3ff;color:var(--deep)}.player-dot{width:12px;height:12px;border-radius:50%;background:#398bc8}.player-dot.pink{background:#e69aaf}.snake-legend{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;margin:12px 0;color:var(--muted);font-size:.75rem}.legend-item{display:flex;align-items:center;gap:5px}.legend-item svg{width:23px;height:23px}.snake-win{padding:17px;border-radius:17px;background:#edf7ff;text-align:center;color:var(--deep);margin-top:12px}
+/* BUBBLE BARU - WARNA KAYAK TIKTOK */
+.bubble-wrap,.temple-wrap{max-width:420px;margin:0 auto;text-align:center}.bubble-canvas,.temple-canvas{width:100%;max-width:380px;border-radius:18px;border:3px solid #fff;box-shadow:0 10px 28px rgba(71,133,180,.16);display:block;margin:10px auto;touch-action:none}.game-score{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px 0}.power-row{display:flex;justify-content:center;gap:10px;margin:10px 0}.power-btn{width:64px;height:64px;border-radius:16px;border:2px solid #fff;background:#fff;box-shadow:0 5px 12px rgba(0,0,0,.1);position:relative;font-size:26px}.power-btn b{position:absolute;right:-4px;bottom:-4px;background:#ff4757;color:#fff;font-size:11px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center}
+.temple-btns{display:flex;justify-content:center;gap:8px;margin-top:10px}.temple-btn{width:56px;height:56px;border-radius:50%;border:2px solid #fff;background:linear-gradient(135deg,#a8d6f8,#72b4e8);color:#fff;font-size:20px;box-shadow:0 5px 12px rgba(91,157,210,.25)}
+.cards-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.note-card{background:rgba(255,255,255,.86);border:1px solid var(--line);border-radius:18px;padding:17px;line-height:1.65;font-size:.9rem}.diary-list{display:grid;gap:12px}.diary-entry{border-left:3px solid #91c8f0;padding:5px 0 5px 16px}.diary-entry h4{font-family:'Playfair Display',serif;margin:0 0 5px;color:var(--deep)}.diary-entry p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.7}.action-row{display:flex;gap:10px;flex-wrap:wrap}.soft-btn{border:1px solid var(--line);background:#f5faff;color:var(--deep);padding:10px 15px;border-radius:99px}.result{margin-top:15px;padding:16px;border-radius:18px;background:#f1f8ff;border:1px solid rgba(125,184,226,.15);color:var(--deep);line-height:1.7;min-height:55px}.mood-options{display:flex;gap:9px;flex-wrap:wrap}.mood{border:1px solid var(--line);background:white;border-radius:99px;padding:10px 13px;color:var(--deep)}.mood.active{background:#dcefff}.player{display:flex;gap:17px;align-items:center;flex-wrap:wrap}.album{width:105px;height:105px;border-radius:20px;background:linear-gradient(145deg,#d7ebfc,#f5faff);display:grid;place-items:center}.album svg{width:52px;height:52px;color:#619bc8}.track{flex:1;min-width:150px}.track h3{font-family:'Playfair Display',serif;font-size:1.4rem;margin:0 0 5px;color:var(--deep)}.track p{margin:0 0 12px;color:var(--muted);font-size:.85rem}.spotify-help{font-size:.8rem;color:var(--muted);line-height:1.6;margin:12px 2px 0}.letter{background:linear-gradient(145deg,#fff,#eff7ff);border:1px dashed #8ebfe5;border-radius:20px;padding:22px;font-family:'Playfair Display',serif;font-size:1.08rem;line-height:1.9;color:#527b9d;white-space:pre-line}.rating-stars{display:flex;justify-content:center;gap:8px;margin:15px 0}.star{font-size:2rem;border:0;background:none;color:#c5d6e5}.star.selected{color:#e6bd60}.footer{text-align:center;padding:45px 10px 10px;color:#83a6c2;font-family:'Playfair Display',serif;font-style:italic}.modal{position:fixed;inset:0;z-index:10;background:rgba(35,67,91,.78);display:grid;place-items:center;padding:18px}.modal-box{max-width:850px;width:100%;padding:14px;border-radius:22px;text-align:center}.modal-box img{width:100%;max-height:75vh;object-fit:contain;border-radius:13px}.modal-box button{margin-top:12px}
+@media(max-width:650px){main{padding:15px 14px 55px}.gallery{gap:32px 19px}.photo{border-width:8px;border-bottom-width:37px}.photo figcaption{bottom:-31px;font-size:.8rem}.cards-list{grid-template-columns:1fr}.photo-choice{width:46px;height:56px}}
 </style>
 </head>
-
 <body>
 <div class="bg-hearts" id="hearts"></div>
+<section class="screen" id="introScreen"><div class="intro-content"><span class="intro-heart h1">♡</span><span class="intro-heart h2">✧</span><span class="intro-heart h3">♥</span><div class="eyebrow">a tiny surprise for you</div><div class="robot-stage"><div class="robot-shadow"></div><div class="robot"><div class="robot-antenna"></div><div class="robot-ear left"></div><div class="robot-ear right"></div><div class="robot-head"><div class="robot-mouth"></div></div><div class="robot-body"></div><div class="robot-arm left"></div><div class="robot-arm right"></div></div></div><h1 class="intro-title">hiiii, mpittttt ♡</h1><p class="intro-desc">aloooooo sayanggg, mauuu liattt isinyaa takk?, tapii sebelumm ituuu, ikutiii akuuu duluu, yaaa</p><button class="primary intro-button" id="startIntro">Let's gooo <span>♡</span></button></div></section>
+<section class="screen hidden" id="pinScreen"><div class="lock-card glass"><div class="eyebrow">a little secret place ♡</div><h1>Just for you</h1><p class="sub">STOPP SAYANGGG, masukinnn pin duluuu untukk membukaa sesuatuu yanggg kecill tapii spesialll</p><div class="pin-dots" id="pinDots"><i class="pin-dot"></i><i class="pin-dot"></i><i class="pin-dot"></i><i class="pin-dot"></i><i class="pin-dot"></i><i class="pin-dot"></i></div><div class="keypad"><button class="key" data-key="1">1</button><button class="key" data-key="2">2</button><button class="key" data-key="3">3</button><button class="key" data-key="4">4</button><button class="key" data-key="5">5</button><button class="key" data-key="6">6</button><button class="key" data-key="7">7</button><button class="key" data-key="8">8</button><button class="key" data-key="9">9</button><button class="key utility" data-key="clear">HAPUS</button><button class="key" data-key="0">0</button><button class="key utility" data-key="enter">BUKA ♡</button></div><div class="status" id="pinStatus"></div></div></section>
+<section class="screen hidden" id="envelopeScreen"><div class="envelope-card glass"><div class="eyebrow">you have a little letter</div><h1>Something for you ♡</h1><p class="sub">adaa surattt kecill nihh yangg menungguu untukkk dibukaaa</p><div class="envelope" id="envelope" role="button" tabindex="0"><div class="env-back"></div><div class="env-paper">For you, pretty ♡</div><div class="env-front"></div><div class="env-flap"></div></div><p class="sub">sentuh amplopnya untuk membuka surat ♡</p></div></section>
+<section class="screen hidden" id="letterTransition"><span class="letter-decoration a">♡</span><span class="letter-decoration b">✧</span><div class="letter-scene"><div class="letter-card"><span class="letter-icon">💌</span><div class="eyebrow">a little message for you</div><h1>Dear, Pretty ♡</h1><p>haiii kamuuu, akhirnaa surattt kecill inii kamuu bukaaa, akuu udaa nunggu lhoo hm, tapii gapapaa adaa banyakkk hall maniss yangg sudahhh disiapkann khususss buattt kamuu</p><p>ciappp ciappp yaaa, karenann sekarangg kamuuu akannn masukkk keeeee little world yanghh penuhh kejutann ♡</p><div class="eyebrow">with lots of love ✿</div></div></div></section>
+<section class="screen hidden" id="loadingScreen"><div class="loader-box"><div class="eyebrow">preparing little happiness</div><div class="loader-title">A little moment for you ♡</div><p class="sub" id="loadingCopy">Mengumpulkan hal-hal manis...</p><div class="progress"><span id="progressBar"></span></div><strong id="progressNumber" style="color:var(--deep)">0%</strong></div></section>
 
-<!-- ROBOT INTRO -->
-<section class="screen" id="introScreen">
- <div class="intro-content">
-  <span class="intro-heart h1">♡</span><span class="intro-heart h2">✧</span><span class="intro-heart h3">♥</span>
-  <div class="eyebrow">a tiny surprise for you</div>
-  <div class="robot-stage">
-   <div class="robot-shadow"></div>
-   <div class="robot">
-    <div class="robot-antenna"></div><div class="robot-ear left"></div><div class="robot-ear right"></div>
-    <div class="robot-head"><div class="robot-mouth"></div></div>
-    <div class="robot-body"></div><div class="robot-arm left"></div><div class="robot-arm right"></div>
-   </div>
-  </div>
-  <h1 class="intro-title">hiiii, mpittttt ♡</h1>
-  <p class="intro-desc">aloooooo sayanggg, mauuu liattt isinyaa takk?, tapii sebelumm ituuu, ikutiii akuuu duluu, yaaa</p>
-  <button class="primary intro-button" id="startIntro">Let's gooo <span>♡</span></button>
- </div>
-</section>
-
-<!-- PIN -->
-<section class="screen hidden" id="pinScreen">
- <div class="lock-card glass">
-  <div class="eyebrow">a little secret place ♡</div>
-  <h1>Just for you</h1>
-  <p class="sub">STOPP SAYANGGG, masukinnn pin duluuu untukk membukaa sesuatuu yanggg kecill tapii spesialll</p>
-  <div class="pin-dots" id="pinDots">
-   <i class="pin-dot"></i><i class="pin-dot"></i><i class="pin-dot"></i><i class="pin-dot"></i><i class="pin-dot"></i><i class="pin-dot"></i>
-  </div>
-  <div class="keypad">
-   <button class="key" data-key="1">1</button><button class="key" data-key="2">2</button><button class="key" data-key="3">3</button>
-   <button class="key" data-key="4">4</button><button class="key" data-key="5">5</button><button class="key" data-key="6">6</button>
-   <button class="key" data-key="7">7</button><button class="key" data-key="8">8</button><button class="key" data-key="9">9</button>
-   <button class="key utility" data-key="clear">HAPUS</button><button class="key" data-key="0">0</button><button class="key utility" data-key="enter">BUKA ♡</button>
-  </div>
-  <div class="status" id="pinStatus"></div>
- </div>
-</section>
-
-<!-- ENVELOPE -->
-<section class="screen hidden" id="envelopeScreen">
- <div class="envelope-card glass">
-  <div class="eyebrow">you have a little letter</div>
-  <h1>Something for you ♡</h1>
-  <p class="sub">adaa surattt kecill nihh yangg menungguu untukkk dibukaaa</p>
-  <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Buka amplop">
-   <div class="env-back"></div><div class="env-paper">For you, pretty ♡</div><div class="env-front"></div><div class="env-flap"></div>
-  </div>
-  <p class="sub">sentuh amplopnya untuk membuka surat ♡</p>
- </div>
-</section>
-
-<!-- LETTER TRANSITION -->
-<section class="screen hidden" id="letterTransition">
- <span class="letter-decoration a">♡</span><span class="letter-decoration b">✧</span>
- <div class="letter-scene">
-  <div class="letter-card">
-   <span class="letter-icon">💌</span>
-   <div class="eyebrow">a little message for you</div>
-   <h1>Dear, Pretty ♡</h1>
-   <p>haiii kamuuu, akhirnaa surattt kecill inii kamuu bukaaa, akuu udaa nunggu lhoo hm, tapii gapapaa adaa banyakkk hall maniss yangg sudahhh disiapkann khususss buattt kamuu</p>
-   <p>ciappp ciappp yaaa, karenann sekarangg kamuuu akannn masukkk keeeee little world yanghh penuhh kejutann ♡</p>
-   <div class="eyebrow">with lots of love ✿</div>
-  </div>
- </div>
-</section>
-
-<!-- LOADING -->
-<section class="screen hidden" id="loadingScreen">
- <div class="loader-box">
-  <div class="eyebrow">preparing little happiness</div>
-  <div class="loader-title">A little moment for you ♡</div>
-  <p class="sub" id="loadingCopy">Mengumpulkan hal-hal manis...</p>
-  <div class="progress"><span id="progressBar"></span></div>
-  <strong id="progressNumber" style="color:var(--deep)">0%</strong>
- </div>
-</section>
-
-<!-- DASHBOARD -->
 <main id="dashboard" class="hidden">
- <div class="topbar"><div class="brand">a little world ♡</div><div class="tiny-pill">made with love</div></div>
+<div class="topbar"><div class="brand">a little world ♡</div><div class="tiny-pill">made with love</div></div>
+<header class="hero glass"><div class="eyebrow">a little place made for you ♡</div><h1>Hi, Pretty! ♡</h1><p>Welcome to Your Little World. A tiny collection of memories, smiles, and little things I want you to see.</p><div class="made">made with love ♡</div></header>
+<section class="section" id="gallery"><div class="section-head"><h2 class="section-title">A Little Gallery ♡</h2><div class="section-desc">A few little pictures, all equally special.</div></div><div class="panel glass"><div class="gallery-wrap"><span class="gallery-decoration one">✿</span><span class="gallery-decoration two">♡</span><div class="gallery"><figure class="photo" style="--r:-2deg"><img src="photo1.jpg" alt="Foto 1"><figcaption>little memory ♡</figcaption></figure><figure class="photo" style="--r:2deg"><img src="photo2.jpg" alt="Foto 2"><figcaption>little memory ♡</figcaption></figure><figure class="photo" style="--r:-1deg"><img src="photo3.jpg" alt="Foto 3"><figcaption>little memory ♡</figcaption></figure><figure class="photo" style="--r:2deg"><img src="photo4.jpg" alt="Foto 4"><figcaption>little memory ♡</figcaption></figure><figure class="photo" style="--r:-2deg"><img src="photo5.jpg" alt="Foto 5"><figcaption>little memory ♡</figcaption></figure><figure class="photo" style="--r:2deg"><img src="photo6.jpg" alt="Foto 6"><figcaption>little memory ♡</figcaption></figure><figure class="photo" style="--r:-1deg"><img src="photo7.jpg" alt="Foto 7"><figcaption>little memory ♡</figcaption></figure></div></div><p class="gallery-caption">Seven little pictures, one lovely collection. ♡</p></div></section>
 
- <header class="hero glass">
-  <div class="eyebrow">a little place made for you ♡</div>
-  <h1>Hi, Pretty! ♡</h1>
-  <p>Welcome to Your Little World. A tiny collection of memories, smiles, and little things I want you to see.</p>
-  <div class="made">made with love ♡</div>
- </header>
+<!-- GAMES CARD - KAYAK FOTO 6, CUMA 1 CARD -->
+<section class="section" id="arcade">
+<div class="games-card">
+<div class="games-card-top"><span class="games-pill">LITTLE WORLD</span><span style="font-size:26px">🎮</span></div>
+<div class="games-title">GAMES ♡</div>
+<p class="games-desc">Mainkan mini games di halaman Games.<br> Ada Puzzle, Ular Tangga, Bubble Shooter & Temple Run 2!</p>
+<button class="games-btn" onclick="openGamesHub()">GAMES <span>→</span></button>
+</div>
+<p style="text-align:center;color:var(--muted);font-size:.85rem;margin-top:10px">Pencet GAMES di atas, baru keluar list game nya ♡</p>
+</section>
 
- <section class="section" id="gallery">
-  <div class="section-head">
-   <h2 class="section-title">A Little Gallery ♡</h2>
-   <div class="section-desc">A few little pictures, all equally special.</div>
-  </div>
-  <div class="panel glass">
-   <div class="gallery-wrap">
-    <span class="gallery-decoration one">✿</span><span class="gallery-decoration two">♡</span>
-    <div class="gallery">
-     <figure class="photo" style="--r:-2deg"><img src="photo1.jpg" alt="Foto 1"><figcaption>little memory ♡</figcaption></figure>
-     <figure class="photo" style="--r:2deg"><img src="photo2.jpg" alt="Foto 2"><figcaption>little memory ♡</figcaption></figure>
-     <figure class="photo" style="--r:-1deg"><img src="photo3.jpg" alt="Foto 3"><figcaption>little memory ♡</figcaption></figure>
-     <figure class="photo" style="--r:2deg"><img src="photo4.jpg" alt="Foto 4"><figcaption>little memory ♡</figcaption></figure>
-     <figure class="photo" style="--r:-2deg"><img src="photo5.jpg" alt="Foto 5"><figcaption>little memory ♡</figcaption></figure>
-     <figure class="photo" style="--r:2deg"><img src="photo6.jpg" alt="Foto 6"><figcaption>little memory ♡</figcaption></figure>
-     <figure class="photo" style="--r:-1deg"><img src="photo7.jpg" alt="Foto 7"><figcaption>little memory ♡</figcaption></figure>
-    </div>
-   </div>
-   <p class="gallery-caption">Seven little pictures, one lovely collection. ♡</p>
-  </div>
- </section>
-
- <!-- LITTLE ARCADE -->
- <section class="section" id="arcade">
-  <div class="section-head">
-   <h2 class="section-title">Little Arcade ♡</h2>
-   <div class="section-desc">A tiny place for a little fun!</div>
-  </div>
-  <p class="arcade-intro">kalau sudah selesai lihat foto-fotonya, yuk main sebentar! sekarang ada 4 permainan kecil yang sudah disiapkan khusus buat kamu ♡<br><b style="color:var(--deep)">Pencet GAMES, pilih game nya, baru main!</b></p>
-
-  <div class="panel glass">
-   <div id="arcadeList">
-   <div class="arcade-grid">
-    <div class="arcade-card">
-     <svg class="arcade-logo" viewBox="0 0 100 100" fill="none" aria-label="Puzzle logo">
-      <path d="M17 17h25c-3 13 3 19 10 19s13-6 10-19h21v21c-13-3-19 3-19 10s6 13 19 10v25H61c3-13-3-19-10-19s-13 6-10 19H17V61c13 3 19-3 19-10s-6-13-19-10V17Z" fill="#C5E5FC" stroke="#5598CA" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M48 18v13M82 48H69M48 82V69M18 48h13" stroke="#5598CA" stroke-width="3" stroke-linecap="round"/>
-      <circle cx="50" cy="50" r="5" fill="#fff"/>
-     </svg>
-     <h3>Puzzle of Us</h3>
-     <p>Susun kembali potongan foto sampai menjadi gambar yang utuh.</p>
-     <button class="arcade-open" onclick="openArcadeGame('puzzle')">Play Puzzle ♡</button>
-    </div>
-
-    <div class="arcade-card">
-     <svg class="arcade-logo" viewBox="0 0 100 100" fill="none" aria-label="Snakes and ladders logo">
-      <rect x="12" y="12" width="76" height="76" rx="13" fill="#E8F5FF" stroke="#5598CA" stroke-width="3"/>
-      <path d="M25 70 42 48 58 59 76 28" stroke="#69A9D9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M25 63v14M42 41v14M58 52v14M76 21v14" stroke="#3976A7" stroke-width="3" stroke-linecap="round"/>
-      <path d="M25 70 76 28" stroke="#fff" stroke-width="2" stroke-dasharray="3 5"/>
-      <path d="M28 25c9-10 19 8 10 14-7 5-12-3-6-7" stroke="#78B7E5" stroke-width="5" stroke-linecap="round"/>
-      <circle cx="31" cy="25" r="2" fill="#3976A7"/>
-     </svg>
-     <h3>Snakes & Ladders</h3>
-     <p>Lempar dadu, naik tangga, hindari ular, dan jadi yang pertama sampai finish!</p>
-     <button class="arcade-open" onclick="openArcadeGame('snake')">Play Ular Tangga ♡</button>
-    </div>
-
-    <!-- BUBBLE SHOOTER CARD - BARU -->
-    <div class="arcade-card">
-     <svg class="arcade-logo" viewBox="0 0 100 100" fill="none" aria-label="Bubble Shooter logo">
-      <rect x="6" y="6" width="88" height="88" rx="20" fill="#EAF5FF" stroke="#5598CA" stroke-width="3"/>
-      <circle cx="32" cy="28" r="15" fill="#FF9EC6" stroke="#fff" stroke-width="3"/><circle cx="27" cy="23" r="4" fill="#fff" opacity=".9"/>
-      <circle cx="64" cy="26" r="15" fill="#8FD0FF" stroke="#fff" stroke-width="3"/><circle cx="59" cy="21" r="4" fill="#fff" opacity=".9"/>
-      <circle cx="48" cy="52" r="15" fill="#FFD66B" stroke="#fff" stroke-width="3"/><circle cx="43" cy="47" r="4" fill="#fff" opacity=".9"/>
-      <circle cx="30" cy="70" r="10" fill="#9BE8C8" stroke="#fff" stroke-width="2.5"/><circle cx="64" cy="70" r="10" fill="#C9A7FF" stroke="#fff" stroke-width="2.5"/>
-      <path d="M50 92 L50 68 M50 68 L38 80 M50 68 L62 80" stroke="#3976A7" stroke-width="3" stroke-linecap="round"/>
-      <circle cx="50" cy="62" r="6" fill="#fff" stroke="#3976A7" stroke-width="2"/>
-     </svg>
-     <h3>Bubble Shooter <span class="badge-new">NEW ♡</span></h3>
-     <p>Tembak bola, samain 3 warna yang sama biar meledak! Kayak di foto itu.</p>
-     <button class="arcade-open" onclick="openArcadeGame('bubble')">Play Bubble ♡</button>
-    </div>
-
-    <!-- TEMPLE RUN CARD - BARU -->
-    <div class="arcade-card">
-     <svg class="arcade-logo" viewBox="0 0 100 100" fill="none" aria-label="Temple Run logo">
-      <rect x="6" y="6" width="88" height="88" rx="20" fill="#FFF7E6" stroke="#5598CA" stroke-width="3"/>
-      <path d="M15 75 L50 30 L85 75 Z" fill="#B9DDFA" stroke="#3976A7" stroke-width="2.5" stroke-linejoin="round"/>
-      <rect x="28" y="18" width="44" height="8" rx="4" fill="#FFD66B" stroke="#3976A7" stroke-width="2"/>
-      <circle cx="50" cy="58" r="10" fill="#FFD66B" stroke="#E6A800" stroke-width="2.5"/><circle cx="50" cy="58" r="4" fill="#FFF3C4"/>
-      <circle cx="30" cy="66" r="6" fill="#FFD66B" stroke="#E6A800" stroke-width="2"/><circle cx="70" cy="66" r="6" fill="#FFD66B" stroke="#E6A800" stroke-width="2"/>
-      <circle cx="22" cy="28" r="4" fill="#fff"/><circle cx="78" cy="32" r="3" fill="#fff"/>
-      <path d="M38 78 q12 -18 24 0" stroke="#3976A7" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-     </svg>
-     <h3>Temple Run 2 <span class="badge-new">NEW ♡</span></h3>
-     <p>Lari di kuil, ambil koin, lompat & ngesot hindarin rintangan!</p>
-     <button class="arcade-open" onclick="openArcadeGame('temple')">Play Temple Run ♡</button>
-    </div>
-   </div>
-   </div>
-
-   <!-- PHOTO PUZZLE -->
-   <div class="game-panel hidden" id="puzzleGame">
-    <div class="game-heading">
-     <h3>Puzzle of Us ♡</h3>
-     <p>Pilih foto, lalu ketuk dua potongan untuk menukar tempatnya.</p>
-    </div>
-    <div class="photo-choices" id="photoChoices">
-     <button class="photo-choice active" data-photo="1" aria-label="Pilih foto 1"><img src="photo1.jpg" alt="Foto 1"></button>
-     <button class="photo-choice" data-photo="2" aria-label="Pilih foto 2"><img src="photo2.jpg" alt="Foto 2"></button>
-     <button class="photo-choice" data-photo="3" aria-label="Pilih foto 3"><img src="photo3.jpg" alt="Foto 3"></button>
-     <button class="photo-choice" data-photo="4" aria-label="Pilih foto 4"><img src="photo4.jpg" alt="Foto 4"></button>
-     <button class="photo-choice" data-photo="5" aria-label="Pilih foto 5"><img src="photo5.jpg" alt="Foto 5"></button>
-     <button class="photo-choice" data-photo="6" aria-label="Pilih foto 6"><img src="photo6.jpg" alt="Foto 6"></button>
-     <button class="photo-choice" data-photo="7" aria-label="Pilih foto 7"><img src="photo7.jpg" alt="Foto 7"></button>
-    </div>
-    <div class="game-toolbar">
-     <button class="game-small-btn active" data-size="3">Easy 3×3</button>
-     <button class="game-small-btn" data-size="4">Hard 4×4</button>
-     <button class="game-small-btn" id="puzzleShuffle">Shuffle ↻</button>
-     <button class="game-small-btn" id="puzzleHint">Hint ♡</button>
-    </div>
-    <div class="puzzle-status" id="puzzleStatus">Pilih foto dan mulai susun puzzle-nya!</div>
-    <div class="puzzle-board" id="puzzleBoard" aria-label="Papan puzzle"></div>
-    <div class="puzzle-win hidden" id="puzzleWin"><strong>YAYYY! YOU DID IT! ♡</strong><br>Puzzle berhasil disusun! Cantik banget hasilnya 🩵</div>
-    <div class="center" style="margin-top:15px"><button class="primary" id="puzzleStart">Start Puzzle ♡</button></div>
-    <button class="game-small-btn arcade-back" onclick="closeArcadeGame()">← Back to Little Arcade</button>
-   </div>
-
-   <!-- SNAKES & LADDERS -->
-   <div class="game-panel hidden" id="snakeGame">
-    <div class="game-heading">
-     <h3>Snakes & Ladders ♡</h3>
-     <p>Main berdua yuk! Lempar dadu dan berlomba sampai kotak nomor 100.</p>
-    </div>
-
-    <div class="snake-player-list">
-     <div class="snake-player active" id="snakePlayer1"><span class="player-dot"></span> Player 1</div>
-     <div class="snake-player" id="snakePlayer2"><span class="player-dot pink"></span> Player 2</div>
-    </div>
-
-    <div class="snake-game-info">
-     <div class="snake-info-pill">P1: <span id="snakePosition1">1</span></div>
-     <div class="snake-info-pill">P2: <span id="snakePosition2">1</span></div>
-    </div>
-
-    <div class="snake-board-wrap">
-     <div class="snake-board" id="snakeBoard" aria-label="Papan ular tangga"></div>
-    </div>
-
-    <div class="snake-legend">
-     <span class="legend-item">
-      <svg viewBox="0 0 30 30" fill="none"><path d="M8 24V6M22 24V6M8 11h14M8 17h14" stroke="#5598CA" stroke-width="3" stroke-linecap="round"/></svg>
-      Tangga = naik
-     </span>
-     <span class="legend-item">
-      <svg viewBox="0 0 30 30" fill="none"><path d="M5 23c3-17 16-17 19-7 2 7-6 12-12 6" stroke="#79AFCF" stroke-width="5" stroke-linecap="round"/><circle cx="22" cy="9" r="2" fill="#3976A7"/></svg>
-      Ular = turun
-     </span>
-    </div>
-
-    <div class="snake-controls">
-     <div class="snake-turn" id="snakeTurn">Giliran Player 1</div>
-     <button class="dice-button" id="snakeDice" aria-label="Lempar dadu">
-      <svg id="diceSvg" viewBox="0 0 100 100" fill="none">
-       <rect x="8" y="8" width="84" height="84" rx="19" fill="#fff" stroke="#7DB9E5" stroke-width="4"/>
-       <g id="diceDots" fill="#5598CA">
-        <circle cx="30" cy="30" r="6"/><circle cx="70" cy="30" r="6"/><circle cx="50" cy="50" r="6"/><circle cx="30" cy="70" r="6"/><circle cx="70" cy="70" r="6"/>
-       </g>
-      </svg>
-     </button>
-     <div class="snake-message" id="snakeMessage">Tekan dadu untuk memulai permainan!</div>
-    </div>
-
-    <div class="snake-win hidden" id="snakeWin">
-     <strong id="snakeWinner">YOU WIN! ♡</strong>
-     <div>Selamat! Kamu berhasil mencapai kotak terakhir.</div>
-     <button class="primary snake-restart" id="snakePlayAgain">Main Lagi ♡</button>
-    </div>
-
-    <div class="center" style="margin-top:15px">
-     <button class="game-small-btn" id="snakeReset">↻ Reset Game</button>
-    </div>
-    <button class="game-small-btn arcade-back" onclick="closeArcadeGame()">← Back to Little Arcade</button>
-   </div>
-
-   <!-- BUBBLE SHOOTER - BARU -->
-   <div class="game-panel hidden" id="bubbleGame">
-    <div class="game-heading"><h3>Bubble Shooter ♡</h3><p>Geser untuk aim, tap / klik untuk tembak. Samain 3 warna biar meledak! Jangan sampe bola turun ke bawah ya.</p></div>
-    <div class="bubble-wrap">
-      <div class="game-score"><span class="snake-info-pill">Skor: <b id="bubbleScore">0</b></span><span class="snake-info-pill">Bola: <b id="bubbleLeft">0</b></span><span class="snake-info-pill">Best: <b id="bubbleBest">0</b></span></div>
-      <canvas id="bubbleCanvas" class="bubble-canvas" width="360" height="480"></canvas>
-      <div class="game-toolbar"><button class="game-small-btn" onclick="startBubble()">▶️ Start / Restart</button><button class="game-small-btn" onclick="bubbleSwap()">🔄 Tukar Bola</button></div>
-      <p style="font-size:.8rem;color:var(--muted)">Cara main: gerakin jari / mouse buat arahin garis putus-putus, tap canvas buat nembak.</p>
-    </div>
-    <button class="game-small-btn arcade-back" onclick="closeArcadeGame()">← Back to Little Arcade</button>
-   </div>
-
-   <!-- TEMPLE RUN 2 - BARU -->
-   <div class="game-panel hidden" id="templeGame">
-    <div class="game-heading"><h3>Temple Run 2 ♡</h3><p>Lari sejauh mungkin! Ambil koin, hindarin batu & api. Swipe / tombol: kiri-kanan, lompat, ngesot.</p></div>
-    <div class="temple-wrap">
-      <div class="game-score"><span class="snake-info-pill">Skor: <b id="templeScore">0</b></span><span class="snake-info-pill">🪙 Koin: <b id="templeCoins">0</b></span><span class="snake-info-pill">Best: <b id="templeBest">0</b></span></div>
-      <canvas id="templeCanvas" class="temple-canvas" width="360" height="480"></canvas>
-      <div class="temple-btns">
-        <button class="temple-btn" onclick="templeMove(-1)">◀</button>
-        <button class="temple-btn" onclick="templeJump()">⤒</button>
-        <button class="temple-btn" onclick="templeSlide()">⤓</button>
-        <button class="temple-btn" onclick="templeMove(1)">▶</button>
-      </div>
-      <div class="game-toolbar"><button class="game-small-btn" onclick="startTemple()">▶️ Start / Restart</button></div>
-      <p style="font-size:.8rem;color:var(--muted)">Di laptop: ← → pindah jalur, ↑ / Spasi lompat, ↓ ngesot. Di HP: swipe atau tombol di atas.</p>
-      <div id="templeMsg" class="puzzle-status">Tekan Start dulu ya ♡</div>
-    </div>
-    <button class="game-small-btn arcade-back" onclick="closeArcadeGame()">← Back to Little Arcade</button>
-   </div>
-
-  </div>
- </section>
-
- <section class="section" id="things">
-  <div class="section-head"><h2 class="section-title">Things I Like About You</h2><div class="section-desc">Hal-hal kecil yang mungkin tidak kamu sadari.</div></div>
-  <div class="cards-list">
-   <div class="note-card">kamuu tuuu lucuuu tapii ga lucuu kaloo bikinn kesell</div>
-   <div class="note-card">caraaa kamuu bt tuu bikinn akuu seringg bingung loo</div>
-   <div class="note-card">akuu tuuuu tungguinn kamuu ngechatt looo</div>
-   <div class="note-card">caraa kamuu manggill akuuu</div>
-  </div>
- </section>
-
- <section class="section" id="moments">
-  <div class="section-head"><h2 class="section-title">Our Little Moments</h2><div class="section-desc">Cerita kecil yang punya tempat sendiri.</div></div>
-  <div class="panel glass diary-list">
-   <div class="diary-entry"><h4>That one little conversation</h4><p>[Tulis obrolan atau momen lucu kalian di sini.]</p></div>
-   <div class="diary-entry"><h4>A random happy moment</h4><p>[Ceritakan momen sederhana yang masih kamu ingat.]</p></div>
-   <div class="diary-entry"><h4>Something I still remember</h4><p>[Tambahkan kenangan lain di sini.]</p></div>
-  </div>
- </section>
-
- <section class="section" id="openwhen">
-  <div class="section-head"><h2 class="section-title">Open When You Need It</h2><div class="section-desc">Pilih surat kecil sesuai suasana hatimu.</div></div>
-  <div class="panel glass">
-   <div class="action-row">
-    <button class="soft-btn" onclick="showWhen('sad')">saat sedih ♡</button>
-    <button class="soft-btn" onclick="showWhen('tired')">saat capek ☁</button>
-    <button class="soft-btn" onclick="showWhen('doubt')">saat senang ✿</button>
-   </div>
-   <div class="result" id="whenResult">pilihhh satuu pesann dii atass yaa, adaa kataa-kataa kecill untukkk muu loo sayangg</div>
-  </div>
- </section>
-
- <section class="section" id="secret">
-  <div class="section-head"><h2 class="section-title">A Secret Letter</h2><div class="section-desc">A little letter, written just for you.</div></div>
-  <div class="letter" id="secretLetter">Hai, cayanggg ♡
+<section class="section" id="things"><div class="section-head"><h2 class="section-title">Things I Like About You</h2><div class="section-desc">Hal-hal kecil yang mungkin tidak kamu sadari.</div></div><div class="cards-list"><div class="note-card">kamuu tuuu lucuuu tapii ga lucuu kaloo bikinn kesell</div><div class="note-card">caraaa kamuu bt tuu bikinn akuu seringg bingung loo</div><div class="note-card">akuu tuuuu tungguinn kamuu ngechatt looo</div><div class="note-card">caraa kamuu manggill akuuu</div></div></section>
+<section class="section" id="moments"><div class="section-head"><h2 class="section-title">Our Little Moments</h2><div class="section-desc">Cerita kecil yang punya tempat sendiri.</div></div><div class="panel glass diary-list"><div class="diary-entry"><h4>That one little conversation</h4><p>[Tulis obrolan atau momen lucu kalian di sini.]</p></div><div class="diary-entry"><h4>A random happy moment</h4><p>[Ceritakan momen sederhana yang masih kamu ingat.]</p></div><div class="diary-entry"><h4>Something I still remember</h4><p>[Tambahkan kenangan lain di sini.]</p></div></div></section>
+<section class="section" id="openwhen"><div class="section-head"><h2 class="section-title">Open When You Need It</h2><div class="section-desc">Pilih surat kecil sesuai suasana hatimu.</div></div><div class="panel glass"><div class="action-row"><button class="soft-btn" onclick="showWhen('sad')">saat sedih ♡</button><button class="soft-btn" onclick="showWhen('tired')">saat capek ☁</button><button class="soft-btn" onclick="showWhen('doubt')">saat senang ✿</button></div><div class="result" id="whenResult">pilihhh satuu pesann dii atass yaa, adaa kataa-kataa kecill untukkk muu loo sayangg</div></div></section>
+<section class="section" id="secret"><div class="section-head"><h2 class="section-title">A Secret Letter</h2><div class="section-desc">A little letter, written just for you.</div></div><div class="letter" id="secretLetter">Hai, cayanggg ♡
 
 akuuu cumaa mauu bilangg makasiii yaa sudaa nunggu akuu responn kamuu.
 
 maaappp yaa kaloo udaa nungguu lamaa, maapp jugaa kaloo akuu seringg baddmodd ituu jugaa kann karnaa kamuu
 
 With a little kindness,
-someone who thinks you're special ♡</div>
- </section>
-
- <section class="section" id="surprise">
-  <div class="section-head"><h2 class="section-title">Random Surprise</h2><div class="section-desc">Coba tekan tombolnya, siapa tahu kamu dapat pesan baru.</div></div>
-  <div class="panel glass center">
-   <button class="primary" onclick="randomSurprise()">Open a little surprise ♡</button>
-   <div class="result" id="surpriseResult">Your little surprise is waiting...</div>
-  </div>
- </section>
-
- <section class="section" id="diary">
-  <div class="section-head"><h2 class="section-title">Little Diary</h2><div class="section-desc">A few notes from my little corner.</div></div>
-  <div class="panel glass diary-list">
-   <div class="diary-entry"><h4>Dear diary,</h4><p>adaloo seseoranggg yangg kehadirannyaa bisaa membuattt hariii - harii kuu bisa menyenangkan. dann kamuuu ituu loo orang nyaaaa ♡</p></div>
-   <div class="diary-entry"><h4>Little thought</h4><p>semogaa kamuu selaluu menemukannn hal-hal kecill yangg bisaa bikinnn kamuu senanggg</p></div>
-   <div class="diary-entry"><h4>One more thing</h4><p>jangan terlalu keras sama diri sendiri, yaaa. kamu sudah melakukan yang terbaik koo.</p></div>
-  </div>
- </section>
-
- <section class="section" id="daily">
-  <div class="section-head"><h2 class="section-title">Daily Sweet Note</h2><div class="section-desc">Satu pesan kecil, kapan pun kamu mau.</div></div>
-  <div class="panel glass center">
-   <div style="font-size:2rem;color:#75afe0">♡</div>
-   <div class="result" id="dailyNote">Tekan tombol di bawah untuk membuka pesan manis.</div>
-   <button class="soft-btn" onclick="newDailyNote()">Another sweet note</button>
-  </div>
- </section>
-
- <section class="section" id="gift">
-  <div class="section-head"><h2 class="section-title">Virtual Gift Box</h2><div class="section-desc">Ada hadiah kecil yang menunggu dibuka.</div></div>
-  <div class="panel glass center">
-   <button id="giftButton" onclick="openGift()" style="border:0;background:none;padding:10px" aria-label="Buka hadiah">
-    <svg width="100" height="100" viewBox="0 0 100 100" fill="none" aria-hidden="true">
-     <path d="M15 42h70v47H15z" fill="#A9D4F4"/><path d="M10 34h80v16H10z" fill="#77B5E6"/><path d="M44 34h12v55H44z" fill="#F5FAFF"/>
-     <path d="M50 34C24 34 22 8 39 11c10 2 11 17 11 23Z" fill="#D9EDFF" stroke="#6D9FC6" stroke-width="2"/>
-     <path d="M50 34c26 0 28-26 11-23-10 2-11 17-11 23Z" fill="#D9EDFF" stroke="#6D9FC6" stroke-width="2"/>
-     <path d="M15 50h70v7H15z" fill="#659FCE"/>
-    </svg>
-   </button>
-   <p class="section-desc">Ketuk kotaknya ♡</p>
-   <div class="result" id="giftResult">A little gift is waiting for you...</div>
-  </div>
- </section>
-
- <section class="section" id="music">
-  <div class="section-head"><h2 class="section-title">Our Little Song</h2><div class="section-desc">A song to keep this little moment.</div></div>
-  <div class="panel glass">
-   <div class="player">
-    <div class="album">
-     <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-      <path d="M19 35V10l21-4v25" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-      <ellipse cx="13" cy="36" rx="7" ry="5" fill="currentColor"/><ellipse cx="34" cy="31" rx="7" ry="5" fill="currentColor"/>
-     </svg>
-    </div>
-    <div class="track"><h3>Jatuh Suka</h3><p>One little song for you ♡</p><span class="tiny-pill">Spotify Player</span></div>
-   </div>
-   <iframe src="https://open.spotify.com/embed/track/6PqWdGIYq5xdLaa4zCZfRp?utm_source=generator" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-   <p class="spotify-help">Lagu diputar melalui pemutar Spotify di halaman ini. Untuk mengganti lagu, cukup ganti ID track pada alamat embed di kode. Spotify mungkin meminta akun atau konfirmasi pemutaran.</p>
-  </div>
- </section>
-
- <section class="section" id="mood">
-  <div class="section-head"><h2 class="section-title">How's Your Day?</h2><div class="section-desc">Hari ini kamu lagi merasa bagaimana?</div></div>
-  <div class="panel glass">
-   <div class="mood-options">
-    <button class="mood" onclick="chooseMood(this,'happy')">Happy</button>
-    <button class="mood" onclick="chooseMood(this,'tired')">Tired</button>
-    <button class="mood" onclick="chooseMood(this,'sad')">Sad</button>
-    <button class="mood" onclick="chooseMood(this,'excited')">Excited</button>
-    <button class="mood" onclick="chooseMood(this,'confused')">Confused</button>
-   </div>
-   <div class="result" id="moodResult">Pilih satu yang paling menggambarkan harimu ♡</div>
-  </div>
- </section>
-
- <section class="section" id="last">
-  <div class="panel glass center" style="padding:clamp(25px,6vw,48px)">
-   <div class="eyebrow">one last thing... ♡</div>
-   <h2 class="section-title" style="margin-top:12px">baguss ndakkkk buatann kuuu manuall codingg iniii loooo masaa gakk di approveee siii sayanggg 😭💗</h2>
-   <p class="section-desc">Kasih rating bintang 1–5 buat website ini donggg!</p>
-   <div class="rating-stars" id="ratingStars">
-    <button class="star" data-rate="1" aria-label="1 bintang">★</button>
-    <button class="star" data-rate="2" aria-label="2 bintang">★</button>
-    <button class="star" data-rate="3" aria-label="3 bintang">★</button>
-    <button class="star" data-rate="4" aria-label="4 bintang">★</button>
-    <button class="star" data-rate="5" aria-label="5 bintang">★</button>
-   </div>
-   <div id="ratingText" class="section-desc">Belum ada rating ♡</div>
-   <div class="section-desc" style="margin-top:12px">Thank you for visiting my little world ♡</div>
-  </div>
- </section>
- <footer class="footer">made with a little bit of love ♡</footer>
+someone who thinks you're special ♡</div></section>
+<section class="section" id="surprise"><div class="section-head"><h2 class="section-title">Random Surprise</h2><div class="section-desc">Coba tekan tombolnya, siapa tahu kamu dapat pesan baru.</div></div><div class="panel glass center"><button class="primary" onclick="randomSurprise()">Open a little surprise ♡</button><div class="result" id="surpriseResult">Your little surprise is waiting...</div></div></section>
+<section class="section" id="diary"><div class="section-head"><h2 class="section-title">Little Diary</h2><div class="section-desc">A few notes from my little corner.</div></div><div class="panel glass diary-list"><div class="diary-entry"><h4>Dear diary,</h4><p>adaloo seseoranggg yangg kehadirannyaa bisaa membuattt hariii - harii kuu bisa menyenangkan. dann kamuuu ituu loo orang nyaaaa ♡</p></div><div class="diary-entry"><h4>Little thought</h4><p>semogaa kamuu selaluu menemukannn hal-hal kecill yangg bisaa bikinnn kamuu senanggg</p></div><div class="diary-entry"><h4>One more thing</h4><p>jangan terlalu keras sama diri sendiri, yaaa. kamu sudah melakukan yang terbaik koo.</p></div></div></section>
+<section class="section" id="daily"><div class="section-head"><h2 class="section-title">Daily Sweet Note</h2><div class="section-desc">Satu pesan kecil, kapan pun kamu mau.</div></div><div class="panel glass center"><div style="font-size:2rem;color:#75afe0">♡</div><div class="result" id="dailyNote">Tekan tombol di bawah untuk membuka pesan manis.</div><button class="soft-btn" onclick="newDailyNote()">Another sweet note</button></div></section>
+<section class="section" id="gift"><div class="section-head"><h2 class="section-title">Virtual Gift Box</h2><div class="section-desc">Ada hadiah kecil yang menunggu dibuka.</div></div><div class="panel glass center"><button id="giftButton" onclick="openGift()" style="border:0;background:none;padding:10px"><svg width="100" height="100" viewBox="0 0 100 100" fill="none"><path d="M15 42h70v47H15z" fill="#A9D4F4"/><path d="M10 34h80v16H10z" fill="#77B5E6"/><path d="M44 34h12v55H44z" fill="#F5FAFF"/><path d="M50 34C24 34 22 8 39 11c10 2 11 17 11 23Z" fill="#D9EDFF" stroke="#6D9FC6" stroke-width="2"/><path d="M50 34c26 0 28-26 11-23-10 2-11 17-11 23Z" fill="#D9EDFF" stroke="#6D9FC6" stroke-width="2"/><path d="M15 50h70v7H15z" fill="#659FCE"/></svg></button><p class="section-desc">Ketuk kotaknya ♡</p><div class="result" id="giftResult">A little gift is waiting for you...</div></div></section>
+<section class="section" id="music"><div class="section-head"><h2 class="section-title">Our Little Song</h2><div class="section-desc">A song to keep this little moment.</div></div><div class="panel glass"><div class="player"><div class="album"><svg viewBox="0 0 48 48" fill="none"><path d="M19 35V10l21-4v25" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><ellipse cx="13" cy="36" rx="7" ry="5" fill="currentColor"/><ellipse cx="34" cy="31" rx="7" ry="5" fill="currentColor"/></svg></div><div class="track"><h3>Jatuh Suka</h3><p>One little song for you ♡</p><span class="tiny-pill">Spotify Player</span></div></div><iframe src="https://open.spotify.com/embed/track/6PqWdGIYq5xdLaa4zCZfRp?utm_source=generator" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe><p class="spotify-help">Lagu diputar melalui pemutar Spotify di halaman ini.</p></div></section>
+<section class="section" id="mood"><div class="section-head"><h2 class="section-title">How's Your Day?</h2><div class="section-desc">Hari ini kamu lagi merasa bagaimana?</div></div><div class="panel glass"><div class="mood-options"><button class="mood" onclick="chooseMood(this,'happy')">Happy</button><button class="mood" onclick="chooseMood(this,'tired')">Tired</button><button class="mood" onclick="chooseMood(this,'sad')">Sad</button><button class="mood" onclick="chooseMood(this,'excited')">Excited</button><button class="mood" onclick="chooseMood(this,'confused')">Confused</button></div><div class="result" id="moodResult">Pilih satu yang paling menggambarkan harimu ♡</div></div></section>
+<section class="section" id="last"><div class="panel glass center" style="padding:clamp(25px,6vw,48px)"><div class="eyebrow">one last thing... ♡</div><h2 class="section-title" style="margin-top:12px">baguss ndakkkk buatann kuuu manuall codingg iniii loooo masaa gakk di approveee siii sayanggg 😭💗</h2><p class="section-desc">Kasih rating bintang 1–5 buat website ini donggg!</p><div class="rating-stars" id="ratingStars"><button class="star" data-rate="1">★</button><button class="star" data-rate="2">★</button><button class="star" data-rate="3">★</button><button class="star" data-rate="4">★</button><button class="star" data-rate="5">★</button></div><div id="ratingText" class="section-desc">Belum ada rating ♡</div><div class="section-desc" style="margin-top:12px">Thank you for visiting my little world ♡</div></div></section>
+<footer class="footer">made with a little bit of love ♡</footer>
 </main>
 
-<!-- PHOTO LIGHTBOX -->
-<div class="modal hidden" id="photoModal">
- <div class="modal-box glass">
-  <img id="modalPhoto" src="" alt="Little memory">
-  <button class="primary" id="closePhoto">Close ♡</button>
- </div>
+<!-- HALAMAN GAMES FULL - BARU, PISAH DARI DASHBOARD -->
+<div id="gamesHub">
+<div class="hub-top"><button class="hub-back" onclick="closeGamesHub()">←</button><span class="eyebrow" style="margin:0">Little Arcade ♡</span></div>
+<div class="hub-head"><div class="eyebrow">a tiny place for a little fun</div><h2>Games List ♡</h2><p class="section-desc">Pilih 1 game, nanti kebuka layar game nya sendiri. 4 game, semua bisa dimainin!</p></div>
+<div id="hubList" class="hub-list">
+<div class="hub-card" onclick="openArcadeGame('puzzle')"><div class="hub-icon"><svg viewBox="0 0 100 100" fill="none"><path d="M17 17h25c-3 13 3 19 10 19s13-6 10-19h21v21c-13-3-19 3-19 10s6 13 19 10v25H61c3-13-3-19-10-19s-13 6-10 19H17V61c13 3 19-3 19-10s-6-13-19-10V17Z" fill="#C5E5FC" stroke="#5598CA" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="50" r="5" fill="#fff"/></svg></div><div class="hub-info"><h3>Puzzle of Us</h3><p>Susun kembali potongan foto sampai jadi gambar utuh. Easy 3x3 / Hard 4x4.</p></div><span class="hub-arrow">›</span></div>
+<div class="hub-card" onclick="openArcadeGame('snake')"><div class="hub-icon"><svg viewBox="0 0 100 100" fill="none"><rect x="12" y="12" width="76" height="76" rx="13" fill="#E8F5FF" stroke="#5598CA" stroke-width="3"/><path d="M25 70 42 48 58 59 76 28" stroke="#69A9D9" stroke-width="6" stroke-linecap="round"/><path d="M28 25c9-10 19 8 10 14-7 5-12-3-6-7" stroke="#78B7E5" stroke-width="5" stroke-linecap="round"/></svg></div><div class="hub-info"><h3>Snakes & Ladders</h3><p>Lempar dadu, naik tangga, hindari ular, rebutan sampai 100!</p></div><span class="hub-arrow">›</span></div>
+<div class="hub-card" onclick="openArcadeGame('bubble')"><div class="hub-icon"><svg viewBox="0 0 100 100" fill="none"><circle cx="28" cy="26" r="18" fill="#FF3B5C"/><circle cx="22" cy="20" r="5" fill="#fff" opacity=".85"/><circle cx="68" cy="26" r="18" fill="#2E9DFF"/><circle cx="62" cy="20" r="5" fill="#fff" opacity=".85"/><circle cx="48" cy="56" r="18" fill="#FFC82E"/><circle cx="42" cy="50" r="5" fill="#fff" opacity=".85"/><circle cx="26" cy="76" r="12" fill="#1ED760"/><circle cx="66" cy="76" r="12" fill="#A259FF"/></svg></div><div class="hub-info"><h3>Bubble Shooter <span class="badge-new">NEW ♡</span></h3><p>Tembak bola kayak di TikTok! Samain 3 warna, meledak! Ada Bom & Petir.</p></div><span class="hub-arrow">›</span></div>
+<div class="hub-card" onclick="openArcadeGame('temple')"><div class="hub-icon"><svg viewBox="0 0 100 100" fill="none"><path d="M10 80 L50 20 L90 80 Z" fill="#B9DDFA" stroke="#3976A7" stroke-width="3" stroke-linejoin="round"/><rect x="28" y="14" width="44" height="9" rx="4" fill="#FFD66B" stroke="#3976A7" stroke-width="2"/><circle cx="50" cy="58" r="11" fill="#FFD66B" stroke="#E6A800" stroke-width="2.5"/><circle cx="50" cy="58" r="4" fill="#FFF3C4"/><circle cx="28" cy="70" r="6" fill="#FFD66B" stroke="#E6A800" stroke-width="2"/><circle cx="72" cy="70" r="6" fill="#FFD66B" stroke="#E6A800" stroke-width="2"/></svg></div><div class="hub-info"><h3>Temple Run 2 <span class="badge-new">NEW ♡</span></h3><p>Lari di kuil batu, ambil koin emas, lompat batu, ngesot api!</p></div><span class="hub-arrow">›</span></div>
 </div>
 
+<!-- PUZZLE -->
+<div id="puzzleGame" class="game-screen"><button class="game-small-btn" onclick="backToHubList()">← Back to Games</button><div class="game-panel"><div class="game-heading"><h3>Puzzle of Us ♡</h3><p>Pilih foto, ketuk 2 potongan untuk tukar.</p></div><div class="photo-choices" id="photoChoices"><button class="photo-choice active" data-photo="1"><img src="photo1.jpg"></button><button class="photo-choice" data-photo="2"><img src="photo2.jpg"></button><button class="photo-choice" data-photo="3"><img src="photo3.jpg"></button><button class="photo-choice" data-photo="4"><img src="photo4.jpg"></button><button class="photo-choice" data-photo="5"><img src="photo5.jpg"></button><button class="photo-choice" data-photo="6"><img src="photo6.jpg"></button><button class="photo-choice" data-photo="7"><img src="photo7.jpg"></button></div><div class="game-toolbar"><button class="game-small-btn active" data-size="3">Easy 3×3</button><button class="game-small-btn" data-size="4">Hard 4×4</button><button class="game-small-btn" id="puzzleShuffle">Shuffle ↻</button><button class="game-small-btn" id="puzzleHint">Hint ♡</button></div><div class="puzzle-status" id="puzzleStatus">Pilih foto dan mulai susun!</div><div class="puzzle-board" id="puzzleBoard"></div><div class="puzzle-win hidden" id="puzzleWin"><strong>YAYYY! YOU DID IT! ♡</strong><br>Puzzle berhasil!</div><div class="center" style="margin-top:15px"><button class="primary" id="puzzleStart">Start Puzzle ♡</button></div></div></div>
+<!-- SNAKE -->
+<div id="snakeGame" class="game-screen"><button class="game-small-btn" onclick="backToHubList()">← Back to Games</button><div class="game-panel"><div class="game-heading"><h3>Snakes & Ladders ♡</h3><p>Main berdua, rebutan sampai 100.</p></div><div class="snake-player-list"><div class="snake-player active" id="snakePlayer1"><span class="player-dot"></span> Player 1</div><div class="snake-player" id="snakePlayer2"><span class="player-dot pink"></span> Player 2</div></div><div class="snake-game-info"><div class="snake-info-pill">P1: <span id="snakePosition1">1</span></div><div class="snake-info-pill">P2: <span id="snakePosition2">1</span></div></div><div class="snake-board-wrap"><div class="snake-board" id="snakeBoard"></div></div><div class="snake-legend"><span class="legend-item">🪜 Tangga = naik</span><span class="legend-item">🐍 Ular = turun</span></div><div class="snake-controls"><div class="snake-turn" id="snakeTurn">Giliran Player 1</div><button class="dice-button" id="snakeDice"><svg viewBox="0 0 100 100"><rect x="8" y="8" width="84" height="84" rx="19" fill="#fff" stroke="#7DB9E5" stroke-width="4"/><g id="diceDots" fill="#5598CA"><circle cx="30" cy="30" r="6"/><circle cx="70" cy="30" r="6"/><circle cx="50" cy="50" r="6"/><circle cx="30" cy="70" r="6"/><circle cx="70" cy="70" r="6"/></g></svg></button><div class="snake-message" id="snakeMessage">Tekan dadu untuk mulai!</div></div><div class="snake-win hidden" id="snakeWin"><strong id="snakeWinner">YOU WIN! ♡</strong><div>Selamat sampai 100!</div><button class="primary snake-restart" id="snakePlayAgain">Main Lagi ♡</button></div><div class="center" style="margin-top:15px"><button class="game-small-btn" id="snakeReset">↻ Reset</button></div></div></div>
+<!-- BUBBLE BARU -->
+<div id="bubbleGame" class="game-screen"><button class="game-small-btn" onclick="backToHubList()">← Back to Games</button><div class="game-panel"><div class="game-heading"><h3>Bubble Shooter ♡</h3><p>Geser untuk aim titik-titik merah, tap untuk tembak. 3 warna sama = BOOM! Bola jangan sampe bawah.</p></div><div class="bubble-wrap"><div class="game-score"><span class="snake-info-pill">Skor: <b id="bubbleScore">0</b></span><span class="snake-info-pill">Sisa: <b id="bubbleLeft">0</b></span><span class="snake-info-pill">Best: <b id="bubbleBest">0</b></span></div><canvas id="bubbleCanvas" class="bubble-canvas" width="360" height="500"></canvas><div class="power-row"><button class="power-btn" onclick="bubbleUsePower('bomb')">💣<b id="powerBomb">3</b></button><button class="power-btn" onclick="bubbleUsePower('lightning')">⚡<b id="powerLight">3</b></button><button class="power-btn" onclick="bubbleUsePower('fire')">🔥<b id="powerFire">3</b></button><button class="power-btn" onclick="bubbleSwap()">🔄</button></div><div class="game-toolbar"><button class="game-small-btn" onclick="startBubble()">▶️ Start / Restart</button><button class="game-small-btn" onclick="bubbleSwap()">Tukar Bola</button></div><p style="font-size:.8rem;color:var(--muted)">HP: geser jari buat aim, lepas / tap buat tembak. Laptop: gerakin mouse, klik buat tembak.</p><div id="bubbleMsg" class="puzzle-status">Tekan Start dulu ya ♡</div></div></div></div>
+<!-- TEMPLE BARU -->
+<div id="templeGame" class="game-screen"><button class="game-small-btn" onclick="backToHubList()">← Back to Games</button><div class="game-panel"><div class="game-heading"><h3>Temple Run 2 ♡</h3><p>Lari sejauh mungkin! Koin emas, lompatin batu, ngesot lewatin api!</p></div><div class="temple-wrap"><div class="game-score"><span class="snake-info-pill">Skor: <b id="templeScore">0</b></span><span class="snake-info-pill">🪙 <b id="templeCoins">0</b></span><span class="snake-info-pill">Best: <b id="templeBest">0</b></span></div><canvas id="templeCanvas" class="temple-canvas" width="360" height="500"></canvas><div class="temple-btns"><button class="temple-btn" onclick="templeMove(-1)">◀</button><button class="temple-btn" onclick="templeJump()">⤒</button><button class="temple-btn" onclick="templeSlide()">⤓</button><button class="temple-btn" onclick="templeMove(1)">▶</button></div><div class="game-toolbar"><button class="game-small-btn" onclick="startTemple()">▶️ Start / Restart</button></div><p style="font-size:.8rem;color:var(--muted)">Laptop: ← → pindah, ↑ / Spasi lompat, ↓ ngesot. HP: swipe / tombol.</p><div id="templeMsg" class="puzzle-status">Tekan Start dulu ya ♡</div></div></div></div>
+</div>
+
+<div class="modal hidden" id="photoModal"><div class="modal-box glass"><img id="modalPhoto" src=""><button class="primary" id="closePhoto">Close ♡</button></div></div>
 <script>
-/* EDIT AREA */
-const CORRECT_PIN = "170816";
+const CORRECT_PIN="170816";
+const DAILY_NOTES=["Jangan lupa senyum hari ini. Semoga ada hal baik yang datang menghampirimu. ♡","Kamu sudah berusaha sejauh ini. Proud of you, always.","Kalau hari ini terasa berat, istirahat sebentar juga nggak apa-apa.","Semoga hal-hal kecil hari ini bisa bikin kamu bahagia.","Reminder kecil: kamu itu berharga, jangan lupa ya. 🌷","Take your time. Nggak semua hal harus selesai hari ini."];
+const SURPRISES=["Plot twist: kamu baru saja dapat satu virtual hug. ♡","Reminder: jangan lupa minum air dan istirahat ya!","Senyum dulu dong, semoga harimu menyenangkan. 🌷","Achievement unlocked: berhasil membuka kejutan kecil!","Kalau kamu baca ini, berarti kamu ketemu pesan rahasia. Hehe."];
+const WHEN_MESSAGES={sad:"Kalau hari ini kamu sedih, nggak apa-apa. Kamu nggak harus selalu terlihat baik-baik saja. Semoga besok terasa lebih ringan. ♡",tired:"Istirahat dulu, ya. Kamu nggak harus terus-terusan kuat. Take your time, kamu pantas punya waktu untuk diri sendiri. ☁",doubt:"Jangan meragukan dirimu terlalu jauh. Kamu punya caramu sendiri untuk bertumbuh, dan itu sudah berarti. 🌷"};
+const MOOD_MESSAGES={happy:"YAY! Semoga bahagianya bertahan lama. Jangan lupa simpan sedikit kenangan manis dari hari ini! ♡",tired:"Hari ini boleh pelan-pelan. Istirahat juga bagian dari perjalanan. Jangan lupa jaga diri, ya.",sad:"Sending you a little kindness. Semoga ada hal sederhana yang bisa membuat hatimu lebih tenang.",excited:"Wahh, semoga semua hal seru yang kamu tunggu berjalan menyenangkan! ✨",confused:"Nggak harus punya semua jawaban sekarang. Pelan-pelan saja, satu langkah dulu. ♡"};
+document.getElementById('startIntro').addEventListener('click',()=>{document.getElementById('introScreen').classList.add('hidden');document.getElementById('pinScreen').classList.remove('hidden')});
+let pinInput="";const dots=[...document.querySelectorAll('.pin-dot')];const pinStatus=document.getElementById('pinStatus');const envelope=document.getElementById('envelope');
+function updateDots(){dots.forEach((d,i)=>d.classList.toggle('filled',i<pinInput.length))}
+function enterPin(){if(pinInput===CORRECT_PIN){document.getElementById('pinScreen').classList.add('hidden');document.getElementById('envelopeScreen').classList.remove('hidden');pinStatus.textContent=""}else{pinStatus.textContent="pinn nyaa salaaa sayangg, cobaa lagiii yaaa ♡";pinInput="";updateDots()}}
+document.querySelectorAll('[data-key]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.key;if(k==='clear')pinInput="";else if(k==='enter'){enterPin();return}else if(pinInput.length<6){pinInput+=k;if(pinInput.length===6)enterPin()}updateDots()}));
+document.addEventListener('keydown',e=>{if(document.getElementById('pinScreen').classList.contains('hidden'))return;if(/^\d$/.test(e.key)&&pinInput.length<6){pinInput+=e.key;if(pinInput.length===6)enterPin();updateDots()}if(e.key==='Backspace'){pinInput=pinInput.slice(0,-1);updateDots()}});
+let envelopeOpened=false;function openEnvelope(){if(envelopeOpened)return;envelopeOpened=true;envelope.classList.add('open');setTimeout(()=>{document.getElementById('envelopeScreen').classList.add('hidden');showLetterTransition()},950)}
+envelope.addEventListener('click',openEnvelope);envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnvelope()}});
+function showLetterTransition(){const t=document.getElementById('letterTransition');t.classList.remove('hidden');setTimeout(()=>{t.classList.add('hidden');startLoading()},4200)}
+function startLoading(){const s=document.getElementById('loadingScreen');s.classList.remove('hidden');let n=0;const bar=document.getElementById('progressBar'),pct=document.getElementById('progressNumber'),copy=document.getElementById('loadingCopy');const words=["Mengumpulkan hal-hal manis...","Menyiapkan sedikit kebahagiaan...","Hampir sampai...","Welcome to your little world ♡"];const timer=setInterval(()=>{n+=2;bar.style.width=n+'%';pct.textContent=n+'%';if(n===30)copy.textContent=words[1];if(n===65)copy.textContent=words[2];if(n>=100){clearInterval(timer);copy.textContent=words[3];setTimeout(()=>{s.classList.add('hidden');document.getElementById('dashboard').classList.remove('hidden');window.scrollTo(0,0)},500)}},35)}
+function showWhen(t){document.getElementById('whenResult').textContent=WHEN_MESSAGES[t]}function randomSurprise(){document.getElementById('surpriseResult').textContent=SURPRISES[Math.floor(Math.random()*SURPRISES.length)]}function newDailyNote(){document.getElementById('dailyNote').textContent=DAILY_NOTES[Math.floor(Math.random()*DAILY_NOTES.length)]}function openGift(){document.getElementById('giftResult').textContent='Your gift: semoga kamu selalu dikelilingi hal-hal baik, orang-orang tulus, dan alasan untuk tersenyum. ♡';document.getElementById('giftButton').style.transform='scale(1.12) rotate(-8deg)'}function chooseMood(b,m){document.querySelectorAll('.mood').forEach(i=>i.classList.remove('active'));b.classList.add('active');document.getElementById('moodResult').textContent=MOOD_MESSAGES[m]}
+document.querySelectorAll('.star').forEach(s=>s.addEventListener('click',()=>{const v=Number(s.dataset.rate);document.querySelectorAll('.star').forEach(i=>i.classList.toggle('selected',Number(i.dataset.rate)<=v));const labels={1:"jahattt benerrr loo!",2:"pokonyaaa masiii jahattttt!",3:"kuranggg inii masii jahatttt",4:"pokokknaaa massii jahattt sii",5:"awww ini baruu sayangg ratingg yang benaa💗"};document.getElementById('ratingText').textContent=v+'/5 — '+labels[v]}));
+document.querySelectorAll('.photo img').forEach(img=>img.addEventListener('click',()=>{document.getElementById('modalPhoto').src=img.src;document.getElementById('photoModal').classList.remove('hidden')}));
+document.getElementById('closePhoto').addEventListener('click',()=>document.getElementById('photoModal').classList.add('hidden'));document.getElementById('photoModal').addEventListener('click',e=>{if(e.target.id==='photoModal')e.currentTarget.classList.add('hidden')});
+(function makeHearts(){const r=document.getElementById('hearts');for(let i=0;i<17;i++){const h=document.createElement('span');h.className='float-heart';h.textContent=['♡','♥','✧'][i%3];h.style.left=Math.random()*100+'%';h.style.animationDuration=(12+Math.random()*15)+'s';h.style.animationDelay=(-Math.random()*20)+'s';h.style.fontSize=(12+Math.random()*18)+'px';r.appendChild(h)}})();
+(function makeSparkles(){for(let i=0;i<12;i++){const s=document.createElement('span');s.className='sparkle';s.textContent='✧';s.style.left=Math.random()*95+'%';s.style.top=Math.random()*95+'%';s.style.animationDelay=Math.random()*3+'s';document.body.appendChild(s)}})();
 
-const DAILY_NOTES = [
-"Jangan lupa senyum hari ini. Semoga ada hal baik yang datang menghampirimu. ♡",
-"Kamu sudah berusaha sejauh ini. Proud of you, always.",
-"Kalau hari ini terasa berat, istirahat sebentar juga nggak apa-apa.",
-"Semoga hal-hal kecil hari ini bisa bikin kamu bahagia.",
-"Reminder kecil: kamu itu berharga, jangan lupa ya. 🌷",
-"Take your time. Nggak semua hal harus selesai hari ini."
-];
-
-const SURPRISES = [
-"Plot twist: kamu baru saja dapat satu virtual hug. ♡",
-"Reminder: jangan lupa minum air dan istirahat ya!",
-"Senyum dulu dong, semoga harimu menyenangkan. 🌷",
-"Achievement unlocked: berhasil membuka kejutan kecil!",
-"Kalau kamu baca ini, berarti kamu ketemu pesan rahasia. Hehe."
-];
-
-const WHEN_MESSAGES = {
-sad:"Kalau hari ini kamu sedih, nggak apa-apa. Kamu nggak harus selalu terlihat baik-baik saja. Semoga besok terasa lebih ringan. ♡",
-tired:"Istirahat dulu, ya. Kamu nggak harus terus-terusan kuat. Take your time, kamu pantas punya waktu untuk diri sendiri. ☁",
-doubt:"Jangan meragukan dirimu terlalu jauh. Kamu punya caramu sendiri untuk bertumbuh, dan itu sudah berarti. 🌷"
-};
-
-const MOOD_MESSAGES = {
-happy:"YAY! Semoga bahagianya bertahan lama. Jangan lupa simpan sedikit kenangan manis dari hari ini! ♡",
-tired:"Hari ini boleh pelan-pelan. Istirahat juga bagian dari perjalanan. Jangan lupa jaga diri, ya.",
-sad:"Sending you a little kindness. Semoga ada hal sederhana yang bisa membuat hatimu lebih tenang.",
-excited:"Wahh, semoga semua hal seru yang kamu tunggu berjalan menyenangkan! ✨",
-confused:"Nggak harus punya semua jawaban sekarang. Pelan-pelan saja, satu langkah dulu. ♡"
-};
-/* END EDIT AREA */
-
-/* INTRO -> PIN */
-document.getElementById('startIntro').addEventListener('click',()=>{
- document.getElementById('introScreen').classList.add('hidden');
- document.getElementById('pinScreen').classList.remove('hidden');
-});
-
-/* PIN */
-let pinInput = "";
-const dots = [...document.querySelectorAll('.pin-dot')];
-const pinStatus = document.getElementById('pinStatus');
-const envelope = document.getElementById('envelope');
-
-function updateDots(){
- dots.forEach((dot,index)=>dot.classList.toggle('filled',index<pinInput.length));
-}
-function enterPin(){
- if(pinInput === CORRECT_PIN){
-  document.getElementById('pinScreen').classList.add('hidden');
-  document.getElementById('envelopeScreen').classList.remove('hidden');
-  pinStatus.textContent = "";
- }else{
-  pinStatus.textContent = "pinn nyaa salaaa sayangg, cobaa lagiii yaaa ♡";
-  pinInput = "";
-  updateDots();
- }
-}
-document.querySelectorAll('[data-key]').forEach(button=>{
- button.addEventListener('click',()=>{
-  const key = button.dataset.key;
-  if(key === 'clear') pinInput = "";
-  else if(key === 'enter'){enterPin();return;}
-  else if(pinInput.length < 6){
-   pinInput += key;
-   if(pinInput.length === 6) enterPin();
-  }
-  updateDots();
- });
-});
-document.addEventListener('keydown',event=>{
- if(document.getElementById('pinScreen').classList.contains('hidden')) return;
- if(/^\d$/.test(event.key) && pinInput.length < 6){
-  pinInput += event.key;
-  if(pinInput.length === 6) enterPin();
-  updateDots();
- }
- if(event.key === 'Backspace'){pinInput = pinInput.slice(0,-1);updateDots()}
-});
-
-/* AMPLOP */
-let envelopeOpened = false;
-function openEnvelope(){
- if(envelopeOpened) return;
- envelopeOpened = true;
- envelope.classList.add('open');
- setTimeout(()=>{
-  document.getElementById('envelopeScreen').classList.add('hidden');
-  showLetterTransition();
- },950);
-}
-envelope.addEventListener('click',openEnvelope);
-envelope.addEventListener('keydown',event=>{
- if(event.key === 'Enter' || event.key === ' '){event.preventDefault();openEnvelope()}
-});
-
-/* SURAT TRANSISI -> LOADING */
-function showLetterTransition(){
- const transition = document.getElementById('letterTransition');
- transition.classList.remove('hidden');
- setTimeout(()=>{
-  transition.classList.add('hidden');
-  startLoading();
- },4200);
-}
-
-/* LOADING -> DASHBOARD */
-function startLoading(){
- const screen = document.getElementById('loadingScreen');
- screen.classList.remove('hidden');
- let number = 0;
- const bar = document.getElementById('progressBar');
- const percent = document.getElementById('progressNumber');
- const copy = document.getElementById('loadingCopy');
- const words = ["Mengumpulkan hal-hal manis...","Menyiapkan sedikit kebahagiaan...","Hampir sampai...","Welcome to your little world ♡"];
- const timer = setInterval(()=>{
-  number += 2;
-  bar.style.width = number + '%';
-  percent.textContent = number + '%';
-  if(number === 30) copy.textContent = words[1];
-  if(number === 65) copy.textContent = words[2];
-  if(number >= 100){
-   clearInterval(timer);
-   copy.textContent = words[3];
-   setTimeout(()=>{
-    screen.classList.add('hidden');
-    document.getElementById('dashboard').classList.remove('hidden');
-    window.scrollTo(0,0);
-   },500);
-  }
- },35);
-}
-
-/* DASHBOARD FUNCTIONS */
-function showWhen(type){document.getElementById('whenResult').textContent = WHEN_MESSAGES[type]}
-function randomSurprise(){document.getElementById('surpriseResult').textContent = SURPRISES[Math.floor(Math.random()*SURPRISES.length)]}
-function newDailyNote(){document.getElementById('dailyNote').textContent = DAILY_NOTES[Math.floor(Math.random()*DAILY_NOTES.length)]}
-function openGift(){
- document.getElementById('giftResult').textContent = 'Your gift: semoga kamu selalu dikelilingi hal-hal baik, orang-orang tulus, dan alasan untuk tersenyum. ♡';
- document.getElementById('giftButton').style.transform = 'scale(1.12) rotate(-8deg)';
-}
-function chooseMood(button,mood){
- document.querySelectorAll('.mood').forEach(item=>item.classList.remove('active'));
- button.classList.add('active');
- document.getElementById('moodResult').textContent = MOOD_MESSAGES[mood];
-}
-
-/* RATING */
-document.querySelectorAll('.star').forEach(star=>{
- star.addEventListener('click',()=>{
-  const value = Number(star.dataset.rate);
-  document.querySelectorAll('.star').forEach(item=>item.classList.toggle('selected',Number(item.dataset.rate) <= value));
-  const labels = {
-   1:"jahattt benerrr loo!",
-   2:"pokonyaaa masiii jahattttt!",
-   3:"kuranggg inii masii jahatttt",
-   4:"pokokknaaa massii jahattt sii",
-   5:"awww ini baruu sayangg ratingg yang benaa💗"
-  };
-  document.getElementById('ratingText').textContent = value + '/5 — ' + labels[value];
- });
-});
-
-/* PHOTO LIGHTBOX */
-document.querySelectorAll('.photo img').forEach(img=>{
- img.addEventListener('click',()=>{
-  document.getElementById('modalPhoto').src = img.src;
-  document.getElementById('photoModal').classList.remove('hidden');
- });
-});
-document.getElementById('closePhoto').addEventListener('click',()=>document.getElementById('photoModal').classList.add('hidden'));
-document.getElementById('photoModal').addEventListener('click',event=>{
- if(event.target.id === 'photoModal') event.currentTarget.classList.add('hidden');
-});
-
-/* FLOATING HEARTS */
-(function makeHearts(){
- const root = document.getElementById('hearts');
- for(let i=0;i<17;i++){
-  const heart = document.createElement('span');
-  heart.className = 'float-heart';
-  heart.textContent = ['♡','♥','✧'][i%3];
-  heart.style.left = Math.random()*100 + '%';
-  heart.style.animationDuration = (12+Math.random()*15) + 's';
-  heart.style.animationDelay = (-Math.random()*20) + 's';
-  heart.style.fontSize = (12+Math.random()*18) + 'px';
-  root.appendChild(heart);
- }
-})();
-
-/* SPARKLES */
-(function makeSparkles(){
- for(let i=0;i<12;i++){
-  const star = document.createElement('span');
-  star.className = 'sparkle';
-  star.textContent = '✧';
-  star.style.left = Math.random()*95 + '%';
-  star.style.top = Math.random()*95 + '%';
-  star.style.animationDelay = Math.random()*3 + 's';
-  document.body.appendChild(star);
- }
-})();
-
-/* LITTLE ARCADE - NAVIGATION - UPDATE: 4 GAME, LIST DULU BARU MAIN */
+/* GAMES HUB - BARU, PISAH */
+function openGamesHub(){document.getElementById('gamesHub').classList.add('open');document.getElementById('hubList').style.display='grid';document.querySelectorAll('.game-screen').forEach(el=>el.classList.remove('open'));document.getElementById('gamesHub').scrollTop=0;document.body.style.overflow='hidden'}
+function closeGamesHub(){document.getElementById('gamesHub').classList.remove('open');document.body.style.overflow='';templeRunning=false;bubbleRunning=false}
+function backToHubList(){document.querySelectorAll('.game-screen').forEach(el=>el.classList.remove('open'));document.getElementById('hubList').style.display='grid';document.getElementById('gamesHub').scrollTop=0;templeRunning=false;bubbleRunning=false}
 function openArcadeGame(game){
- document.getElementById('arcadeList').classList.add('hidden');
- document.getElementById('puzzleGame').classList.toggle('hidden',game!=='puzzle');
- document.getElementById('snakeGame').classList.toggle('hidden',game!=='snake');
- document.getElementById('bubbleGame').classList.toggle('hidden',game!=='bubble');
- document.getElementById('templeGame').classList.toggle('hidden',game!=='temple');
- if(game==='puzzle'){
-  if(!puzzleReady) startPuzzle();
-  document.getElementById('puzzleGame').scrollIntoView({behavior:'smooth',block:'center'});
- }
- if(game==='snake'){
-  document.getElementById('snakeGame').scrollIntoView({behavior:'smooth',block:'center'});
- }
- if(game==='bubble'){ startBubble(); document.getElementById('bubbleGame').scrollIntoView({behavior:'smooth',block:'center'}); }
- if(game==='temple'){ document.getElementById('templeGame').scrollIntoView({behavior:'smooth',block:'center'}); }
+  if(!document.getElementById('gamesHub').classList.contains('open')) openGamesHub();
+  document.getElementById('hubList').style.display='none';
+  document.querySelectorAll('.game-screen').forEach(el=>el.classList.remove('open'));
+  document.getElementById(game+'Game').classList.add('open');
+  document.getElementById('gamesHub').scrollTop=0;
+  if(game==='puzzle' && !puzzleReady) startPuzzle();
+  if(game==='bubble') startBubble();
+  if(game==='temple') document.getElementById('templeMsg').textContent='Tekan Start untuk lari! ♡';
 }
-function closeArcadeGame(){
- document.getElementById('puzzleGame').classList.add('hidden');
- document.getElementById('snakeGame').classList.add('hidden');
- document.getElementById('bubbleGame').classList.add('hidden');
- document.getElementById('templeGame').classList.add('hidden');
- document.getElementById('arcadeList').classList.remove('hidden');
- templeRunning=false;
- bubbleRunning=false;
- document.getElementById('arcade').scrollIntoView({behavior:'smooth',block:'start'});
-}
+function closeArcadeGame(){backToHubList()}
 
-/* PUZZLE OF US */
-const puzzleBoard = document.getElementById('puzzleBoard');
-const puzzleStatus = document.getElementById('puzzleStatus');
-const puzzleWin = document.getElementById('puzzleWin');
-let puzzlePhoto = 1;
-let puzzleSize = 3;
-let puzzleOrder = [];
-let puzzleSelected = null;
-let puzzleReady = false;
-let puzzleMoves = 0;
-let puzzleStarted = false;
-let puzzleHintTimer = null;
+/* PUZZLE */
+const puzzleBoard=document.getElementById('puzzleBoard'),puzzleStatus=document.getElementById('puzzleStatus'),puzzleWin=document.getElementById('puzzleWin');let puzzlePhoto=1,puzzleSize=3,puzzleOrder=[],puzzleSelected=null,puzzleReady=false,puzzleMoves=0,puzzleStarted=false,puzzleHintTimer=null;
+function createSolvedOrder(){return Array.from({length:puzzleSize*puzzleSize},(_,i)=>i)}function shufflePuzzleOrder(){let arr=createSolvedOrder();for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}if(arr.every((v,i)=>v===i)){[arr[0],arr[1]]=[arr[1],arr[0]]}return arr}
+function drawPuzzle(){puzzleBoard.innerHTML='';puzzleBoard.style.gridTemplateColumns=`repeat(${puzzleSize},1fr)`;puzzleBoard.style.gridTemplateRows=`repeat(${puzzleSize},1fr)`;puzzleBoard.classList.remove('show-numbers');puzzleOrder.forEach((piece,slot)=>{const tile=document.createElement('button');tile.type='button';tile.className='puzzle-tile';tile.dataset.slot=slot;const row=Math.floor(piece/puzzleSize),col=piece%puzzleSize;const px=puzzleSize===1?0:(col/(puzzleSize-1))*100,py=puzzleSize===1?0:(row/(puzzleSize-1))*100;tile.style.backgroundImage=`url("photo${puzzlePhoto}.jpg")`;tile.style.backgroundSize=`${puzzleSize*100}% ${puzzleSize*100}%`;tile.style.backgroundPosition=`${px}% ${py}%`;const num=document.createElement('span');num.className='tile-number';num.textContent=piece+1;tile.appendChild(num);tile.addEventListener('click',()=>selectPuzzleTile(slot));puzzleBoard.appendChild(tile)})}
+function selectPuzzleTile(slot){if(!puzzleStarted)return;const tiles=[...puzzleBoard.children];if(puzzleSelected===null){puzzleSelected=slot;tiles[slot].classList.add('selected');return}if(puzzleSelected===slot){tiles[slot].classList.remove('selected');puzzleSelected=null;return}const f=puzzleSelected;[puzzleOrder[f],puzzleOrder[slot]]=[puzzleOrder[slot],puzzleOrder[f]];puzzleSelected=null;puzzleMoves++;drawPuzzle();checkPuzzleWin()}
+function startPuzzle(){puzzleOrder=shufflePuzzleOrder();puzzleSelected=null;puzzleMoves=0;puzzleStarted=true;puzzleReady=true;puzzleWin.classList.add('hidden');drawPuzzle();puzzleStatus.textContent=`Foto ${puzzlePhoto} dipilih · 0 langkah`;document.getElementById('puzzleStart').textContent='Restart Puzzle ↻'}
+function checkPuzzleWin(){const won=puzzleOrder.every((p,i)=>p===i);puzzleStatus.textContent=`Langkah: ${puzzleMoves}`;if(won){puzzleStarted=false;puzzleWin.classList.remove('hidden');puzzleStatus.textContent=`Selesai dalam ${puzzleMoves} langkah!`}}
+document.querySelectorAll('.photo-choice').forEach(b=>b.addEventListener('click',()=>{puzzlePhoto=Number(b.dataset.photo);document.querySelectorAll('.photo-choice').forEach(x=>x.classList.toggle('active',x===b));startPuzzle()}));
+document.querySelectorAll('[data-size]').forEach(b=>b.addEventListener('click',()=>{puzzleSize=Number(b.dataset.size);document.querySelectorAll('[data-size]').forEach(x=>x.classList.toggle('active',x===b));startPuzzle()}));
+document.getElementById('puzzleStart').addEventListener('click',startPuzzle);document.getElementById('puzzleShuffle').addEventListener('click',startPuzzle);document.getElementById('puzzleHint').addEventListener('click',()=>{if(!puzzleReady)return;puzzleBoard.classList.add('show-numbers');clearTimeout(puzzleHintTimer);puzzleHintTimer=setTimeout(()=>puzzleBoard.classList.remove('show-numbers'),1800)});
 
-function createSolvedOrder(){
- return Array.from({length:puzzleSize*puzzleSize},(_,i)=>i);
-}
-function shufflePuzzleOrder(){
- const total = puzzleSize*puzzleSize;
- let arr = createSolvedOrder();
- for(let i=arr.length-1;i>0;i--){
-  const j=Math.floor(Math.random()*(i+1));
-  [arr[i],arr[j]]=[arr[j],arr[i]];
- }
- if(arr.every((v,i)=>v===i)){[arr[0],arr[1]]=[arr[1],arr[0]]}
- return arr;
-}
-function drawPuzzle(){
- puzzleBoard.innerHTML='';
- puzzleBoard.style.gridTemplateColumns=`repeat(${puzzleSize},1fr)`;
- puzzleBoard.style.gridTemplateRows=`repeat(${puzzleSize},1fr)`;
- puzzleBoard.classList.remove('show-numbers');
- puzzleOrder.forEach((piece,slot)=>{
-  const tile=document.createElement('button');
-  tile.type='button';
-  tile.className='puzzle-tile';
-  tile.dataset.slot=slot;
-  tile.dataset.piece=piece;
-  tile.setAttribute('aria-label',`Kepingan ${piece+1}`);
-  const row=Math.floor(piece/puzzleSize);
-  const col=piece%puzzleSize;
-  const percentX=puzzleSize===1?0:(col/(puzzleSize-1))*100;
-  const percentY=puzzleSize===1?0:(row/(puzzleSize-1))*100;
-  tile.style.backgroundImage=`url("photo${puzzlePhoto}.jpg")`;
-  tile.style.backgroundSize=`${puzzleSize*100}% ${puzzleSize*100}%`;
-  tile.style.backgroundPosition=`${percentX}% ${percentY}%`;
-  const number=document.createElement('span');
-  number.className='tile-number';
-  number.textContent=piece+1;
-  tile.appendChild(number);
-  tile.addEventListener('click',()=>selectPuzzleTile(slot));
-  puzzleBoard.appendChild(tile);
- });
-}
-function selectPuzzleTile(slot){
- if(!puzzleStarted)return;
- const tiles=[...puzzleBoard.children];
- if(puzzleSelected===null){
-  puzzleSelected=slot;
-  tiles[slot].classList.add('selected');
-  return;
- }
- if(puzzleSelected===slot){
-  tiles[slot].classList.remove('selected');
-  puzzleSelected=null;
-  return;
- }
- const first=puzzleSelected;
- [puzzleOrder[first],puzzleOrder[slot]]=[puzzleOrder[slot],puzzleOrder[first]];
- puzzleSelected=null;
- puzzleMoves++;
- drawPuzzle();
- checkPuzzleWin();
-}
-function startPuzzle(){
- puzzleOrder=shufflePuzzleOrder();
- puzzleSelected=null;
- puzzleMoves=0;
- puzzleStarted=true;
- puzzleReady=true;
- puzzleWin.classList.add('hidden');
- drawPuzzle();
- puzzleStatus.textContent=`Foto ${puzzlePhoto} dipilih · 0 langkah · Susun sampai selesai!`;
- document.getElementById('puzzleStart').textContent='Restart Puzzle ↻';
-}
-function checkPuzzleWin(){
- const won=puzzleOrder.every((piece,index)=>piece===index);
- puzzleStatus.textContent=`Langkah: ${puzzleMoves}`;
- if(won){
-  puzzleStarted=false;
-  puzzleWin.classList.remove('hidden');
-  puzzleStatus.textContent=`Selesai dalam ${puzzleMoves} langkah!`;
- }
-}
-document.querySelectorAll('.photo-choice').forEach(button=>{
- button.addEventListener('click',()=>{
-  puzzlePhoto=Number(button.dataset.photo);
-  document.querySelectorAll('.photo-choice').forEach(b=>b.classList.toggle('active',b===button));
-  startPuzzle();
- });
-});
-document.querySelectorAll('[data-size]').forEach(button=>{
- button.addEventListener('click',()=>{
-  puzzleSize=Number(button.dataset.size);
-  document.querySelectorAll('[data-size]').forEach(b=>b.classList.toggle('active',b===button));
-  startPuzzle();
- });
-});
-document.getElementById('puzzleStart').addEventListener('click',startPuzzle);
-document.getElementById('puzzleShuffle').addEventListener('click',startPuzzle);
-document.getElementById('puzzleHint').addEventListener('click',()=>{
- if(!puzzleReady)return;
- puzzleBoard.classList.add('show-numbers');
- clearTimeout(puzzleHintTimer);
- puzzleHintTimer=setTimeout(()=>puzzleBoard.classList.remove('show-numbers'),1800);
-});
-document.querySelectorAll('.photo-choice img').forEach(img=>{
- img.addEventListener('error',()=>{img.style.opacity='.25'});
-});
+/* SNAKE */
+const snakeBoard=document.getElementById('snakeBoard'),snakeDice=document.getElementById('snakeDice'),snakeMessage=document.getElementById('snakeMessage'),snakeTurn=document.getElementById('snakeTurn'),snakeWin=document.getElementById('snakeWin');let snakePositions=[1,1],snakeCurrentPlayer=0,snakeBusy=false,snakeFinished=false;const snakeLadders={3:22,8:30,20:41,28:55,36:57,51:72,71:92,80:99};const snakeSlides={17:4,32:10,48:26,62:18,64:42,87:24,95:56,97:78};
+function getBoardCellNumber(r,c){const ar=9-r;return ar%2===0?ar*10+c+1:ar*10+(10-c)}function ladderSvg(){return `<svg viewBox="0 0 40 40" fill="none"><path d="M10 35 25 5M29 35 14 5" stroke="#5598CA" stroke-width="4" stroke-linecap="round"/><path d="m13 29 14 7M16 21l14 7M19 13l14 7M22 6l14 7" stroke="#8BC5ED" stroke-width="3" stroke-linecap="round"/></svg>`}function snakeSvg(){return `<svg viewBox="0 0 40 40" fill="none"><path d="M7 32c-4-9 6-16 14-11 8 5 15-2 12-10-2-7-12-7-14 0-2 6 5 9 9 5" stroke="#79AFCF" stroke-width="6" stroke-linecap="round"/><circle cx="30" cy="9" r="2" fill="#3976A7"/></svg>`}function tokenSvg(p){const col=p===0?'#398BC8':'#E69AAF',light=p===0?'#DCEFFF':'#FFE5EC';return `<svg viewBox="0 0 32 38" fill="none"><path d="M16 2C8 2 4 8 4 15c0 5 3 8 6 10l-3 8h18l-3-8c3-2 6-5 6-10C28 8 24 2 16 2Z" fill="${col}" stroke="#fff" stroke-width="2"/><circle cx="16" cy="14" r="6" fill="${light}"/></svg>`}
+function renderSnakeBoard(){snakeBoard.innerHTML='';for(let r=0;r<10;r++)for(let c=0;c<10;c++){const num=getBoardCellNumber(r,c);const cell=document.createElement('div');cell.className='snake-cell';if(snakeLadders[num]||snakeSlides[num])cell.classList.add('special');if(num===100)cell.classList.add('finish');const lab=document.createElement('span');lab.className='snake-cell-number';lab.textContent=num;cell.appendChild(lab);if(snakeLadders[num]){const m=document.createElement('span');m.className='snake-cell-mark';m.innerHTML=ladderSvg();cell.appendChild(m)}else if(snakeSlides[num]){const m=document.createElement('span');m.className='snake-cell-mark';m.innerHTML=snakeSvg();cell.appendChild(m)}const toks=document.createElement('div');toks.className='snake-tokens';[0,1].forEach(p=>{if(snakePositions[p]===num){const t=document.createElement('span');t.className='snake-token';t.innerHTML=tokenSvg(p);toks.appendChild(t)}});cell.appendChild(toks);snakeBoard.appendChild(cell)}updateSnakeStatus()}
+function updateSnakeStatus(){document.getElementById('snakePosition1').textContent=snakePositions[0];document.getElementById('snakePosition2').textContent=snakePositions[1];document.getElementById('snakePlayer1').classList.toggle('active',snakeCurrentPlayer===0&&!snakeFinished);document.getElementById('snakePlayer2').classList.toggle('active',snakeCurrentPlayer===1&&!snakeFinished);if(!snakeFinished)snakeTurn.textContent='Giliran Player '+(snakeCurrentPlayer+1)}
+function setDiceFace(v){const p={1:[[50,50]],2:[[30,30],[70,70]],3:[[30,30],[50,50],[70,70]],4:[[30,30],[70,30],[30,70],[70,70]],5:[[30,30],[70,30],[50,50],[30,70],[70,70]],6:[[30,27],[70,27],[30,50],[70,50],[30,73],[70,73]]};document.getElementById('diceDots').innerHTML=p[v].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="6"/>`).join('')}
+function wait(ms){return new Promise(r=>setTimeout(r,ms))}async function moveSnakePlayer(t){const p=snakeCurrentPlayer,start=snakePositions[p];for(let pos=start+1;pos<=t;pos++){snakePositions[p]=pos;renderSnakeBoard();await wait(170)}}
+async function playSnakeTurn(){if(snakeBusy||snakeFinished)return;snakeBusy=true;snakeDice.disabled=true;const roll=Math.floor(Math.random()*6)+1;setDiceFace(roll);snakeMessage.textContent='Player '+(snakeCurrentPlayer+1)+' dapat '+roll+'!';await wait(450);let target=snakePositions[snakeCurrentPlayer]+roll;if(target>100){snakeMessage.textContent='Harus pas 100! Giliran berikutnya!';await wait(950);nextSnakePlayer();return}await moveSnakePlayer(target);if(snakeLadders[target]){const d=snakeLadders[target];snakeMessage.textContent='Yeay! Naik tangga ke '+d+'!';await wait(650);snakePositions[snakeCurrentPlayer]=d;renderSnakeBoard();await wait(450)}else if(snakeSlides[target]){const d=snakeSlides[target];snakeMessage.textContent='Aduh kena ular, turun ke '+d+'!';await wait(650);snakePositions[snakeCurrentPlayer]=d;renderSnakeBoard();await wait(450)}if(snakePositions[snakeCurrentPlayer]===100){snakeFinished=true;snakeBusy=false;snakeDice.disabled=true;snakeTurn.textContent='Game selesai!';document.getElementById('snakeWinner').textContent='PLAYER '+(snakeCurrentPlayer+1)+' WINS! ♡';snakeWin.classList.remove('hidden');updateSnakeStatus();return}nextSnakePlayer()}
+function nextSnakePlayer(){snakeCurrentPlayer=snakeCurrentPlayer===0?1:0;snakeBusy=false;snakeDice.disabled=false;updateSnakeStatus();snakeMessage.textContent='Giliran Player '+(snakeCurrentPlayer+1)+'. Lempar dadu yuk!'}
+function resetSnakeGame(){snakePositions=[1,1];snakeCurrentPlayer=0;snakeBusy=false;snakeFinished=false;snakeDice.disabled=false;snakeWin.classList.add('hidden');setDiceFace(1);snakeTurn.textContent='Giliran Player 1';snakeMessage.textContent='Game baru! Player 1 lempar dulu.';renderSnakeBoard()}
+snakeDice.addEventListener('click',playSnakeTurn);document.getElementById('snakeReset').addEventListener('click',resetSnakeGame);document.getElementById('snakePlayAgain').addEventListener('click',resetSnakeGame);renderSnakeBoard();setDiceFace(1);
 
-/* =====================================
-   SNAKES & LADDERS
-===================================== */
-const snakeBoard=document.getElementById('snakeBoard');
-const snakeDice=document.getElementById('snakeDice');
-const snakeMessage=document.getElementById('snakeMessage');
-const snakeTurn=document.getElementById('snakeTurn');
-const snakeWin=document.getElementById('snakeWin');
-
-let snakePositions=[1,1];
-let snakeCurrentPlayer=0;
-let snakeBusy=false;
-let snakeFinished=false;
-
-/* Tangga: kotak bawah menuju kotak atas */
-const snakeLadders={
- 3:22,
- 8:30,
- 20:41,
- 28:55,
- 36:57,
- 51:72,
- 71:92,
- 80:99
-};
-
-/* Ular: kotak kepala menuju kotak ekor */
-const snakeSlides={
- 17:4,
- 32:10,
- 48:26,
- 62:18,
- 64:42,
- 87:24,
- 95:56,
- 97:78
-};
-
-function getBoardCellNumber(row,col){
- const actualRow=9-row;
- return actualRow%2===0
-  ? actualRow*10+col+1
-  : actualRow*10+(10-col);
-}
-
-function ladderSvg(){
- return `<svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
- <path d="M10 35 25 5M29 35 14 5" stroke="#5598CA" stroke-width="4" stroke-linecap="round"/>
- <path d="m13 29 14 7M16 21l14 7M19 13l14 7M22 6l14 7" stroke="#8BC5ED" stroke-width="3" stroke-linecap="round"/>
- </svg>`;
-}
-function snakeSvg(){
- return `<svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
- <path d="M7 32c-4-9 6-16 14-11 8 5 15-2 12-10-2-7-12-7-14 0-2 6 5 9 9 5" stroke="#79AFCF" stroke-width="6" stroke-linecap="round"/>
- <circle cx="30" cy="9" r="2" fill="#3976A7"/>
- <path d="m34 11 3 2" stroke="#3976A7" stroke-width="2" stroke-linecap="round"/>
- </svg>`;
-}
-function tokenSvg(player){
- const color=player===0?'#398BC8':'#E69AAF';
- const light=player===0?'#DCEFFF':'#FFE5EC';
- return `<svg viewBox="0 0 32 38" fill="none" aria-hidden="true">
- <path d="M16 2C8 2 4 8 4 15c0 5 3 8 6 10l-3 8h18l-3-8c3-2 6-5 6-10C28 8 24 2 16 2Z" fill="${color}" stroke="#fff" stroke-width="2"/>
- <circle cx="16" cy="14" r="6" fill="${light}"/>
- <path d="M11 32h10" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
- </svg>`;
-}
-
-function renderSnakeBoard(){
- snakeBoard.innerHTML='';
- for(let row=0;row<10;row++){
-  for(let col=0;col<10;col++){
-   const number=getBoardCellNumber(row,col);
-   const cell=document.createElement('div');
-   cell.className='snake-cell';
-   cell.dataset.number=number;
-
-   if(snakeLadders[number]||snakeSlides[number])cell.classList.add('special');
-   if(number===100)cell.classList.add('finish');
-
-   const label=document.createElement('span');
-   label.className='snake-cell-number';
-   label.textContent=number;
-   cell.appendChild(label);
-
-   if(snakeLadders[number]){
-    const mark=document.createElement('span');
-    mark.className='snake-cell-mark';
-    mark.innerHTML=ladderSvg();
-    cell.appendChild(mark);
-   }else if(snakeSlides[number]){
-    const mark=document.createElement('span');
-    mark.className='snake-cell-mark';
-    mark.innerHTML=snakeSvg();
-    cell.appendChild(mark);
-   }
-
-   const tokens=document.createElement('div');
-   tokens.className='snake-tokens';
-   [0,1].forEach(player=>{
-    if(snakePositions[player]===number){
-     const token=document.createElement('span');
-     token.className='snake-token '+(player===0?'p1':'p2');
-     token.innerHTML=tokenSvg(player);
-     tokens.appendChild(token);
-    }
-   });
-   cell.appendChild(tokens);
-   snakeBoard.appendChild(cell);
-  }
- }
- updateSnakeStatus();
-}
-
-function updateSnakeStatus(){
- document.getElementById('snakePosition1').textContent=snakePositions[0];
- document.getElementById('snakePosition2').textContent=snakePositions[1];
-
- document.getElementById('snakePlayer1').classList.toggle('active',snakeCurrentPlayer===0&&!snakeFinished);
- document.getElementById('snakePlayer2').classList.toggle('active',snakeCurrentPlayer===1&&!snakeFinished);
-
- if(!snakeFinished){
-  snakeTurn.textContent='Giliran Player '+(snakeCurrentPlayer+1);
- }
-}
-
-function setDiceFace(value){
- const patterns={
-  1:[[50,50]],
-  2:[[30,30],[70,70]],
-  3:[[30,30],[50,50],[70,70]],
-  4:[[30,30],[70,30],[30,70],[70,70]],
-  5:[[30,30],[70,30],[50,50],[30,70],[70,70]],
-  6:[[30,27],[70,27],[30,50],[70,50],[30,73],[70,73]]
- };
- const dots=patterns[value].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="6"/>`).join('');
- document.getElementById('diceDots').innerHTML=dots;
-}
-
-function wait(ms){
- return new Promise(resolve=>setTimeout(resolve,ms));
-}
-
-async function moveSnakePlayer(target){
- const player=snakeCurrentPlayer;
- const start=snakePositions[player];
-
- for(let position=start+1;position<=target;position++){
-  snakePositions[player]=position;
-  renderSnakeBoard();
-  await wait(170);
- }
-}
-
-async function playSnakeTurn(){
- if(snakeBusy||snakeFinished)return;
-
- snakeBusy=true;
- snakeDice.disabled=true;
-
- const roll=Math.floor(Math.random()*6)+1;
- setDiceFace(roll);
-
- snakeMessage.textContent='Player '+(snakeCurrentPlayer+1)+' mendapatkan angka '+roll+'!';
- await wait(450);
-
- let target=snakePositions[snakeCurrentPlayer]+roll;
-
- if(target>100){
-  snakeMessage.textContent='Harus mendapatkan angka yang pas untuk mencapai 100. Giliran berikutnya!';
-  await wait(950);
-  nextSnakePlayer();
-  return;
- }
-
- await moveSnakePlayer(target);
-
- if(snakeLadders[target]){
-  const destination=snakeLadders[target];
-  snakeMessage.textContent='Yeay! Player '+(snakeCurrentPlayer+1)+' menemukan tangga. Naik ke '+destination+'!';
-  await wait(650);
-  snakePositions[snakeCurrentPlayer]=destination;
-  renderSnakeBoard();
-  await wait(450);
- }else if(snakeSlides[target]){
-  const destination=snakeSlides[target];
-  snakeMessage.textContent='Aduhh! Player '+(snakeCurrentPlayer+1)+' terkena ular. Turun ke '+destination+'!';
-  await wait(650);
-  snakePositions[snakeCurrentPlayer]=destination;
-  renderSnakeBoard();
-  await wait(450);
- }
-
- if(snakePositions[snakeCurrentPlayer]===100){
-  snakeFinished=true;
-  snakeBusy=false;
-  snakeDice.disabled=true;
-  snakeTurn.textContent='Game selesai!';
-  snakeMessage.textContent='Permainan selesai. Selamat!';
-  document.getElementById('snakeWinner').textContent='PLAYER '+(snakeCurrentPlayer+1)+' WINS! ♡';
-  snakeWin.classList.remove('hidden');
-  updateSnakeStatus();
-  return;
- }
-
- nextSnakePlayer();
-}
-
-function nextSnakePlayer(){
- snakeCurrentPlayer=snakeCurrentPlayer===0?1:0;
- snakeBusy=false;
- snakeDice.disabled=false;
- updateSnakeStatus();
- snakeMessage.textContent='Giliran Player '+(snakeCurrentPlayer+1)+'. Lempar dadu yuk!';
-}
-
-function resetSnakeGame(){
- snakePositions=[1,1];
- snakeCurrentPlayer=0;
- snakeBusy=false;
- snakeFinished=false;
- snakeDice.disabled=false;
- snakeWin.classList.add('hidden');
- setDiceFace(1);
- snakeTurn.textContent='Giliran Player 1';
- snakeMessage.textContent='Game baru dimulai! Player 1, lempar dadu dulu ya.';
- renderSnakeBoard();
-}
-
-snakeDice.addEventListener('click',playSnakeTurn);
-document.getElementById('snakeReset').addEventListener('click',resetSnakeGame);
-document.getElementById('snakePlayAgain').addEventListener('click',resetSnakeGame);
-
-/* INITIALIZE GAME */
-renderSnakeBoard();
-setDiceFace(1);
-
-/* ============ BUBBLE SHOOTER - BARU ============ */
-let bCanvas=document.getElementById('bubbleCanvas'), bCtx=bCanvas.getContext('2d');
-let bubbleGrid=[], bubbleColors=['#FF9EC6','#8FD0FF','#FFD66B','#9BE8C8','#C9A7FF'], bubbleScore=0, bubbleBest=parseInt(localStorage.getItem('bubbleBest')||0), bubbleRunning=false, bubbleAim={x:180,y:440,angle:-Math.PI/2}, bubbleCurrent=null, bubbleNext=null, bubbleFlying=null, bubbleRows=6, bubbleCols=9, bubbleR=18;
+/* BUBBLE SHOOTER - DIPERBAIKI TOTAL */
+let bCanvas=document.getElementById('bubbleCanvas'),bCtx=bCanvas.getContext('2d');
+let bubbleGrid=[],bubbleColors=['#FF3B5C','#1ED760','#2E9DFF','#FFC82E','#A259FF','#8A9BA8'],bubbleScore=0,bubbleBest=parseInt(localStorage.getItem('bubbleBest')||0),bubbleRunning=false,bubbleAim={x:180,y:460,angle:-Math.PI/2},bubbleCurrent=null,bubbleNext=null,bubbleFlying=null,bubblePowers={bomb:3,lightning:3,fire:3};
 document.getElementById('bubbleBest').textContent=bubbleBest;
-function bubbleRandomColor(){return bubbleColors[Math.floor(Math.random()*bubbleColors.length)]}
-function startBubble(){
- bubbleGrid=[]; bubbleScore=0; bubbleRunning=true;
- for(let r=0;r<bubbleRows;r++){let row=[];for(let c=0;c<bubbleCols;c++){ if(r===5 && c%2===1){row.push(null);continue} row.push(Math.random()<0.9?bubbleRandomColor():null)} bubbleGrid.push(row)}
- bubbleCurrent=bubbleRandomColor(); bubbleNext=bubbleRandomColor(); drawBubble();
-}
-function bubbleSwap(){let t=bubbleCurrent; bubbleCurrent=bubbleNext; bubbleNext=t; drawBubble()}
-function bubblePos(r,c){let x=22+c*36+(r%2?18:0); let y=22+r*31; return {x,y}}
+function bubbleRandom(){return bubbleColors[Math.floor(Math.random()*bubbleColors.length)]}
+function startBubble(){bubbleGrid=[];bubbleScore=0;bubbleRunning=true;bubblePowers={bomb:3,lightning:3,fire:3};updatePowerUI();document.getElementById('bubbleMsg').textContent='Aim titik merah, tap buat tembak! 3 sama = BOOM ♡';for(let r=0;r<6;r++){let row=[];for(let c=0;c<10;c++){if(r===5&&c===9){row.push(null);continue}row.push(bubbleRandom())}bubbleGrid.push(row)}bubbleCurrent=bubbleRandom();bubbleNext=bubbleRandom();drawBubble()}
+function updatePowerUI(){document.getElementById('powerBomb').textContent=bubblePowers.bomb;document.getElementById('powerLight').textContent=bubblePowers.lightning;document.getElementById('powerFire').textContent=bubblePowers.fire}
+function bubbleSwap(){let t=bubbleCurrent;bubbleCurrent=bubbleNext;bubbleNext=t;drawBubble()}
+function bubblePos(r,c){return {x:19+c*34+(r%2?17:0),y:19+r*30}}
+function drawBubbleBall(x,y,color,rad=15){let g=bCtx.createRadialGradient(x-5,y-6,2,x,y,rad);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(0.25,color);g.addColorStop(1,color);bCtx.beginPath();bCtx.arc(x,y,rad,0,7);bCtx.fillStyle=g;bCtx.fill();bCtx.strokeStyle='rgba(255,255,255,.9)';bCtx.lineWidth=1.5;bCtx.stroke();bCtx.beginPath();bCtx.arc(x-5,y-6,3.5,0,7);bCtx.fillStyle='rgba(255,255,255,.95)';bCtx.fill()}
 function drawBubble(){
- bCtx.clearRect(0,0,360,480);
- // polkadot bg
- bCtx.fillStyle='#dff0ff'; bCtx.fillRect(0,0,360,480);
- bCtx.fillStyle='rgba(255,255,255,.7)'; for(let i=0;i<30;i++){bCtx.beginPath(); bCtx.arc((i*67)%360,(i*43)%480,2,0,7); bCtx.fill()}
- // garis putus-putus aim
- if(bubbleRunning && !bubbleFlying){
-   bCtx.setLineDash([6,6]); bCtx.strokeStyle='#3976A7'; bCtx.lineWidth=2; bCtx.beginPath(); bCtx.moveTo(bubbleAim.x,bubbleAim.y);
-   let ex=bubbleAim.x+Math.cos(bubbleAim.angle)*220, ey=bubbleAim.y+Math.sin(bubbleAim.angle)*220; bCtx.lineTo(ex,ey); bCtx.stroke(); bCtx.setLineDash([]);
+ bCtx.clearRect(0,0,360,500);
+ // bg ungu muda kayak TikTok
+ let bg=bCtx.createLinearGradient(0,0,0,500);bg.addColorStop(0,'#A8C8FF');bg.addColorStop(1,'#C9D6FF');bCtx.fillStyle=bg;bCtx.fillRect(0,0,360,500);
+ // aim titik-titik merah kayak foto
+ if(bubbleRunning&&!bubbleFlying){
+   bCtx.fillStyle='#FF2D2D';for(let i=1;i<=14;i++){let dx=Math.cos(bubbleAim.angle)*i*16,dy=Math.sin(bubbleAim.angle)*i*16;let x=bubbleAim.x+dx,y=bubbleAim.y+dy;if(x<10||x>350)break;if(y<10)break;bCtx.beginPath();bCtx.arc(x,y,4.5,0,7);bCtx.fill()}
+   // panah oren
+   bCtx.fillStyle='#FFA500';bCtx.font='bold 18px sans-serif';bCtx.fillText('▲',bubbleAim.x-8,bubbleAim.y-28);
  }
- bubbleGrid.forEach((row,r)=>row.forEach((col,c)=>{ if(!col) return; let p=bubblePos(r,c); drawBubbleBall(p.x,p.y,col)}));
- if(bubbleFlying) drawBubbleBall(bubbleFlying.x,bubbleFlying.y,bubbleFlying.color);
- // shooter
- drawBubbleBall(180,440,bubbleCurrent); drawBubbleBall(245,445,bubbleNext);
- bCtx.fillStyle='#3976A7'; bCtx.font='bold 12px DM Sans'; bCtx.fillText('NEXT →',205,445);
- document.getElementById('bubbleScore').textContent=bubbleScore; document.getElementById('bubbleLeft').textContent=bubbleGrid.flat().filter(Boolean).length;
+ bubbleGrid.forEach((row,r)=>row.forEach((col,c)=>{if(!col)return;let p=bubblePos(r,c);drawBubbleBall(p.x,p.y,col,16)}));
+ if(bubbleFlying) drawBubbleBall(bubbleFlying.x,bubbleFlying.y,bubbleFlying.color,16);
+ // shooter bawah - lingkaran besar
+ bCtx.beginPath();bCtx.arc(180,460,24,0,7);bCtx.fillStyle='rgba(255,255,255,.35)';bCtx.fill();drawBubbleBall(180,460,bubbleCurrent,18);
+ // next kecil kanan bawah
+ bCtx.fillStyle='rgba(0,0,0,.45)';bCtx.font='bold 11px DM Sans';bCtx.fillText('NEXT',238,462);drawBubbleBall(268,460,bubbleNext,13);
+ // garis batas bahaya
+ bCtx.setLineDash([6,6]);bCtx.strokeStyle='rgba(255,0,0,.7)';bCtx.lineWidth=2;bCtx.beginPath();bCtx.moveTo(0,380);bCtx.lineTo(360,380);bCtx.stroke();bCtx.setLineDash([]);
+ document.getElementById('bubbleScore').textContent=bubbleScore;document.getElementById('bubbleLeft').textContent=bubbleGrid.flat().filter(Boolean).length;
 }
-function drawBubbleBall(x,y,color){ bCtx.beginPath(); bCtx.arc(x,y,17,0,7); bCtx.fillStyle=color; bCtx.fill(); bCtx.strokeStyle='#fff'; bCtx.lineWidth=2; bCtx.stroke(); bCtx.beginPath(); bCtx.arc(x-5,y-6,4,0,7); bCtx.fillStyle='rgba(255,255,255,.9)'; bCtx.fill(); }
+function bubbleUsePower(type){
+ if(!bubbleRunning)return;
+ if(type==='bomb'&&bubblePowers.bomb>0){bubblePowers.bomb--;let all=[];bubbleGrid.forEach((row,r)=>row.forEach((col,c)=>{if(col)all.push([r,c])}));if(all.length){let [r,c]=all[Math.floor(Math.random()*all.length)];let col=bubbleGrid[r][c];bubbleGrid[r][c]=null;bubbleScore+=30;document.getElementById('bubbleMsg').textContent='💣 BOOM! 1 bola + sekitarnya meledak!';}}
+ if(type==='lightning'&&bubblePowers.lightning>0){bubblePowers.lightning--;let col=bubbleCurrent;let cnt=0;bubbleGrid.forEach((row,r)=>row.forEach((cc,ci)=>{if(cc===col){row[ci]=null;cnt++}}));bubbleScore+=cnt*10;document.getElementById('bubbleMsg').textContent='⚡ ZAP! Semua bola '+col+' hilang!';}
+ if(type==='fire'&&bubblePowers.fire>0){bubblePowers.fire--;for(let r=0;r<2;r++)for(let c=0;c<bubbleGrid[r].length;c++){if(bubbleGrid[r][c])bubbleGrid[r][c]=null}bubbleScore+=50;document.getElementById('bubbleMsg').textContent='🔥 Baris atas kebakar semua!';}
+ updatePowerUI();drawBubble();
+}
 function bubbleShoot(){
- if(!bubbleRunning||bubbleFlying) return;
- bubbleFlying={x:180,y:440,color:bubbleCurrent,angle:bubbleAim.angle};
- bubbleCurrent=bubbleNext; bubbleNext=bubbleRandomColor();
+ if(!bubbleRunning||bubbleFlying)return;
+ bubbleFlying={x:180,y:460,color:bubbleCurrent,angle:bubbleAim.angle};bubbleCurrent=bubbleNext;bubbleNext=bubbleRandom();
  let iv=setInterval(()=>{
-  bubbleFlying.x+=Math.cos(bubbleFlying.angle)*9; bubbleFlying.y+=Math.sin(bubbleFlying.angle)*9;
-  if(bubbleFlying.x<18||bubbleFlying.x>342) bubbleFlying.angle=Math.PI-bubbleFlying.angle;
-  // kena bola / atas
-  let hit=false;
-  if(bubbleFlying.y<=30) hit=true;
-  outer: for(let r=0;r<bubbleGrid.length;r++) for(let c=0;c<bubbleGrid[r].length;c++){ if(!bubbleGrid[r][c]) continue; let p=bubblePos(r,c); if(Math.hypot(p.x-bubbleFlying.x,p.y-bubbleFlying.y)<32){hit=true; break outer} }
-  if(hit){
-    clearInterval(iv);
-    // cari slot terdekat kosong
-    let best=null,bd=1e9; for(let r=0;r<8;r++) for(let c=0;c<bubbleCols;c++){ if(bubbleGrid[r]&&bubbleGrid[r][c]) continue; if(!bubbleGrid[r]) bubbleGrid[r]=[]; let p=bubblePos(r,c); let d=Math.hypot(p.x-bubbleFlying.x,p.y-bubbleFlying.y); if(d<bd){bd=d;best={r,c}} }
-    if(best){ if(!bubbleGrid[best.r]) bubbleGrid[best.r]=[]; bubbleGrid[best.r][best.c]=bubbleFlying.color; bubbleCheck(best.r,best.c); }
-    bubbleFlying=null; drawBubble(); bubbleCheckOver();
-  }
+  bubbleFlying.x+=Math.cos(bubbleFlying.angle)*10; bubbleFlying.y+=Math.sin(bubbleFlying.angle)*10;
+  if(bubbleFlying.x<16||bubbleFlying.x>344) bubbleFlying.angle=Math.PI-bubbleFlying.angle;
+  let hit=false;if(bubbleFlying.y<=28)hit=true;
+  outer: for(let r=0;r<bubbleGrid.length;r++)for(let c=0;c<bubbleGrid[r].length;c++){if(!bubbleGrid[r][c])continue;let p=bubblePos(r,c);if(Math.hypot(p.x-bubbleFlying.x,p.y-bubbleFlying.y)<30){hit=true;break outer}}
+  if(hit){clearInterval(iv);let best=null,bd=1e9;for(let r=0;r<11;r++){if(!bubbleGrid[r])bubbleGrid[r]=Array(10).fill(null);for(let c=0;c<10;c++){if(bubbleGrid[r][c])continue;let p=bubblePos(r,c);let d=Math.hypot(p.x-bubbleFlying.x,p.y-bubbleFlying.y);if(d<bd){bd=d;best={r,c}}}}if(best){bubbleGrid[best.r][best.c]=bubbleFlying.color;bubbleCheck(best.r,best.c)}bubbleFlying=null;drawBubble();bubbleCheckOver();}
   drawBubble();
- },20);
+ },18);
 }
-function bubbleCheck(r,c){
- let color=bubbleGrid[r][c]; let seen=new Set(), stack=[[r,c]]; seen.add(r+'-'+c);
- while(stack.length){ let [rr,cc]=stack.pop(); [[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[-1,1],[1,-1],[1,1]].forEach(([dr,dc])=>{ let nr=rr+dr,nc=cc+dc; if(nr<0||nr>=bubbleGrid.length||!bubbleGrid[nr]||!bubbleGrid[nr][nc]) return; if(bubbleGrid[nr][nc]!==color) return; let k=nr+'-'+nc; if(seen.has(k)) return; seen.add(k); stack.push([nr,nc]) }) }
- if(seen.size>=3){ seen.forEach(k=>{let [rr,cc]=k.split('-').map(Number); bubbleGrid[rr][cc]=null}); bubbleScore+=seen.size*10; if(bubbleScore>bubbleBest){bubbleBest=bubbleScore; localStorage.setItem('bubbleBest',bubbleBest); document.getElementById('bubbleBest').textContent=bubbleBest} }
- // hapus bola melayang
- for(let rr=0;rr<bubbleGrid.length;rr++) for(let cc=0;cc<bubbleGrid[rr].length;cc++){ if(!bubbleGrid[rr][cc]) continue; if(!bubbleConnected(rr,cc)) bubbleGrid[rr][cc]=null }
-}
-function bubbleConnected(sr,sc){
- let seen=new Set(), stack=[[sr,sc]]; seen.add(sr+'-'+sc);
- while(stack.length){ let [rr,cc]=stack.pop(); if(rr===0) return true; [[-1,0],[1,0],[0,-1],[0,1]].forEach(([dr,dc])=>{let nr=rr+dr,nc=cc+dc; if(nr<0||nr>=bubbleGrid.length||!bubbleGrid[nr]||!bubbleGrid[nr][nc]) return; let k=nr+'-'+nc; if(seen.has(k)) return; seen.add(k); stack.push([nr,nc])}) }
- return false;
-}
-function bubbleCheckOver(){
- if(bubbleGrid.flat().filter(Boolean).length===0){ bubbleRunning=false; alert('YAYYY BOOM SEMUA! Skor: '+bubbleScore+' ♡'); return }
- let lowest=0; bubbleGrid.forEach((row,r)=>row.forEach(col=>{ if(col) lowest=Math.max(lowest,r)}));
- if(lowest>=10){ bubbleRunning=false; alert('Game Over! Bola udah turun :( Skor: '+bubbleScore); }
-}
-bCanvas.addEventListener('pointermove',e=>{ let rect=bCanvas.getBoundingClientRect(); let x=(e.clientX-rect.left)*(360/rect.width); let y=(e.clientY-rect.top)*(480/rect.height); let ang=Math.atan2(y-440,x-180); if(ang>-Math.PI+0.2 && ang<-0.2) bubbleAim.angle=ang; if(!bubbleFlying) drawBubble(); });
-bCanvas.addEventListener('click',bubbleShoot);
-bCanvas.addEventListener('touchstart',e=>{ e.preventDefault(); let rect=bCanvas.getBoundingClientRect(); let t=e.touches[0]; let x=(t.clientX-rect.left)*(360/rect.width); let y=(t.clientY-rect.top)*(480/rect.height); bubbleAim.angle=Math.atan2(y-440,x-180); bubbleShoot(); },{passive:false});
-drawBubble();
+function bubbleCheck(r,c){let color=bubbleGrid[r][c];let seen=new Set(),stack=[[r,c]];seen.add(r+'-'+c);while(stack.length){let [rr,cc]=stack.pop();[[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[-1,1],[1,-1],[1,1]].forEach(([dr,dc])=>{let nr=rr+dr,nc=cc+dc;if(nr<0||nr>=bubbleGrid.length||!bubbleGrid[nr]||!bubbleGrid[nr][nc])return;if(bubbleGrid[nr][nc]!==color)return;let k=nr+'-'+nc;if(seen.has(k))return;seen.add(k);stack.push([nr,nc])})}if(seen.size>=3){seen.forEach(k=>{let [rr,cc]=k.split('-').map(Number);bubbleGrid[rr][cc]=null});bubbleScore+=seen.size*10;document.getElementById('bubbleMsg').textContent='BOOM! +'+(seen.size*10)+' poin ♡';if(bubbleScore>bubbleBest){bubbleBest=bubbleScore;localStorage.setItem('bubbleBest',bubbleBest);document.getElementById('bubbleBest').textContent=bubbleBest}}for(let rr=0;rr<bubbleGrid.length;rr++)for(let cc=0;cc<bubbleGrid[rr].length;cc++){if(!bubbleGrid[rr][cc])continue;if(!bubbleConnected(rr,cc)){bubbleGrid[rr][cc]=null;bubbleScore+=5}}}
+function bubbleConnected(sr,sc){let seen=new Set(),stack=[[sr,sc]];seen.add(sr+'-'+sc);while(stack.length){let [rr,cc]=stack.pop();if(rr===0)return true;[[-1,0],[1,0],[0,-1],[0,1]].forEach(([dr,dc])=>{let nr=rr+dr,nc=cc+dc;if(nr<0||nr>=bubbleGrid.length||!bubbleGrid[nr]||!bubbleGrid[nr][nc])return;let k=nr+'-'+nc;if(seen.has(k))return;seen.add(k);stack.push([nr,nc])})}return false}
+function bubbleCheckOver(){if(bubbleGrid.flat().filter(Boolean).length===0){bubbleRunning=false;document.getElementById('bubbleMsg').textContent='YAYYY SEMUA HABIS! Skor '+bubbleScore+' ♡';return}let lowest=0;bubbleGrid.forEach((row,r)=>row.forEach(col=>{if(col)lowest=Math.max(lowest,r)}));if(lowest>=11){bubbleRunning=false;document.getElementById('bubbleMsg').textContent='Game Over! Bola sampe garis merah :( Skor '+bubbleScore}}
+function bubbleAimFrom(e,rect){let x=(e.clientX-rect.left)*(360/rect.width),y=(e.clientY-rect.top)*(500/rect.height);let ang=Math.atan2(y-460,x-180);if(ang>-Math.PI+0.15&&ang<-0.15)bubbleAim.angle=ang}
+bCanvas.addEventListener('pointermove',e=>{let rect=bCanvas.getBoundingClientRect();bubbleAimFrom(e,rect);if(!bubbleFlying)drawBubble()});bCanvas.addEventListener('click',bubbleShoot);bCanvas.addEventListener('touchstart',e=>{e.preventDefault();let rect=bCanvas.getBoundingClientRect();let t=e.touches[0];bubbleAimFrom({clientX:t.clientX,clientY:t.clientY},rect);drawBubble()},{passive:false});bCanvas.addEventListener('touchend',e=>{e.preventDefault();bubbleShoot()},{passive:false});drawBubble();
 
-/* ============ TEMPLE RUN 2 - BARU ============ */
-let tCanvas=document.getElementById('templeCanvas'), tCtx=tCanvas.getContext('2d');
-let templeRunning=false, templeScore=0, templeCoins=0, templeBest=parseInt(localStorage.getItem('templeBest')||0), templeLane=1, templeY=0, templeVel=0, templeSliding=0, templeObs=[], templeCoin=[], templeSpeed=5, templeFrame=0;
+/* TEMPLE RUN 2 - DIPERBAIKI TOTAL - PERSPEKTIF KUIL */
+let tCanvas=document.getElementById('templeCanvas'),tCtx=tCanvas.getContext('2d');
+let templeRunning=false,templeScore=0,templeCoins=0,templeBest=parseInt(localStorage.getItem('templeBest')||0),templeLane=1,templeY=0,templeVel=0,templeSliding=0,templeObs=[],templeCoin=[],templeSpeed=4.5,templeFrame=0,templeAnim=0;
 document.getElementById('templeBest').textContent=templeBest;
-function startTemple(){ templeRunning=true; templeScore=0; templeCoins=0; templeLane=1; templeY=0; templeVel=0; templeSliding=0; templeObs=[]; templeCoin=[]; templeSpeed=5; templeFrame=0; document.getElementById('templeMsg').textContent='Lariiii! Ambil koin, hindarin batu!'; templeLoop(); }
-function templeMove(d){ templeLane=Math.max(0,Math.min(2,templeLane+d)); }
-function templeJump(){ if(templeY===0) templeVel=-16; }
-function templeSlide(){ templeSliding=22; }
+function startTemple(){templeRunning=true;templeScore=0;templeCoins=0;templeLane=1;templeY=0;templeVel=0;templeSliding=0;templeObs=[];templeCoin=[];templeSpeed=4.5;templeFrame=0;document.getElementById('templeMsg').textContent='Lariii! Ambil koin, lompat batu, ngesot api!';templeLoop()}
+function templeMove(d){templeLane=Math.max(0,Math.min(2,templeLane+d))}function templeJump(){if(templeY===0)templeVel=-15}function templeSlide(){if(templeSliding===0)templeSliding=28}
 function templeLoop(){
- if(!templeRunning) return;
- templeFrame++; templeScore++; if(templeFrame%400===0) templeSpeed+=0.6;
- // spawn
- if(templeFrame%38===0){ let lane=Math.floor(Math.random()*3); let type=Math.random()<0.5?'rock':'fire'; templeObs.push({lane,y:-40,type}); }
- if(templeFrame%22===0){ templeCoin.push({lane:Math.floor(Math.random()*3),y:-30}); }
- templeObs.forEach(o=>o.y+=templeSpeed); templeCoin.forEach(c=>c.y+=templeSpeed);
- templeObs=templeObs.filter(o=>o.y<520); templeCoin=templeCoin.filter(c=>c.y<520);
- // fisika lompat
- if(templeY<0||templeVel!==0){ templeY+=templeVel; templeVel+=1; if(templeY>=0){templeY=0; templeVel=0} }
- if(templeSliding>0) templeSliding--;
- // gambar
- tCtx.clearRect(0,0,360,480);
- // langit + kuil
- tCtx.fillStyle='#FFF7E6'; tCtx.fillRect(0,0,360,480);
- tCtx.fillStyle='#B9DDFA'; tCtx.fillRect(0,0,360,90); tCtx.fillStyle='#3976A7'; tCtx.font='bold 16px DM Sans'; tCtx.fillText('🏛️ TEMPLE RUN',20,35);
- // jalan 3 jalur
- let lanesX=[70,180,290];
- tCtx.fillStyle='#E8DCC8'; tCtx.fillRect(20,90,320,390);
- tCtx.strokeStyle='#fff'; tCtx.setLineDash([10,10]); tCtx.lineWidth=3; [125,235].forEach(x=>{tCtx.beginPath(); tCtx.moveTo(x,90); tCtx.lineTo(x,480); tCtx.stroke()}); tCtx.setLineDash([]);
- // koin
- templeCoin.forEach(c=>{ let x=lanesX[c.lane]; tCtx.beginPath(); tCtx.arc(x,c.y,12,0,7); tCtx.fillStyle='#FFD66B'; tCtx.fill(); tCtx.strokeStyle='#E6A800'; tCtx.stroke(); tCtx.fillStyle='#fff'; tCtx.font='bold 12px sans-serif'; tCtx.fillText('★',x-5,c.y+4);
-   if(Math.abs(c.y-370)<30 && c.lane===templeLane && templeY===0 && templeSliding===0){ c.y=999; templeCoins++; templeScore+=50; } });
+ if(!templeRunning)return;templeFrame++;templeAnim++;templeScore++;if(templeFrame%500===0)templeSpeed+=0.5;
+ if(templeFrame%42===0){let lane=Math.floor(Math.random()*3);let type=Math.random()<0.55?'rock':'fire';templeObs.push({lane,y:-50,type})}
+ if(templeFrame%20===0){templeCoin.push({lane:Math.floor(Math.random()*3),y:-40,spin:0})}
+ templeObs.forEach(o=>o.y+=templeSpeed);templeCoin.forEach(c=>{c.y+=templeSpeed;c.spin+=0.2});templeObs=templeObs.filter(o=>o.y<540);templeCoin=templeCoin.filter(c=>c.y<540);
+ if(templeY<0||templeVel!==0){templeY+=templeVel;templeVel+=0.9;if(templeY>=0){templeY=0;templeVel=0}}if(templeSliding>0)templeSliding--;
+ // GAMBAR - KUIL PERSPEKTIF
+ tCtx.clearRect(0,0,360,500);
+ // langit sunset
+ let sky=tCtx.createLinearGradient(0,0,0,150);sky.addColorStop(0,'#FF9A6B');sky.addColorStop(1,'#FFE8C9');tCtx.fillStyle=sky;tCtx.fillRect(0,0,360,500);
+ // kuil kiri kanan - batu
+ tCtx.fillStyle='#7A6A5A';tCtx.fillRect(0,90,38,410);tCtx.fillStyle='#8A7A6A';tCtx.fillRect(322,90,38,410);
+ tCtx.fillStyle='#5A4A3A';for(let y=100;y<500;y+=42){tCtx.fillRect(0,y,38,4);tCtx.fillRect(322,y,38,4)}
+ // atap kuil
+ tCtx.fillStyle='#C96A2B';tCtx.beginPath();tCtx.moveTo(-10,90);tCtx.lineTo(48,55);tCtx.lineTo(48,90);tCtx.closePath();tCtx.fill();tCtx.beginPath();tCtx.moveTo(370,90);tCtx.lineTo(312,55);tCtx.lineTo(312,90);tCtx.closePath();tCtx.fill();
+ // jalan batu perspektif - trapezoid
+ tCtx.fillStyle='#CBB89A';tCtx.beginPath();tCtx.moveTo(38,90);tCtx.lineTo(322,90);tCtx.lineTo(360,500);tCtx.lineTo(0,500);tCtx.closePath();tCtx.fill();
+ // ubin jalan - gerak ke bawah biar kerasa lari
+ let off=(templeFrame*templeSpeed)%40;for(let i=0;i<8;i++){let y=90+i*55+off;let w=20+i*12;tCtx.fillStyle=i%2?'#B8A488':'#CBB89A';tCtx.beginPath();tCtx.moveTo(38+(y-90)*0.28,y);tCtx.lineTo(322-(y-90)*0.28,y);tCtx.lineTo(322-(y+40-90)*0.28,y+40);tCtx.lineTo(38+(y+40-90)*0.28,y+40);tCtx.closePath();tCtx.fill()}
+ // garis jalur
+ tCtx.strokeStyle='rgba(255,255,255,.6)';tCtx.setLineDash([12,10]);tCtx.lineWidth=2; [140,220].forEach(x=>{tCtx.beginPath();tCtx.moveTo(x,90);tCtx.lineTo(x-18,500);tCtx.stroke()});tCtx.setLineDash([]);
+ let lanesX=[78,180,282];
+ // koin emas - skala makin gede kalo deket
+ templeCoin.forEach(c=>{let prog=c.y/500;let scale=0.6+prog*0.8;let x=lanesX[c.lane]+(c.lane-1)*(1-prog)*18;let r=11*scale;let w=Math.abs(Math.cos(c.spin))*r;if(w<2)w=2;tCtx.beginPath();tCtx.ellipse(x,c.y,w,r,0,0,7);tCtx.fillStyle='#FFD66B';tCtx.fill();tCtx.strokeStyle='#E6A800';tCtx.lineWidth=2;tCtx.stroke();tCtx.fillStyle='#FFF3C4';tCtx.font='bold '+(10*scale)+'px sans-serif';tCtx.fillText('★',x-5*scale,c.y+4);if(Math.abs(c.y-390)<32&&c.lane===templeLane&&Math.abs(templeY)<20){c.y=999;templeCoins++;templeScore+=50}});
  // rintangan
- templeObs.forEach(o=>{ let x=lanesX[o.lane]; if(o.type==='rock'){ tCtx.fillStyle='#8A9BA8'; tCtx.beginPath(); tCtx.arc(x,o.y+15,22,0,7); tCtx.fill(); tCtx.fillStyle='#fff'; tCtx.font='bold 18px sans-serif'; tCtx.fillText('🪨',x-12,o.y+22); } else { tCtx.fillStyle='#FF7A3D'; tCtx.fillRect(x-22,o.y,44,30); tCtx.fillStyle='#FFD66B'; tCtx.font='bold 18px sans-serif'; tCtx.fillText('🔥',x-11,o.y+22); }
-   let playerY=370+templeY; let hit = o.lane===templeLane && Math.abs(o.y-playerY)<38;
-   if(hit){ if(o.type==='rock' && templeY<-8){} else if(o.type==='fire' && templeSliding>0){} else { templeRunning=false; document.getElementById('templeMsg').textContent='Aduh kena rintangan! Skor: '+templeScore+' Koin: '+templeCoins+' ♡'; if(templeScore>templeBest){templeBest=templeScore; localStorage.setItem('templeBest',templeBest); document.getElementById('templeBest').textContent=templeBest} } }
- });
- // player
- let px=lanesX[templeLane], py=370+templeY;
- tCtx.font='42px sans-serif'; tCtx.fillText(templeSliding>0?'🏃‍♀️':'🏃',px-20,py+20);
- tCtx.fillStyle='#3976A7'; tCtx.font='bold 13px DM Sans'; tCtx.fillText('Skor: '+templeScore,20,115);
- document.getElementById('templeScore').textContent=templeScore; document.getElementById('templeCoins').textContent=templeCoins;
- if(templeRunning) requestAnimationFrame(templeLoop);
+ templeObs.forEach(o=>{let prog=Math.max(0,o.y/500);let scale=0.5+prog*0.9;let x=lanesX[o.lane]+(o.lane-1)*(1-prog)*18;if(o.type==='rock'){tCtx.fillStyle='#6B7A86';tCtx.beginPath();tCtx.arc(x,o.y+14*scale,20*scale,0,7);tCtx.fill();tCtx.fillStyle='#8A9BA8';tCtx.beginPath();tCtx.arc(x-6*scale,o.y+8*scale,10*scale,0,7);tCtx.fill();tCtx.fillStyle='#fff';tCtx.font='bold '+(12*scale)+'px sans-serif';tCtx.fillText('🪨',x-8*scale,o.y+18*scale)}else{tCtx.fillStyle='#FF3D00';tCtx.fillRect(x-24*scale,o.y,48*scale,26*scale);tCtx.fillStyle='#FFD66B';tCtx.beginPath();tCtx.moveTo(x,o.y-8*scale);tCtx.lineTo(x-10*scale,o.y+12*scale);tCtx.lineTo(x+10*scale,o.y+12*scale);tCtx.closePath();tCtx.fill();tCtx.fillStyle='#fff';tCtx.font='bold '+(14*scale)+'px sans-serif';tCtx.fillText('🔥',x-8*scale,o.y+20*scale)}
+  let py=390+templeY;let hit=o.lane===templeLane&&Math.abs(o.y-py)<36*scale+8;
+  if(hit){if(o.type==='rock'&&templeY<-35){}else if(o.type==='fire'&&templeSliding>0){}else{templeRunning=false;document.getElementById('templeMsg').textContent='Aduh kena! Skor: '+templeScore+' Koin: '+templeCoins+' ♡ Coba lagi!';if(templeScore>templeBest){templeBest=templeScore;localStorage.setItem('templeBest',templeBest);document.getElementById('templeBest').textContent=templeBest}}}});
+ // karakter - orang lari dari belakang, bukan emoji kotak
+ let px=lanesX[templeLane],py=390+templeY;let legSwing=Math.sin(templeAnim*0.35)*8;
+ tCtx.save();tCtx.translate(px,py);if(templeSliding>0){tCtx.translate(0,10);tCtx.scale(1,0.6)}// bayangan
+ tCtx.fillStyle='rgba(0,0,0,.25)';tCtx.beginPath();tCtx.ellipse(0,28,22,6,0,0,7);tCtx.fill();
+ // kaki
+ tCtx.strokeStyle='#2B2B2B';tCtx.lineWidth=6;tCtx.lineCap='round';tCtx.beginPath();tCtx.moveTo(0,8);tCtx.lineTo(-8+legSwing,26);tCtx.stroke();tCtx.beginPath();tCtx.moveTo(0,8);tCtx.lineTo(8-legSwing,26);tCtx.stroke();
+ // badan - kaos putih
+ tCtx.fillStyle='#FFF7E6';tCtx.fillRect(-10,-18,20,28);tCtx.fillStyle='#FF3B5C';tCtx.fillRect(-10,-18,20,6);
+ // kepala + rambut merah kayak Temple Run asli
+ tCtx.fillStyle='#FFD9B3';tCtx.beginPath();tCtx.arc(0,-28,11,0,7);tCtx.fill();tCtx.fillStyle='#D32F2F';tCtx.beginPath();tCtx.arc(0,-32,11,Math.PI,0);tCtx.fill();tCtx.fillRect(-11,-32,22,4);
+ // tangan lari
+ tCtx.strokeStyle='#FFD9B3';tCtx.lineWidth=5;tCtx.beginPath();tCtx.moveTo(-8,-12);tCtx.lineTo(-14,-2-legSwing);tCtx.stroke();tCtx.beginPath();tCtx.moveTo(8,-12);tCtx.lineTo(14,-2+legSwing);tCtx.stroke();
+ tCtx.restore();
+ tCtx.fillStyle='rgba(0,0,0,.65)';tCtx.fillRect(10,10,110,26);tCtx.fillStyle='#fff';tCtx.font='bold 13px DM Sans';tCtx.fillText('Skor: '+templeScore,18,28);
+ document.getElementById('templeScore').textContent=templeScore;document.getElementById('templeCoins').textContent=templeCoins;
+ if(templeRunning)requestAnimationFrame(templeLoop);
 }
-document.addEventListener('keydown',e=>{ if(document.getElementById('templeGame').classList.contains('hidden')) return; if(e.key==='ArrowLeft') templeMove(-1); if(e.key==='ArrowRight') templeMove(1); if(e.key==='ArrowUp'||e.key===' ') templeJump(); if(e.key==='ArrowDown') templeSlide(); });
-let tStartX=0,tStartY=0;
-tCanvas.addEventListener('touchstart',e=>{ tStartX=e.touches[0].clientX; tStartY=e.touches[0].clientY; },{passive:true});
-tCanvas.addEventListener('touchend',e=>{ let dx=e.changedTouches[0].clientX-tStartX, dy=e.changedTouches[0].clientY-tStartY; if(Math.abs(dx)>Math.abs(dy)){ if(dx>20) templeMove(1); else if(dx<-20) templeMove(-1); } else { if(dy<-20) templeJump(); else if(dy>20) templeSlide(); } },{passive:true});
+document.addEventListener('keydown',e=>{if(!document.getElementById('gamesHub').classList.contains('open'))return;if(e.key==='ArrowLeft')templeMove(-1);if(e.key==='ArrowRight')templeMove(1);if(e.key==='ArrowUp'||e.key===' ')templeJump();if(e.key==='ArrowDown')templeSlide()});
+let tSX=0,tSY=0;tCanvas.addEventListener('touchstart',e=>{tSX=e.touches[0].clientX;tSY=e.touches[0].clientY},{passive:true});tCanvas.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-tSX,dy=e.changedTouches[0].clientY-tSY;if(Math.abs(dx)>Math.abs(dy)){if(dx>20)templeMove(1);else if(dx<-20)templeMove(-1)}else{if(dy<-20)templeJump();else if(dy>20)templeSlide()}},{passive:true});
 </script>
 </body>
 </html>
